@@ -6,6 +6,7 @@ import json
 import sys
 from pathlib import Path
 
+from duplex import format_version
 from duplex.contract import Fault, parse, wire
 from duplex.registry import load
 
@@ -78,6 +79,7 @@ def tui(reg):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("-V", "--version", action="version", version=format_version(p.prog))
     p.add_argument("--root", default="registry")
     p.add_argument("--reference", default="samples/faktury")
     p.add_argument("--pin", help="Independent SHA-256 of canonical package lock")
