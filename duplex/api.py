@@ -61,7 +61,7 @@ def create(hub, rpc_port=None, bridge=None, vault=None):
                 await stack.enter_async_context(bridge.running())
             yield
 
-    app = FastAPI(title="Registry Duplex • local lab", version="0.9.0", lifespan=lifetime)
+    app = FastAPI(title="Registry Duplex • local lab", version="0.11.0", lifespan=lifetime)
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
     )

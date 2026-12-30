@@ -1,0 +1,17 @@
+{
+  "version": "0.11.0",
+  "project": "duplex011-check-a7ed2a6b",
+  "result": "INCOMPLETE",
+  "compose_config": "NOT_RUN",
+  "offline_tests": "NOT_RUN",
+  "build": "NOT_RUN",
+  "synthetic_pl": "NOT_RUN",
+  "noVNC_WebRTC": "NOT_RUN",
+  "browser": "NOT_RUN",
+  "volume_readback": "NOT_RUN",
+  "physical_devices": "NOT_RUN",
+  "verified": false,
+  "execution_authority": false,
+  "error_type": "RuntimeError",
+  "explanation": "Docker CLI unavailable"
+}

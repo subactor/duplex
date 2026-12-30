@@ -34,3 +34,6 @@
 **/.env*
 **/*.db*
 **/*.sqlite*
+
+!media/
+!media/*.py

@@ -49,7 +49,7 @@ def export(out, b):
 
 
 def tui(reg):
-    print("REGISTRY STUDIO  /  0.5    ·    LOKALNIE")
+    print("REGISTRY STUDIO  /  0.11    ·    LOKALNIE")
     flows = list(reg.flows)
     while True:
         print(

@@ -7,6 +7,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && python -m pip install --no-cache-dir playwright==1.51.0 \
     && useradd --uid 10002 --no-create-home --shell /usr/sbin/nologin labuser
 WORKDIR /opt/duplex
-COPY desktop.py .
+COPY desktop.py media_test.py .
 USER 10002:10002
 ENTRYPOINT ["python","desktop.py"]

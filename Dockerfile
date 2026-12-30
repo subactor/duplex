@@ -8,7 +8,7 @@ RUN python -m pip wheel --no-cache-dir --disable-pip-version-check --wheel-dir /
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp
 COPY --from=build /wheels /wheels
-RUN python -m pip install --no-cache-dir --disable-pip-version-check --no-index --find-links=/wheels subactor-duplex==0.9.0 \
+RUN python -m pip install --no-cache-dir --disable-pip-version-check --no-index --find-links=/wheels subactor-duplex==0.11.0 \
  && python -m pip check \
  && mkdir -p /state /app && chown 10001:10001 /state
 WORKDIR /app

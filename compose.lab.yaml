@@ -1,4 +1,4 @@
-name: subactor-duplex-09-lab
+name: subactor-duplex-011-lab
 services:
   studio:
     extends:
@@ -16,7 +16,7 @@ services:
     build:
       context: ./lab
       dockerfile: Dockerfile
-    image: subactor-duplex-desktop:0.9.0
+    image: subactor-duplex-desktop:0.11.0
     depends_on:
       studio:
         condition: service_healthy
@@ -29,7 +29,7 @@ services:
     shm_size: 512m
     mem_limit: 2g
     cpus: 2.0
-    pids_limit: 384
+    pids_limit: 768
     tmpfs:
       - /tmp:rw,nosuid,nodev,size=512m,mode=1777
     environment:
@@ -45,6 +45,3 @@ services:
       start_period: 15s
 volumes:
   studio_state: {}
-networks:
-  default:
-    internal: true

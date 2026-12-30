@@ -10,6 +10,7 @@ from playwright.sync_api import sync_playwright
 
 SITE="http://127.0.0.1:8045/studio/live"
 VNC="http://127.0.0.1:6080/vnc.html?autoconnect=1&resize=scale&view_only=1"
+MEDIA=os.environ.get("DUPLEX_MEDIA")=="1"
 VERIFY=os.environ.get("DUPLEX_VERIFY")=="1"
 
 
@@ -24,10 +25,14 @@ def until(test, seconds=18):
         try:
             if test():
                 return
-        except (OSError,ValueError):
+        except (OSError,ValueError,IndexError):
             pass
         time.sleep(0.2)
     raise RuntimeError("Readiness timeout")
+
+
+def text(page,sel):
+    return (page.locator(sel).text_content() or "").strip()
 
 
 def receipt(page):
@@ -35,13 +40,12 @@ def receipt(page):
 
 
 def av(page,code,people):
-    page.wait_for_function("""([code,people])=>{
-        const text=id=>document.getElementById(id).textContent
-        return text("code")===code && text("people")===people &&
-          text("a").startsWith("620 Hz") && text("b").startsWith("1130 Hz") &&
-          Number.parseInt(text("frames"))>=4 && text("result")==="AV zgodne" &&
-          !document.getElementById("record").disabled
-    }""",arg=[code,people],timeout=30000)
+    until(lambda:(
+        text(page,"#code")==code and text(page,"#people")==people and
+        text(page,"#a").startswith("620 Hz") and text(page,"#b").startswith("1130 Hz") and
+        int(text(page,"#frames").split()[0])>=4 and text(page,"#result")=="AV zgodne" and
+        not page.is_disabled("#record")
+    ),30)
 
 
 def integration(page,observer):
@@ -65,18 +69,17 @@ def integration(page,observer):
       return max-min>100
     }""",timeout=20000)
     print("PASS noVNC • WebSocket and framebuffer")
-    page.wait_for_function("() => document.querySelector('#height').textContent.startsWith('Kursor ')")
+    until(lambda:text(page,"#height").startswith("Kursor "),30)
     before=receipt(page)
     page.click("#start")
     av(page,"1280","1")
     counts=page.locator("#frames").inner_text()
-    page.wait_for_function("(s)=>document.querySelector('#frames').textContent!==s",arg=counts)
+    until(lambda:text(page,"#frames")!=counts,30)
     page.select_option("#scene","X")
-    page.wait_for_function("""()=>document.querySelector('#code').textContent==='—' &&
-        document.querySelector('#record').disabled""")
+    until(lambda:text(page,"#code")=="—" and page.is_disabled("#record"),30)
     # Ensure several new frames have really crossed the media link.
     frames=int(page.locator("#frames").inner_text().split()[0])
-    page.wait_for_function("(n)=>parseInt(document.querySelector('#frames').textContent)>n+4",arg=frames)
+    until(lambda:int(text(page,"#frames").split()[0])>frames+4,30)
     check(page.is_disabled("#record"),"Occluded document was accepted")
     page.select_option("#scene","B")
     av(page,"1820","2")
@@ -84,19 +87,19 @@ def integration(page,observer):
     print("PASS simultaneous audio A/B + video + decoded A, obscured, B")
     page.check("#drop")
     page.click("#record")
-    page.wait_for_function("()=>document.querySelector('#message').textContent.includes('ACK pominięty')")
+    until(lambda:"ACK pominięty" in text(page,"#message"),30)
     page.uncheck("#drop")
     page.click("#retry")
-    page.wait_for_function("()=>document.querySelector('#message').textContent.includes('Odzyskano zapis')")
+    until(lambda:"Odzyskano zapis" in text(page,"#message"),30)
     one=receipt(page)
     check(one["seq"]==before["seq"]+1 and one["last"]["scene"]=="B","Replay mismatch")
     page.select_option("#scene","A")
     av(page,"1280","1")
     page.check("#drop")
     page.click("#record")
-    page.wait_for_function("()=>document.querySelector('#message').textContent.includes('ACK pominięty')")
+    until(lambda:"ACK pominięty" in text(page,"#message"),30)
     page.click("#restart")
-    page.wait_for_function("()=>document.querySelector('#link').textContent.includes('sesja 2')")
+    until(lambda:"sesja 2" in text(page,"#link"),30)
     av(page,"1280","1")
     second=receipt(page)
     check(second["seq"]==one["seq"]+1 and second["last"]["previous"]==one["tag"],
@@ -105,10 +108,10 @@ def integration(page,observer):
     page.click("#stop")
     check(page.is_disabled("#record"),"Stale recording allowed")
     page.reload()
-    page.wait_for_function("()=>document.querySelector('#height').textContent.startsWith('Kursor ')")
+    until(lambda:text(page,"#height").startswith("Kursor "),30)
     replay=receipt(page)
     check((replay["seq"],replay["tag"])==(second["seq"],second["tag"]),"Reload mismatch")
-    check(viewer.locator("html").evaluate("(e)=>e.classList.contains('noVNC_connected')"),
+    check("noVNC_connected" in (viewer.locator("html").get_attribute("class") or "").split(),
           "noVNC disconnected")
     print(json.dumps({"test":"duplex09","stage":"READ_BACK","cursor":replay["seq"],
                       "tip":replay["tag"],"verified":False,"execution_authority":False}))
@@ -140,13 +143,16 @@ def main():
                 page=browser.new_page(no_viewport=True,permissions=[])
                 errors=[]
                 page.on("pageerror",lambda e:errors.append(str(e)))
-                page.goto(SITE)
-                page.wait_for_selector("#start")
+                page.goto(SITE.replace("/live","/media") if MEDIA and not VERIFY else SITE)
+                page.wait_for_selector("#lab" if MEDIA and not VERIFY else "#start")
                 print("Desktop ready • http://127.0.0.1:6080/vnc.html?autoconnect=1&resize=scale")
                 if VERIFY:
                     observer=pw.chromium.launch(executable_path="/usr/bin/chromium",headless=True)
                     try:
                         integration(page,observer)
+                        if MEDIA:
+                            from media_test import verify_media
+                            verify_media(page,observer)
                         check(not errors,str(errors))
                         print("PASS desktop integration")
                     finally:

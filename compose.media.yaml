@@ -1,0 +1,15 @@
+services:
+  studio:
+    image: subactor-duplex-media:0.11.0
+    build:
+      context: .
+      dockerfile: Dockerfile.media
+      args:
+        DUPLEX_VOSK_SHA256: "${DUPLEX_VOSK_SHA256:-}"
+    environment:
+      DUPLEX_MEDIA: "1"
+    mem_limit: 2g
+    cpus: 2.0
+  desktop:
+    environment:
+      DUPLEX_MEDIA: "1"

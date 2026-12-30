@@ -1,4 +1,4 @@
-name: subactor-duplex-09-tests
+name: subactor-duplex-011-tests
 services:
   tests:
     build:

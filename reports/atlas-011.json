@@ -1,0 +1,85 @@
+{
+  "input": "Scope-Ecosystem-Atlas-r6.82-full-20261230-095004Z.zip",
+  "sha256": "c9c70d2f1f4d14989c5e11832f3fda260562523b3613fb47c0c3d844caef1fc9",
+  "mode": "offline-memory",
+  "ocr_language": "eng",
+  "pdf_ms": [
+    28,
+    25,
+    31,
+    24,
+    116,
+    24,
+    27,
+    31,
+    25,
+    30,
+    24,
+    30
+  ],
+  "webm_frame_ms": [
+    479,
+    369,
+    503
+  ],
+  "pages": 12,
+  "pdf_text": 12,
+  "png": 1,
+  "invoice_fields": 6,
+  "matching_pairs": 3,
+  "audio_windows": [
+    12,
+    6,
+    11
+  ],
+  "stt": "NOT_RUN",
+  "verified": false,
+  "simultaneous_webm": [
+    {
+      "ocr_matches": 2,
+      "video": {
+        "state": "OK",
+        "luma": 192,
+        "edge": 0.0359
+      },
+      "audio": {
+        "before": 12,
+        "after": 13,
+        "tail": 2319,
+        "signal": 11,
+        "clip": 0
+      }
+    },
+    {
+      "ocr_matches": 2,
+      "video": {
+        "state": "OK",
+        "luma": 192,
+        "edge": 0.0362
+      },
+      "audio": {
+        "before": 6,
+        "after": 7,
+        "tail": 736,
+        "signal": 4,
+        "clip": 0
+      }
+    },
+    {
+      "ocr_matches": 2,
+      "video": {
+        "state": "OK",
+        "luma": 192,
+        "edge": 0.0364
+      },
+      "audio": {
+        "before": 11,
+        "after": 12,
+        "tail": 2729,
+        "signal": 10,
+        "clip": 0
+      }
+    }
+  ],
+  "execution_authority": false
+}

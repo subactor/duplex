@@ -1,73 +1,52 @@
-# Subactor Duplex 0.9.0
+# Subactor Duplex 0.11.0
 
-Lokalne laboratorium WebRTC z pulpitem noVNC, równoczesnym obrazem i dwukierunkowym audio oraz sprawdzaniem dziennika Registry. Projekt do dalszego rozwijania w subactor/duplex. Testy korzystają z wygenerowanych kart, figur i dwóch niesłyszalnych na pulpicie sygnałów pomiarowych.
+**Sprawdź jednocześnie obraz, odczyt dokumentu i polską mowę.** Panel pokazuje, czy naprawdę docierają nowe klatki, czy płynie dźwięk oraz ile okien czeka na rozpoznanie. Po przerwaniu obrazu usuwa stary odczyt. Przy domknięciu mowy wysyła również końcówkę niepełnego okna.
 
-**Zakres 0.9** obejmuje odczyt czterech cyfr z wyznaczonego pola dokumentu, klasyfikację koloru i liczenie narysowanych sylwetek. Analiza korzysta z pikseli po dekodowaniu WebRTC. Wyniki dla materiału z kamery, ogólnego OCR, ludzi w nagraniu, mowy i semantyki dokumentów pozostają nieznane. Aplikacja nie identyfikuje osób. Nie ma podłączonych modeli ani wykonawców.
+**Stan kwalifikacji częściowy.** W [raporcie](reports/RESULTS-011.md) rozdzielono wykonane testy kodu i kodeków od prób wymagających Dockera, noVNC, Chromium, wag Vosk PL i urządzeń. Brakuje potwierdzenia pełnego uruchomienia. To lokalne laboratorium do ręcznej oceny. Nie ma połączenia z wykonawcą zadań.
 
-## 1. Uruchom pulpit testowy
+## 1. Sprawdź wydanie
 
-Rozpakuj ZIP. Wszystkie polecenia wykonuj z katalogu subactor-duplex-0.9.0. Potrzebny jest Docker z Compose v2.24 lub nowszym, kontenerami Linux i wolnymi portami 6080 oraz 8045. Pierwsze budowanie pobiera obrazy oraz zależności Debiana i Pythona. Zarezerwuj orientacyjnie 4 GB RAM dla Dockera, minimum 2 rdzenie i zapas miejsca na obrazy. Te wartości są założeniem do pierwszej próby.
-
-~~~bash
-docker compose -f compose.lab.yaml config -q
-docker compose -f compose.lab.yaml up --build -d
-docker compose -f compose.lab.yaml ps
-~~~
-
-Kiedy oba kontenery są zdrowe, otwórz **[pulpit noVNC](http://127.0.0.1:6080/vnc.html?autoconnect=1&resize=scale)**. Alternatywny [bezpośredni panel](http://127.0.0.1:8045/studio/live) uruchamia WebRTC w przeglądarce hosta. Do próby w całości w Dockerze wybierz noVNC. Oba widoki korzystają z tej samej historii, dlatego do zapisu używaj jednego.
-
-1. Wybierz **Połącz**. Poczekaj na rosnący licznik klatek, 620 Hz i 1130 Hz oraz komunikat „AV zgodne”. Sygnały są mierzone po stronie odbierającej. noVNC przesyła obraz pulpitu i sterowanie. Nie usłyszysz sygnałów na komputerze.
-2. Przełącz sceny A, B i X według tabeli. Pozostaw każdą na kilka sekund. X powinna zablokować zapis, także gdy audio działa poprawnie.
-3. Wróć do B, zaznacz **Pomiń ACK** i wybierz **Zapisz odczyt**. Poczekaj na UNKNOWN. Odznacz pomijanie i wybierz **Ponów zapis**. Licznik ma wzrosnąć o jeden. Sprawdź zapis w sekcji „Dowód i kursor”.
-4. Powtórz próbę z A, tym razem po pominięciu ACK wybierz **Przerwij i wznów**. Powstanie nowa para połączeń. Klient odczyta brakujące zdarzenie z dotychczasowego strumienia. Po **Zakończ** zapis jest wyłączony. Sesja ma też limit pięciu minut.
-
-| Scena | Numer | Kolor | Liczba figur | Przy równoczesnym audio |
-|---|---|---|---|---|
-| A | 1280 | Bursztyn | 1 | Zapisywalny odczyt po trzech zgodnych klatkach |
-| B | 1820 | Fiolet | 2 | Zapisywalny odczyt po trzech zgodnych klatkach |
-| X | Zasłonięty | — | — | UNKNOWN i blokada zapisu |
-
-Zatrzymanie pozostawia nazwany wolumen. Przed kolejnym trybem zwolnij oba porty.
+Rozpakuj ZIP i wejdź do katalogu subactor-duplex-0.11.0. Potrzebne są Python 3.11+, Docker z kontenerami Linux, Compose v2.24+ i wolne porty 6080 oraz 8045. Pierwsze budowanie pobiera obrazy, zależności i wagi. Przygotuj zapas zasobów powyżej limitów 2 CPU i 2 GiB dla każdego z dwóch kontenerów. To limity konfiguracji. Nie zmierzono budżetu na Twoim komputerze.
 
 ~~~bash
-docker compose -f compose.lab.yaml down
+python3 -m tools.verify011
+python3 -m tools.compose011 --report wynik-011.json
 ~~~
 
-## 2. Automatyczna kwalifikacja Docker
+Pod Windows można użyć `py -3` zamiast `python3`. Przy powtórzeniu wybierz świeżą nazwę raportu. Pierwsze polecenie sprawdza pliki przed ich edycją. Drugie tworzy osobny projekt Compose, buduje obrazy, wykonuje testy Pythona i Node, uruchamia polski Vosk na próbce, pulpit noVNC i pętlę WebRTC w Chromium. Sprawdza też ponowny odczyt historii po odtworzeniu kontenera. Kończy testowy projekt, zostawiając odizolowany wolumen z dziennikiem syntetycznym. Raport nie zawiera transkrypcji ani obrazu.
 
-Najpełniejszą próbę uruchamia jedno polecenie. Skrypt sterujący wymaga wyłącznie Pythona 3.11+ na hoście i Docker Compose. Same testy kodu, przeglądarek i mediów wykonują się w kontenerach. Windows obsługuje odpowiednik py -3.12 -m tools.compose09.
+Wymagaj jednocześnie kodu wyjścia 0 i `PASS_LAB`. `INCOMPLETE` oznacza przerwanie. `NOT_RUN` oznacza brak wyniku danego etapu. Próba automatyczna nie obejmuje fizycznych urządzeń.
+
+## 2. Uruchom pulpit noVNC
 
 ~~~bash
-python3 -m tools.verify09
-python3 -m tools.compose09
+docker compose -f compose.lab.yaml -f compose.media.yaml config -q
+docker compose -f compose.lab.yaml -f compose.media.yaml up --build -d
+docker compose -f compose.lab.yaml -f compose.media.yaml ps
 ~~~
 
-Skrypt tworzy unikalny projekt, wykonuje regresję, buduje laboratorium i sprawdza widoczny Chromium, drugi klient noVNC, obraz, audio, kanały, ukrytą cyfrę, pominięty ACK, duplikat, wznowienie oraz odświeżenie. Dalej odtwarza sam kontener Studio i niezależnie sprawdza z hosta cały dwuelementowy łańcuch na wolumenie. Na końcu zatrzymuje wyłącznie swój projekt. Zostawia nazwany wolumen testowy, którego nazwę wypisuje. Nie usuwa innych zasobów.
+Otwórz [pulpit noVNC](http://127.0.0.1:6080/vnc.html?autoconnect=1&resize=scale). Każda próba dotyczy jednej sesji lokalnej.
 
-### Wariant bez Pythona na hoście
+1. Kliknij **Uruchom próbkę**. Wideo pokazuje kartę 1280/2026, a syntetyczny głos po polsku jest kierowany do rozpoznawania. Odtwarzanie w przeglądarce jest wyciszone, by uniknąć sprzężenia.
+2. Poczekaj na dwa zgodne odczyty kwoty 1280.00 PLN. Wybierz **Test PDF** podczas rozmowy. Sprawdź licznik pakietów, czas odpowiedzi i odczyt pliku.
+3. Kliknij **Wstrzymaj obraz próbki**. Tekst z kadru powinien zniknąć, a licznik okien mowy nadal rosnąć. Kliknij **Wznów obraz próbki** i sprawdź świeży odczyt.
+4. Wybierz **Domknij mowę**, zaczekaj na „Zakończono”, potem **Zatrzymaj** i **Wyczyść wyniki**. Wymuszone zatrzymanie przerywa strumień i usuwa widok.
 
-Użyj nowej nazwy projektu dla każdej próby. Ten wariant kończy się po sprawdzeniu przeładowania strony. Dodatkowe odtworzenie kontenera i niezależną kontrolę wolumenu wykonuje skrypt powyżej.
+## 3. Kamera i mikrofon komputera
+
+Zatrzymaj próbkę w noVNC. Otwórz [panel w przeglądarce komputera](http://127.0.0.1:8045/studio/media) w aktualnym Chromium. noVNC przesyła pulpit kontenera. Kamera i mikrofon komputera są dostępne w zewnętrznej przeglądarce po wyraźnej zgodzie.
+
+- Używaj urządzeń za zgodą osób w zasięgu. Zaznacz **Kamera** i **Mikrofon**, opcjonalnie **OCR stabilnego obrazu** lub **Szacuj sylwetki**. Kliknij **Włącz wybrane** i potwierdź dostęp w przeglądarce.
+- Pokaż czytelny dokument i podyktuj kilka zdań z cyframi. Obserwuj ostrzeżenia o świetle, ruchu i przesterowaniu. Dwa identyczne odczyty nadal wymagają sprawdzenia. Ocena Vosk nie jest gwarancją poprawności.
+- Do analizy pliku wybierz PNG, JPEG albo PDF do 6 MiB. Cały plik trafia do lokalnego kontenera. Z PDF wybierasz jedną stronę 1–30. Kliknij **Prześlij i odczytaj**.
+- Po utracie rozpoznawania mowy sprawdź komunikat i stan mikrofonu. W razie potrzeby rozpocznij nową sesję. Brakująca wypowiedź wymaga powtórzenia. Sesja ma limit pięciu minut.
+
+Panel działa wyłącznie w lokalnym laboratorium na zaufanym komputerze. Zachowaj mapowania na 127.0.0.1. noVNC jest bez hasła i TLS. Nie udostępniaj portów poza hostem. Używaj własnych materiałów bez wrażliwych treści. Brak automatycznej wysyłki do zewnętrznego API lub zapisu mediów w Registry.
+
+## 4. Zamknij laboratorium
 
 ~~~bash
-docker compose -f compose.tests.yaml run --build --rm tests
-docker compose -p av09test1 -f compose.lab.yaml -f compose.verify.yaml up --build --abort-on-container-exit --exit-code-from desktop
-docker compose -p av09test1 -f compose.lab.yaml -f compose.verify.yaml down
+docker compose -f compose.lab.yaml -f compose.media.yaml down
 ~~~
 
-Oczekiwany końcowy komunikat testu pulpitu to PASS desktop integration. W razie błędu sprawdź logi przed usunięciem kontenerów. W środowisku przygotowania archiwum Docker nie był dostępny. Wyniki rzeczywistej integracji należy dopiero odnotować.
-
-## 3. Tylko Studio
-
-~~~bash
-docker compose up --build -d
-~~~
-
-Wariant podstawowy na [8045](http://127.0.0.1:8045/) pozostawia przeglądarkę na hoście. Pulpit noVNC włącza wyłącznie compose.lab.yaml. Warianty mają osobne projekty, lecz ten sam port Studio. Przed zmianą wariantu zatrzymaj poprzedni.
-
-## 4. Mapa paczki
-
-- [Raport i ograniczenia 0.9](reports/RESULTS-09.md) · [szczegóły protokołu, źródła i luki](docs/0.9/TESTY.md) · [zmiany](CHANGELOG.md)
-- [Przykłady 0.8 i środowisko programistyczne](START-08.md) · [WebRTC 0.7](docs/0.7/WebRTC.md) · [dobór modeli 0.6](docs/0.6/Registry-Studio.md) · [Wellmanifest](docs/0.6/Wellmanifest.md)
-- [Indeks 116 projektów](atlas/PROJECTS.md) · [źródła Subactor](atlas/subactor-sources.json) · [walidator Atlas Agent](vendor/atlas_agent/README.md) · [TODO na PC](TODO-PC.md)
-
-Paczka jest przeznaczona do izolowanego testu jednego użytkownika. Nie udostępniaj portów poza localhost. Nie ma uwierzytelnienia VNC ani szyfrowania bazy. Przeglądarka testowa nie ma dostępu do kamery ani mikrofonu. Nie wpisuj prywatnych danych w pulpicie laboratoryjnym.
+[Interfejs i dalsza kwalifikacja](docs/0.11/LIVE.md) · [Raport](reports/RESULTS-011.md) · [Zmiany](CHANGELOG.md). Podstawowy plik compose.yaml uruchamia Studio z wyłączonymi mediami. Wcześniejsze instrukcje w START-010.md oraz docs/0.6–0.10 dokumentują wcześniejsze wersje.

@@ -1,0 +1,27 @@
+FROM python:3.12-slim-bookworm AS build
+WORKDIR /src
+COPY pyproject.toml constraints.txt ./
+COPY duplex ./duplex
+COPY studio ./studio
+COPY media ./media
+ARG DUPLEX_VOSK_SHA256=""
+RUN python media/model.py
+RUN python -m pip wheel --no-cache-dir --disable-pip-version-check --wheel-dir /wheels -c constraints.txt . "Pillow>=11.3,<13" "vosk==0.3.45" "numpy>=1.26,<2.3" "opencv-python-headless==4.11.0.86"
+
+FROM python:3.12-slim-bookworm
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/tmp DUPLEX_MEDIA=1 VOSK_LOG_LEVEL=-1 DUPLEX_OCR_LANG=pol+eng OMP_THREAD_LIMIT=1 OPENBLAS_NUM_THREADS=1
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-pol tesseract-ocr-eng poppler-utils ffmpeg fonts-dejavu-core espeak-ng libgomp1 libatomic1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
+COPY --from=build /wheels /wheels
+COPY --from=build /opt/vosk /opt/vosk
+COPY media/fixtures.py /opt/fixtures.py
+RUN python -m pip install --no-cache-dir --no-index --find-links=/wheels subactor-duplex==0.11.0 Pillow vosk==0.3.45 opencv-python-headless==4.11.0.86 \
+ && python -m pip check && python /opt/fixtures.py \
+ && mkdir -p /state /app && chown 10001:10001 /state
+WORKDIR /app
+COPY registry ./registry
+COPY samples/faktury ./samples/faktury
+USER 10001:10001
+RUN python -m studio check >/dev/null && python -c "import cv2; from studio.speech import offline; offline()"
+EXPOSE 8045
+ENTRYPOINT ["python","-m","studio"]
+CMD ["serve","--container","--state","/state","--port","8045"]

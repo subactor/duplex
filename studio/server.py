@@ -1,5 +1,6 @@
 """One local UI/API with an in-process read-only graph compiler. No external connectors."""
 
+import os
 from importlib.resources import files
 
 from fastapi import Request
@@ -13,20 +14,26 @@ from .flow import Brief, Build, Intent, compare, interpret, preview, propose
 
 def app_for(reg, archive, hub):
     app = create(hub)
+    media = os.environ.get("DUPLEX_MEDIA")=="1"
 
     @app.middleware("http")
     async def harden(request, call_next):
-        if request.url.path.startswith("/studio/") and request.method == "POST":
+        if request.url.path.startswith("/studio/") and request.method == "POST" and not (media and request.url.path == "/studio/media/analyze"):
             if request.headers.get("content-type", "").split(";")[0] != "application/json":
                 return JSONResponse({"code": "JSON_REQUIRED"}, 415)
         resp = await call_next(request)
         if request.url.path == "/" or request.url.path.startswith("/studio/"):
             resp.headers["Permissions-Policy"] = "camera=(), microphone=(), display-capture=(), geolocation=()"
+            if media and request.url.path == "/studio/media":
+                resp.headers["Permissions-Policy"] = "camera=(self), microphone=(self), display-capture=(), geolocation=()"
+                resp.headers["Referrer-Policy"] = "no-referrer"
             resp.headers["Cache-Control"] = "no-store"
             resp.headers["X-Content-Type-Options"] = "nosniff"
             resp.headers["Content-Security-Policy"] = (
                 "default-src 'self'; connect-src 'self'; form-action 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'"
             )
+            if media and request.url.path=="/studio/media":
+                resp.headers["Content-Security-Policy"] = resp.headers["Content-Security-Policy"].replace("connect-src 'self'", "connect-src 'self' ws://127.0.0.1:8045 ws://localhost:8045") + "; media-src 'self' blob:; worker-src 'self'"
         return resp
 
     def static(name, mime):
@@ -34,7 +41,10 @@ def app_for(reg, archive, hub):
 
     @app.get("/")
     async def home():
-        return static("index.html", "text/html")
+        page=static("index.html", "text/html")
+        if media:
+            return Response(page.body.replace(b'<div class="mode">', b'<div class="mode"><a href="/studio/media">Dokument, kamera i mowa</a> &nbsp; '),media_type="text/html")
+        return page
 
     @app.get("/studio/app.js")
     async def script():
@@ -118,4 +128,7 @@ def app_for(reg, archive, hub):
 
     from .live import install as install_live
     install_live(app, reg, hub, static)
+    if media:
+        from .media import install as install_media
+        install_media(app, static)
     return app
