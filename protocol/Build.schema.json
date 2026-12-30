@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "Brief": {
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "lab.brief/v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "project": {
+          "title": "Project",
+          "type": "string"
+        },
+        "conversation_id": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "intent": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Intent",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 39,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 420,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Summary",
+          "type": "string"
+        },
+        "locale": {
+          "const": "pl-PL",
+          "title": "Locale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "case_id",
+        "project",
+        "conversation_id",
+        "intent",
+        "title",
+        "summary",
+        "locale"
+      ],
+      "title": "Brief",
+      "type": "object"
+    },
+    "Draft": {
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "lab.draft/v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "author": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Author",
+          "type": "string"
+        },
+        "request_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Request Sha256",
+          "type": "string"
+        },
+        "node": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Node",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 39,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 420,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "author",
+        "request_sha256",
+        "node",
+        "title",
+        "summary"
+      ],
+      "title": "Draft",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "lab.preview/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "brief": {
+      "$ref": "#/$defs/Brief"
+    },
+    "flow": {
+      "pattern": "^[a-z][a-z0-9-]{0,47}$",
+      "title": "Flow",
+      "type": "string"
+    },
+    "registry_revision": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Registry Revision",
+      "type": "string"
+    },
+    "drafts": {
+      "items": {
+        "$ref": "#/$defs/Draft"
+      },
+      "maxItems": 16,
+      "title": "Drafts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema",
+    "brief",
+    "flow",
+    "registry_revision"
+  ],
+  "title": "Build",
+  "type": "object"
+}

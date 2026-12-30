@@ -1,0 +1,26 @@
+{
+  "koru5": {
+    "url": "https://github.com/semcod/koru/blob/main/README.md",
+    "blob": "f8b69af6c9cf4293411834f664648f4e48e8e62c"
+  },
+  "u2f5": {
+    "url": "https://github.com/tellmesh/uri2flow/blob/main/README.md",
+    "blob": "2467bcdbc7a663ef825fa353bafca0e02b694a6c"
+  },
+  "fg5": {
+    "url": "https://github.com/semcod/flowguard/blob/main/README.md",
+    "blob": "4a3a2287d00fcc87a565395cd0e8f279a5140365"
+  },
+  "llm5": {
+    "url": "https://github.com/wellmanifest/llm/blob/main/README.md",
+    "blob": "e4b05ccb9caf1523c8d92d992d42adc36e14eb7e"
+  },
+  "compose5": {
+    "url": "https://github.com/compose-spec/compose-spec/blob/main/schema/compose-spec.json",
+    "blob": "4c41e2e5d4b9c5f6e61733e09e6cb8cdc77deef7"
+  },
+  "composelic5": {
+    "url": "https://github.com/compose-spec/compose-spec/blob/main/LICENSE",
+    "blob": "b70e4ca0efcc4e201c44e4fd9daa9e5cb55aa7f2"
+  }
+}

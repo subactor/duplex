@@ -1,0 +1,50 @@
+name: subactor-duplex-09-lab
+services:
+  studio:
+    extends:
+      file: compose.yaml
+      service: studio
+    ports:
+      - "127.0.0.1:6080:6080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8045/studio/live/events',timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 12s
+  desktop:
+    build:
+      context: ./lab
+      dockerfile: Dockerfile
+    image: subactor-duplex-desktop:0.9.0
+    depends_on:
+      studio:
+        condition: service_healthy
+    network_mode: "service:studio"
+    user: "10002:10002"
+    init: true
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    shm_size: 512m
+    mem_limit: 2g
+    cpus: 2.0
+    pids_limit: 384
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=512m,mode=1777
+    environment:
+      DISPLAY: ":99"
+      HOME: /tmp/home
+      XDG_RUNTIME_DIR: /tmp/xdg
+      DUPLEX_VERIFY: "0"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:6080/vnc.html',timeout=3).close()"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+      start_period: 15s
+volumes:
+  studio_state: {}
+networks:
+  default:
+    internal: true

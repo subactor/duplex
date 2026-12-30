@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.dev/schemas/logs/event.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "eventId",
+    "stream",
+    "sequence",
+    "eventType",
+    "severity",
+    "mode",
+    "occurredAt",
+    "correlationId",
+    "causationId",
+    "producer",
+    "source",
+    "code",
+    "subjectRef",
+    "outcome",
+    "subjectState",
+    "evidence",
+    "inputHash",
+    "receiptRef",
+    "previousHash",
+    "eventHash",
+    "rawOutputIncluded",
+    "secretMaterialIncluded"
+  ],
+  "properties": {
+    "schema": {"const": "wellmanifest.logs/event/v1"},
+    "eventId": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "pattern": "^event:[A-Za-z0-9._:-]+$"
+    },
+    "stream": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9._-]*$"
+    },
+    "sequence": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "eventType": {
+      "oneOf": [
+        {"enum": ["contract_registered", "validation_started", "validation_passed", "validation_failed", "error_raised", "remediation_started", "remediation_completed"]},
+        {"type": "string", "minLength": 3, "maxLength": 64, "pattern": "^(?!logs\\.)[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9_]*)+$"}
+      ]
+    },
+    "severity": {"enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]},
+    "mode": {"enum": ["PLAN", "APPLY"]},
+    "occurredAt": {"type": "string", "format": "date-time", "maxLength": 40},
+    "correlationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "causationId": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9._:-]+$"}
+      ]
+    },
+    "producer": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^(human|agent|service):[A-Za-z0-9._:-]+$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z][a-z0-9_]*)*$"
+    },
+    "code": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$"}
+      ]
+    },
+    "subjectRef": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160,
+      "pattern": "^[a-z][a-z0-9+.-]*:[A-Za-z0-9._:/-]+$"
+    },
+    "outcome": {"enum": ["OBSERVED", "ACCEPTED", "REJECTED", "SUCCEEDED", "FAILED"]},
+    "subjectState": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 1, "maxLength": 32, "pattern": "^[a-z][a-z0-9_]*$"}
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "inputHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "receiptRef": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "string", "minLength": 11, "maxLength": 160, "pattern": "^receipt://[A-Za-z0-9._:/-]+$"}
+      ]
+    },
+    "previousHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "eventHash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "rawOutputIncluded": {"const": false},
+    "secretMaterialIncluded": {"const": false}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$"
+        },
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }
+  }
+}

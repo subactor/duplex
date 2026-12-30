@@ -1,0 +1,12 @@
+{
+  "effects": [
+    "read"
+  ],
+  "id": "invoices-8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+  "kind": "svgdoc",
+  "name": "Faktury",
+  "revision": "8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+  "sha256": "8e7c826b09c9c95d63681cc754dbba4484fc3c2ca724141f7656b1ed6e669639",
+  "uri": "urn:example:dockuri:view:invoices:v1",
+  "version": "1.0.1"
+}

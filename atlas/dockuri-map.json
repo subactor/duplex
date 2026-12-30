@@ -1,0 +1,183 @@
+{
+  "source": "map.toon.yaml",
+  "sha256": "ed044783812dcbb34e189c5206d5bc5c9fea0b572bc05c4150f05f096e500a1d",
+  "entries": 4231,
+  "matches": [
+    {
+      "path": "uriloop/src/uriloop/eventstore.py",
+      "lines": 270,
+      "index_line": 1773,
+      "detail_line": 11770,
+      "symbol": "EventStore",
+      "gap": "D04",
+      "priority": "P0",
+      "review": "Porównać append, tail, put_artifact i wykrycie cofnięcia dziennika.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "paxlet/paxlet/store.py",
+      "lines": 383,
+      "index_line": 1047,
+      "detail_line": 5132,
+      "symbol": "_checked_package",
+      "gap": "D01",
+      "priority": "P0",
+      "review": "Sprawdzić kontrolę wersji, integralność pakietu i dowiązania przy przeniesieniu archiwum.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "paxlet/paxlet/resolver.py",
+      "lines": 182,
+      "index_line": 1043,
+      "detail_line": 5492,
+      "symbol": "ResolvedPackage",
+      "gap": "D01",
+      "priority": "P0",
+      "review": "Zestawić lokalne rozwiązywanie URN z wersją przypiętego pakietu.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "paxlet/paxlet/receipt.py",
+      "lines": 109,
+      "index_line": 1041,
+      "detail_line": 12340,
+      "symbol": "new_receipt",
+      "gap": "D05",
+      "priority": "P0",
+      "review": "Porównać pola receipt transportu i odrębnego odbioru.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "uripack/uripack/src/uripack_refactor/journal.py",
+      "lines": 29,
+      "index_line": 2174,
+      "detail_line": 13215,
+      "symbol": "verify_chain",
+      "gap": "D05",
+      "priority": "P0",
+      "review": "Włączono Journal i verify_chain z repo DockURI. Dopasować plik lokalny do identyfikatora GitHub.",
+      "source_status": "GITHUB_SUBSET"
+    },
+    {
+      "path": "willapx/apps/faktury/registry.py",
+      "lines": 391,
+      "index_line": 3411,
+      "detail_line": 10516,
+      "symbol": "get_registry",
+      "gap": "D17",
+      "priority": "P0",
+      "review": "Sprawdzić widoki i mapę wersji na przykładzie FakturApp2.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "willapx/apps/faktury/report_render.py",
+      "lines": 150,
+      "index_line": 3413,
+      "detail_line": 5926,
+      "symbol": "html_page",
+      "gap": "D17",
+      "priority": "P1",
+      "review": "Zbadać współdzielenie stałego szablonu HTML. Wykluczyć komponenty wysyłki.",
+      "source_status": "ATLAS_EQUIVALENT_PATH_READ"
+    },
+    {
+      "path": "uriloop/src/uriloop/ai/decision.py",
+      "lines": 380,
+      "index_line": 1750,
+      "detail_line": 5297,
+      "symbol": "d1_native",
+      "gap": "D14",
+      "priority": "P1",
+      "review": "Porównać typy opcji D1 i jawne odmowy, bez uruchamiania inferencji.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "dockuri/python/dockuri_uri_client.py",
+      "lines": 490,
+      "index_line": 757,
+      "detail_line": 7013,
+      "symbol": "call_uribus_d1_for_candidates",
+      "gap": "D14",
+      "priority": "P1",
+      "review": "Sprawdzić sygnatury i mapowanie identyfikatorów URI Bus, bez zdalnych wywołań.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "uri-process-router/uri_process_router/backends.py",
+      "lines": 455,
+      "index_line": 1347,
+      "detail_line": 4307,
+      "symbol": "OllamaSystemOneBackend",
+      "gap": "D14",
+      "priority": "P1",
+      "review": "Zestawić ABI propozycji z wersją modelu i schematem odpowiedzi.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "urirun-flow/urirun_flow/env_selection.py",
+      "lines": 491,
+      "index_line": 2538,
+      "detail_line": 8357,
+      "symbol": "_EnumSlot",
+      "gap": "D14",
+      "priority": "P1",
+      "review": "Porównać odmowę przy braku dopasowania oraz obsługę pojedynczej opcji.",
+      "source_status": "GITHUB_SOURCE_REVIEWED"
+    },
+    {
+      "path": "mcp/src/dockuri_mcp/registry.py",
+      "lines": 95,
+      "index_line": 948,
+      "detail_line": 11703,
+      "symbol": "closed_schema",
+      "gap": "D08",
+      "priority": "P1",
+      "review": "Zweryfikować zamknięte schematy MCP i wersję protokołu.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "mcp/src/dockuri_mcp/decision.py",
+      "lines": 99,
+      "index_line": 941,
+      "detail_line": 5480,
+      "symbol": "LocalDecision",
+      "gap": "D08",
+      "priority": "P1",
+      "review": "Zweryfikować ograniczenia formatów obsługiwanych lokalnie.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "urirun/adapters/python/urirun_node/_artifacts.py",
+      "lines": 111,
+      "index_line": 3105,
+      "detail_line": 12554,
+      "symbol": "_artifact_extension",
+      "gap": "D17",
+      "priority": "P1",
+      "review": "Porównać jawny zestaw MIME i limit rozmiaru. Nie zapisywać nazw dostarczonych w danych.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "willops/willops/artifact.py",
+      "lines": 57,
+      "index_line": 3984,
+      "detail_line": 13637,
+      "symbol": "list_all",
+      "gap": "D17",
+      "priority": "P2",
+      "review": "Sprawdzić put/get z tą samą wersją i niezmiennością zawartości.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "procache/src/procache/cache.py",
+      "lines": 705,
+      "index_line": 1223,
+      "detail_line": 8248,
+      "symbol": "SQLiteResponseCache",
+      "gap": "D06",
+      "priority": "P2",
+      "review": "Porównać obsługę wygasłych odpowiedzi i limitów miejsca. Nie przechowywać w cache autoryzacji.",
+      "source_status": "INDEX_ONLY"
+    }
+  ]
+}

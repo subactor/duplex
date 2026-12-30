@@ -1,0 +1,86 @@
+{
+  "python": "3.12.16",
+  "scope": "synthetic, sequential, rules, SQLite WAL FULL, no network or LLM, 3 warm-ups per file",
+  "samples": [
+    {
+      "file": "compact-40000.md",
+      "bytes": 40000,
+      "count": 50,
+      "commit": {
+        "p50_ms": 12.631,
+        "p95_ms": 24.69,
+        "p99_ms": 55.833
+      },
+      "in_process": {
+        "p50_ms": 18.537,
+        "p95_ms": 32.185,
+        "p99_ms": 60.145
+      },
+      "serial_cases_s": 48.1
+    },
+    {
+      "file": "dense-40960.md",
+      "bytes": 40960,
+      "count": 50,
+      "commit": {
+        "p50_ms": 5.111,
+        "p95_ms": 7.524,
+        "p99_ms": 30.337
+      },
+      "in_process": {
+        "p50_ms": 7.707,
+        "p95_ms": 11.033,
+        "p99_ms": 32.977
+      },
+      "serial_cases_s": 116.3
+    },
+    {
+      "file": "mix-40000.md",
+      "bytes": 40000,
+      "count": 50,
+      "commit": {
+        "p50_ms": 6.651,
+        "p95_ms": 9.679,
+        "p99_ms": 10.731
+      },
+      "in_process": {
+        "p50_ms": 9.718,
+        "p95_ms": 12.789,
+        "p99_ms": 17.625
+      },
+      "serial_cases_s": 98.5
+    },
+    {
+      "file": "mix-40960.md",
+      "bytes": 40960,
+      "count": 50,
+      "commit": {
+        "p50_ms": 6.979,
+        "p95_ms": 10.4,
+        "p99_ms": 35.92
+      },
+      "in_process": {
+        "p50_ms": 10.14,
+        "p95_ms": 14.797,
+        "p99_ms": 38.891
+      },
+      "serial_cases_s": 90.5
+    },
+    {
+      "file": "pl-40000.md",
+      "bytes": 40000,
+      "count": 50,
+      "commit": {
+        "p50_ms": 6.165,
+        "p95_ms": 8.597,
+        "p99_ms": 12.531
+      },
+      "in_process": {
+        "p50_ms": 9.365,
+        "p95_ms": 13.3,
+        "p99_ms": 16.59
+      },
+      "serial_cases_s": 104.7
+    }
+  ]
+}

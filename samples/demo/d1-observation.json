@@ -1,0 +1,9 @@
+{
+  "schema": "lab.d1-observation/v1",
+  "request_sha256": "e84c56bb7cc7131b4513dfc2041e4abdc794311e88cb82522af93795c611c68c",
+  "classification": "REVIEW_ONLY",
+  "reason": "UNVERIFIED_CANDIDATE",
+  "candidate_id": "AA",
+  "execution_authority": false,
+  "verified": false
+}

@@ -1,0 +1,3 @@
+# Closed GBNF selection grammar for projection VIEWS_V1
+root ::= "{\"projection\":\"VIEWS_V1\",\"uri\":" uri "}"
+uri ::= "\"urn:example:dockuri:view:invoices:v1\"" | "\"urn:example:dockuri:view:products:v1\""

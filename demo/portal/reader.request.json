@@ -1,0 +1,37 @@
+{
+  "schema": "lab.author-request/v1",
+  "identity": {
+    "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+    "flow": "portal",
+    "flow_version": "1.0.0",
+    "brief_sha256": "c0b7d2d8874c79e05e2a1ba7fa7227892268b00f784f5f6fb5678514798bbd28",
+    "conversation_id": "review-42",
+    "case_id": "atlas-42",
+    "source": {
+      "uri": "urn:example:dockuri:view:invoices:v1",
+      "revision": "8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+      "sha256": "8e7c826b09c9c95d63681cc754dbba4484fc3c2ca724141f7656b1ed6e669639"
+    },
+    "catalog_pin": "sha256:3ea2f6b0735a1057a609eac34fee42c5ab5809290db18f714331fbf30df2c2b5",
+    "project": "wellmanifest/registry"
+  },
+  "node": "reader",
+  "author": "author",
+  "port": {
+    "role": "writer",
+    "family": "slm",
+    "contract": "lab.draft/v1",
+    "model_ref": "local-dsl-writer"
+  },
+  "template": "urn:example:duplex:template:cards:1.0.0:py-card",
+  "format": "py",
+  "requires": {
+    "spec": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1"
+  },
+  "content": {
+    "title": "Przegląd widoku faktur",
+    "summary": "Sprawdź pochodzenie widoku przed niezależnym odbiorem."
+  },
+  "execution_authority": false,
+  "request_sha256": "8ffbddae2c93a1ec5939b9783cad18dc7deeb848c274f853f071bc7ad449ff2c"
+}

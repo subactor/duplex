@@ -1,0 +1,471 @@
+{
+  "sha256": "9f7b29cb3fa383f205a8dcf6f5520775419ef3904bfb8063bad05609dbb7fbb7",
+  "kind": "delta",
+  "verified_pairs": 116,
+  "projects": [
+    {
+      "repo": "anonflow-com/anonflow-handoff",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "cotutorial/cotutorial",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "cotutorial/docs",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/artifact2dsl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twin",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twin-projects",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twinapi",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twinpart",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twinstudio",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "dockuri/uripack",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "heyasa/ecosystem-hi",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "heyasa/pagevm-wasm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "moditok/moditok",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "onitok/onitok",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "onmykey/atlas-audio-bridge",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "onmykey/atlas-pi-audio",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "onmykey/hid",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqllm/oqllm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/dsllm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/dsllm-browser",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/oql-scenario",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/oqlos",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/oqlos-com",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/org-metadata",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/pay",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/pay-oqlos-com",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/pilcd",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/usb-adc-dfr1184",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/usb-adc-mcp2221",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/user",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "personauth/docs",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "personauth/php",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/artifact-resolver",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/atlas",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/atlas-agent",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/fabless",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/interaction-form",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/offer-studio",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/paxlet",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/pay-szybkawycena-pl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/serwis-maszynowy",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/szybkawycena",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/uripot",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/agent-telemetry",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/apifit",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/complementarity",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/fixmem",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/fixos",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/fixswap",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/flowguard",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/gitev",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/koru",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/nxdo",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/planfile",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/coding-agent",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/hostguard",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/twin-bench",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/twin-graph",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "taskinity/api",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "taskinity/docs",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "taskinity/python",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "taskinity/www",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/uri2flow",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/uricontrol",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/uriresolver",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/urisys",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/urisys-automation-lab",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/uritransport",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tom-sapletta-com/onlydsl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "uritime/uribus",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "uritime/uribus-mqtt",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "uritime/urireactor",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "uritime/urtlog",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/atlas-agent",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/auth-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/autonomy",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/code-dsl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/complementarity",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/conversation-atlas",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/conversation-protocol",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/deployment",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/docs",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/dsl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/gesture-control",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/hostguard",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/legal-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/llm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/new-project",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/nl-dsl-llm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/nohardcode",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/offer",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/opportunity-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/oql",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/pcb",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/policy-dsl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/portal",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/project-evidence",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/project-ssot",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/registry",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/saas-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/sch",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/scope",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/secrets",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/semver",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/ssot",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/taskand",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/twin-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/urg",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/uribench",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/uriprocess",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/validation-attestation",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/wellm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/wellman",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/www",
+      "dsl_candidates": []
+    }
+  ]
+}

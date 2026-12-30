@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" role="img" aria-labelledby="title">
+<title id="title">Wynik obserwacji • CANDIDATE</title><rect width="860" height="360" fill="#f3f6f5"/><rect width="10" height="360" fill="#0c7767"/>
+<g font-family="sans-serif" fill="#173340"><text x="42" y="52" font-size="16" letter-spacing="2">REGISTRY DUPLEX  /  ZDARZENIE 2</text>
+<text x="42" y="117" font-weight="bold" font-size="36">CANDIDATE</text>
+<text x="42" y="155" font-size="20">CATALOG_LOOKUP</text>
+<path d="M42 183H815" stroke="#a2c6be"/>
+<text x="42" y="222" font-size="18">wellmanifest/registry  ·  PIN_MATCH</text>
+<text x="42" y="258" font-family="monospace" font-size="15">9ecefcb7e3d74e784c5f6e7c4d504d99a677c3c84959af6d728821ca4615ce44</text>
+<text x="42" y="319" fill="#086d64" font-size="17">Odbiór UNKNOWN  ·  Widok bez uprawnień wykonawczych</text></g></svg>

@@ -1,0 +1,8 @@
+{
+  "schema": "lab.draft/v1",
+  "author": "designer",
+  "node": "web",
+  "request_sha256": "9bcaaf3e31c2d9efb79523761b8fffbdc625a8b622a71f01711ce63e9a872467",
+  "title": "Widok do oceny",
+  "summary": "Zweryfikuj źródło dokumentu w rejestrze."
+}

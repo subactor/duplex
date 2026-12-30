@@ -1,0 +1,107 @@
+[
+  {
+    "path": "development/github.com/cotutorial/cotutorial/docs/research/markdown-oql-handoff/examples/atlas/Atlas-Qualification-CoTutorial.oql",
+    "sha256": "3f88cb5eb231518f244760cb00f708c19dd1a9ee8c86aec7f3bf3a98e63c029b",
+    "local": "atlas/reference/cotutorial/cotutorial/Atlas-Qualification-CoTutorial.oql"
+  },
+  {
+    "path": "development/github.com/uritime/urireactor/docs/bench/poa-research/hypothesis.schema.json",
+    "sha256": "377515039b3f591e3aa4350f22b0e6bf4fcf766702e16e90a91f700ef1a2f037",
+    "local": "atlas/reference/uritime/urireactor/hypothesis.schema.json"
+  },
+  {
+    "path": "development/github.com/uritime/urireactor/docs/evidence/native-adoption.schema.json",
+    "sha256": "c1aa529f4bca71322253754ecd9f0e4db42163ce8d94cd1385bd3e5057153309",
+    "local": "atlas/reference/uritime/urireactor/native-adoption.schema.json"
+  },
+  {
+    "path": "development/github.com/uritime/urireactor/docs/evidence/native-propagation-request.schema.json",
+    "sha256": "25b189eb11402137afc67d5a53c426a6b91e083dfa0ca03e720b0bbeebe33beb",
+    "local": "atlas/reference/uritime/urireactor/native-propagation-request.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/profiles/device/device.policy",
+    "sha256": "4d1557821e5e23a87c9ebc114eb54c8b0e3e33345539183fc77d139e13e44691",
+    "local": "atlas/reference/wellmanifest/policy-dsl/device.policy"
+  },
+  {
+    "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/profiles/sales/subactor-sales.policy",
+    "sha256": "93f0ac1f9c0ebacd539d2f5cddcec16e090426aa2510260cf7669ae22f2dbe67",
+    "local": "atlas/reference/wellmanifest/policy-dsl/subactor-sales.policy"
+  },
+  {
+    "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/device-decision.schema.json",
+    "sha256": "a1951c5d4ef6ab94a4fb19a842fc35dc87c8ebb0f3fb3e0184f53a1d36639ed0",
+    "local": "atlas/reference/wellmanifest/policy-dsl/device-decision.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/device-request.schema.json",
+    "sha256": "4a5b60d74ea3757a0b51446f75604eddf0ec534f939b4a2e18c1e1028bf4cf11",
+    "local": "atlas/reference/wellmanifest/policy-dsl/device-request.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/policy-ir.schema.json",
+    "sha256": "5aa8d5432833c5a027d23948a4fe6217b7e99350503d73dc3ba428c4390750ed",
+    "local": "atlas/reference/wellmanifest/policy-dsl/policy-ir.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/sales-decision.schema.json",
+    "sha256": "8878187cff80e371be04a4dda0827c0de359e1e25880b1895aa181b747db83a0",
+    "local": "atlas/reference/wellmanifest/policy-dsl/sales-decision.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/sales-request.schema.json",
+    "sha256": "f55087d714dc9812bee7bf0d234b29ca27bc04a818fe45635cba6958e513a929",
+    "local": "atlas/reference/wellmanifest/policy-dsl/sales-request.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/uribench/docs/evidence/native/models/uribench-execution-record.schema.json",
+    "sha256": "01cfc72034ff522126b5deb9d3b4462fdb3df36c2c93c0e228906430b9ba776b",
+    "local": "atlas/reference/wellmanifest/uribench/uribench-execution-record.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/uribench/docs/evidence/native/models/uribench-policy.schema.json",
+    "sha256": "dce5522f7cd5f7a664ce941661f31b13136496827acca3398f0acd19583e171c",
+    "local": "atlas/reference/wellmanifest/uribench/uribench-policy.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/legal-lifecycle/standard/legal-lifecycle.schema.json",
+    "sha256": "b42fdb1571f159806e5de3ecda6a442e515ec1f06837c6094230d1874e71fa13",
+    "local": "atlas/reference/wellmanifest/www/legal-lifecycle.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/llm/models/llm-profile.schema.json",
+    "sha256": "bbe753e314079557ecc75621bc2c7126fe6c080049c957268e47d64f112f06e4",
+    "local": "atlas/reference/wellmanifest/www/llm-profile.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/llm/models/request.schema.json",
+    "sha256": "1ece37fecc5593e7fac2a88dbbff5cd2165db74bcca24ebeb92649cde4bb25d9",
+    "local": "atlas/reference/wellmanifest/www/request.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/llm/models/response.schema.json",
+    "sha256": "3141f8c26e079348822e6c28c7784bf368e08c057d2f7d80be010414b7ae8106",
+    "local": "atlas/reference/wellmanifest/www/response.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/product-lifecycle/standard/product-lifecycle.schema.json",
+    "sha256": "16919f7e071cae968cc0dfc87aae154ee7e2a29dee943c9901217c72c0208752",
+    "local": "atlas/reference/wellmanifest/www/product-lifecycle.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/sorust/docs/schemas/sorust.php-component.v1.schema.json",
+    "sha256": "146cd375ea76ced3bb581bbfad52f71e8fbc885d6e38743e595b57dcdce3479f",
+    "local": "atlas/reference/wellmanifest/www/sorust.php-component.v1.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/ticket-lifecycle/standard/split-plan.schema.json",
+    "sha256": "55fab2cfde52c2e21d1aa76769213d3981e15b4c7026760bba7380cca02a5bb6",
+    "local": "atlas/reference/wellmanifest/www/split-plan.schema.json"
+  },
+  {
+    "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/ticket-lifecycle/standard/ticket-execution-lease.schema.json",
+    "sha256": "b9f9e616942ea31b318e4a5f83ae365a298239c5c2be9967f09a0605ffb2e662",
+    "local": "atlas/reference/wellmanifest/www/ticket-execution-lease.schema.json"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "schema": "lab.card/v1",
+  "case_id": {{case_json}},
+  "title": {{title_json}},
+  "summary": {{summary_json}},
+  "source": {{source_json}},
+  "execution_authority": false
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "case_id": "compact-40000",
+    "expected": "EVIDENCE_FOUND",
+    "evidence_ids": [
+      "E-B"
+    ],
+    "reason": "NATIVE_FAILURE",
+    "target_line_in_jsonl": 2,
+    "source": "synthetic",
+    "not_for_training": true
+  },
+  {
+    "case_id": "mix-40000",
+    "expected": "EVIDENCE_FOUND",
+    "evidence_ids": [
+      "E-B"
+    ],
+    "reason": "NATIVE_FAILURE",
+    "target_line_in_jsonl": 119,
+    "source": "synthetic",
+    "not_for_training": true
+  },
+  {
+    "case_id": "mix-40960",
+    "expected": "EVIDENCE_FOUND",
+    "evidence_ids": [
+      "E-B"
+    ],
+    "reason": "NATIVE_FAILURE",
+    "target_line_in_jsonl": 243,
+    "source": "synthetic",
+    "not_for_training": true
+  },
+  {
+    "case_id": "dense-40960",
+    "expected": "EVIDENCE_FOUND",
+    "evidence_ids": [
+      "E-B"
+    ],
+    "reason": "NATIVE_FAILURE",
+    "target_line_in_jsonl": 65,
+    "source": "synthetic",
+    "not_for_training": true
+  },
+  {
+    "case_id": "pl-40000",
+    "expected": "EVIDENCE_FOUND",
+    "evidence_ids": [
+      "E-B"
+    ],
+    "reason": "NATIVE_FAILURE",
+    "target_line_in_jsonl": 138,
+    "source": "synthetic",
+    "not_for_training": true
+  }
+]

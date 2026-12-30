@@ -1,0 +1,115 @@
+{
+  "schema": "lab.d1-observation/v1",
+  "request_sha256": "02800d5d378495e1bb80888f74eea3f3901ae68f7cde2b2453014646e318e2ba",
+  "classification": "REVIEW_ONLY",
+  "reason": "UNVERIFIED_CANDIDATE",
+  "candidate_id": "portal",
+  "execution_authority": false,
+  "verified": false,
+  "decision": "PROPOSE_ONLY",
+  "automatic_transition": false,
+  "proposed_graph": {
+    "id": "portal",
+    "version": 1,
+    "kind": "dependency",
+    "nodes": [
+      {
+        "id": "spec",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:dsl-card",
+        "depends_on": [],
+        "payload": {
+          "author": "author",
+          "format": "dsl",
+          "execution_authority": false
+        }
+      },
+      {
+        "id": "graphic",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:svg-card",
+        "depends_on": [
+          "spec"
+        ],
+        "payload": {
+          "author": "designer",
+          "format": "svg",
+          "execution_authority": false
+        }
+      },
+      {
+        "id": "module",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:js-card",
+        "depends_on": [
+          "spec"
+        ],
+        "payload": {
+          "author": "author",
+          "format": "js",
+          "execution_authority": false
+        }
+      },
+      {
+        "id": "reader",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:py-card",
+        "depends_on": [
+          "spec"
+        ],
+        "payload": {
+          "author": "author",
+          "format": "py",
+          "execution_authority": false
+        }
+      },
+      {
+        "id": "web",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:html-card",
+        "depends_on": [
+          "spec",
+          "graphic"
+        ],
+        "payload": {
+          "author": "designer",
+          "format": "html",
+          "execution_authority": false
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "spec",
+        "to": "graphic",
+        "type": "data"
+      },
+      {
+        "from": "spec",
+        "to": "module",
+        "type": "data"
+      },
+      {
+        "from": "spec",
+        "to": "reader",
+        "type": "data"
+      },
+      {
+        "from": "spec",
+        "to": "web",
+        "type": "data"
+      },
+      {
+        "from": "graphic",
+        "to": "web",
+        "type": "data"
+      }
+    ]
+  },
+  "intent_match": true
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "schema": "lab.agent-snapshot/v1",
+    "profile": "doctor",
+    "model_ref": "d1:2b",
+    "question_id": "doctor_next_action",
+    "state": {
+      "repository": "",
+      "pr": null,
+      "merge_readiness": "",
+      "status": "blocked",
+      "summary": {
+        "high": 2
+      },
+      "findings_count": null,
+      "error": null
+    },
+    "option_count": 2,
+    "execution_authority": false,
+    "verified": false
+  },
+  {
+    "schema": "lab.agent-snapshot/v1",
+    "profile": "guard",
+    "model_ref": "d1:3b",
+    "question_id": "guard_next_action",
+    "state": {
+      "policyId": "unknown",
+      "source": "unknown",
+      "counts": {
+        "observations": 1,
+        "tickets": 0,
+        "blockProposals": 0,
+        "notifications": 0,
+        "skippedInUse": 0
+      },
+      "top_kinds": [
+        "stale"
+      ]
+    },
+    "option_count": 4,
+    "execution_authority": false,
+    "verified": false
+  }
+]

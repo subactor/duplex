@@ -1,0 +1,20 @@
+{
+  "schema": "wellmanifest.llm-request/v1",
+  "requestId": "req-lab06-0001",
+  "operation": "artifact.resolve",
+  "intent": {
+    "schema": "lab.slice/v1",
+    "case": "pl-40000",
+    "asset": "R99",
+    "revision": 7
+  },
+  "limits": {
+    "maxItems": 1,
+    "maxBytes": 600,
+    "timeoutSeconds": 2
+  },
+  "authority": "read-only",
+  "contextRefs": [
+    "artifact://subactor/lab06/pl-40000/r7"
+  ]
+}

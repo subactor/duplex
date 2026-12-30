@@ -1,0 +1,146 @@
+[
+  {
+    "id": "D01",
+    "priority": "P0",
+    "area": "Registry i zaufanie",
+    "status": "PARTIAL",
+    "repo": "wellmanifest/registry",
+    "gap": "Lokalnie sprawdzone dwa skróty projekcji, źródło Policy i ID. Brak uwierzytelnienia autora, kompletnej walidacji domenowej i TTL.",
+    "acceptance": "Zestawić kontrolę z natywnym checkerem na zgodnych i uszkodzonych artefaktach. Wymagać udokumentowanego źródła zaufania."
+  },
+  {
+    "id": "D02",
+    "priority": "P0",
+    "area": "116 katalogów",
+    "status": "PARTIAL",
+    "repo": "prototypowanie/atlas",
+    "gap": "116 par zidentyfikowanych, 39 bez źródłowego SHA. Obecne rewizje i dostępność checkoutów Toma UNKNOWN.",
+    "acceptance": "Uruchomić pasywny indeks lokalny. Dla każdej pozycji przypisać wersję, rozbieżność lub wyjaśnione N/A. Nie instalować całego drzewa w ciemno."
+  },
+  {
+    "id": "D03",
+    "priority": "P0",
+    "area": "Tożsamość i izolacja",
+    "status": "NOT_RUN",
+    "repo": "wellmanifest/auth-lifecycle",
+    "gap": "ID rozmowy i actor_id nie uwierzytelniają nadawcy. Brak ACL, TLS, izolacji użytkowników i kontroli odbiorców MQTT.",
+    "acceptance": "Przed wyjściem poza prywatne laboratorium potwierdzić odrębnymi testami tożsamość i niedostępność cudzych rozmów."
+  },
+  {
+    "id": "D04",
+    "priority": "P0",
+    "area": "Wieloinstancyjność",
+    "status": "NOT_RUN",
+    "repo": "uritime/uribus",
+    "gap": "Jedna instancja SQLite. Druga mogłaby błędnie uznać bieżącą pracę pierwszej za przerwaną. Brak dowodu dla aktualnego URI Bus.",
+    "acceptance": "Test dwóch czytników/producentów w izolacji, kontrolowane duplikaty po 500 i po restarcie na przypiętej wersji. Nie współdzielić aktywnej bazy do czasu kwalifikacji."
+  },
+  {
+    "id": "D05",
+    "priority": "P0",
+    "area": "Odtwarzanie wyników",
+    "status": "PARTIAL",
+    "repo": "uritime/urireactor",
+    "gap": "W toku po przerwaniu zwracane jest UNKNOWN, bez automatycznego ponowienia. Nie ma niezależnego źródła rozliczającego wynik zewnętrzny.",
+    "acceptance": "Test przed i po zapisie, zestawienie ze źródłem wyniku i niezależnym receipt. Brak potwierdzenia nie może zmienić się w PASS."
+  },
+  {
+    "id": "D06",
+    "priority": "P0",
+    "area": "Rozmiar danych i retencja",
+    "status": "PARTIAL",
+    "repo": "uritime/urtlog",
+    "gap": "Limity liczby oczekujących i wejścia są aktywne. Historia, rezultat i WAL nie mają polityki retencji, brak redakcji sekretów.",
+    "acceptance": "Przed danymi rzeczywistymi ustalić minimalne pola, retencję, budżet dysku i ochronę danych. Zbadać replay po retencji."
+  },
+  {
+    "id": "D07",
+    "priority": "P1",
+    "area": "MQTT 5 i wznowienie",
+    "status": "NOT_RUN",
+    "repo": "uritime/uribus-mqtt",
+    "gap": "Testowany broker MQTT 3.1.1 TCP/WS. Tryb v5, expiry, utrata połączenia, ponowna dostawa i ACL niekwalifikowane. ACK ramek nie ma trwałego outboxa.",
+    "acceptance": "Sprawdzić MQTT 5 na osobnym brokerze z przerwaniem sesji, MQTT PUBACK, powtórkami, wygaśnięciem i stanem retained."
+  },
+  {
+    "id": "D08",
+    "priority": "P1",
+    "area": "MCP 2026",
+    "status": "NOT_RUN",
+    "repo": "wellmanifest/llm",
+    "gap": "Klient i serwer testowano z MCP 2025-11-25. Wydanie 2026-07-28 zmienia inicjalizację i wersjonowanie.",
+    "acceptance": "Testować odrębny adapter 2026, server/discover, _meta i odrzucanie nieobsługiwanej wersji."
+  },
+  {
+    "id": "D09",
+    "priority": "P1",
+    "area": "Ciągłość źródeł",
+    "status": "PARTIAL",
+    "repo": "semcod/nxdo",
+    "gap": "Czysta projekcja syntetycznych obserwacji jest osobnym modułem. Brak pobierania GitHub i OneDev ani weryfikacji pełnej historii.",
+    "acceptance": "Porównać dopuszczone migawki z referencyjnym SHA i attempt. Brak zdarzenia oznaczać jako lukę, nie zakładać redostarczenia GitHub."
+  },
+  {
+    "id": "D10",
+    "priority": "P1",
+    "area": "Rozmowa i pamięć",
+    "status": "PARTIAL",
+    "repo": "wellmanifest/conversation-protocol",
+    "gap": "Każda wiadomość zawiera pełny stan pytania. reply_to oznacza relację, bez automatycznego dołączenia dawnych danych. Brak natywnego importu zdarzeń tematu.",
+    "acceptance": "Porównać projekcję obu logów i zamknięcie braków seq. Tylko jawnie wskazane zależności tej rewizji mogą tworzyć kontekst."
+  },
+  {
+    "id": "D11",
+    "priority": "P1",
+    "area": "Wydajność transportu",
+    "status": "PARTIAL",
+    "repo": "tellmesh/uritransport",
+    "gap": "Pomiar sekwencyjny lokalnych reguł. Brak p95/p99 sieci, presji wielu klientów i puli trwałych połączeń. Walidacja i SQLite są synchroniczne na pętli.",
+    "acceptance": "Zmierz 1, 8, 32 klientów dla każdego transportu. Raportuj stratę, opóźnienie ACK, backlog i czas wznowienia. Porównaj z natywnym adapterem."
+  },
+  {
+    "id": "D12",
+    "priority": "P1",
+    "area": "Semantyka DSL",
+    "status": "PARTIAL",
+    "repo": "cotutorial/cotutorial",
+    "gap": "Dwa profile laboratoryjne i przykłady źródłowe. Natywne AST CoTutorial, Policy DSL i OQL nie są wspólnym parserem tej wersji.",
+    "acceptance": "Zestawić wynik na wspólnych dokumentach z przypiętymi parserami. Błąd lub utrata pól zamyka ścieżkę."
+  },
+  {
+    "id": "D13",
+    "priority": "P1",
+    "area": "Zgodność REST",
+    "status": "PARTIAL",
+    "repo": "semcod/apifit",
+    "gap": "Działa część Chat Completions. SSE publikuje cały zwalidowany dokument po zakończeniu. Brak tokenowego streamingu, Responses API i pełnego OpenAPI dla ciał JSON.",
+    "acceptance": "Zestawić korpus żądań rzeczywistych klientów z kontraktami i odrzuceniami. Bez poszerzania funkcji wykonawczych."
+  },
+  {
+    "id": "D14",
+    "priority": "P2",
+    "area": "Jakość modeli",
+    "status": "NOT_RUN",
+    "repo": "oqlos/dsllm",
+    "gap": "Adapter lokalny sprawdzono na symulowanym HTTP. Brak rzeczywistej inferencji, etykiet domenowych, LoRA i pomiaru sprzętu Toma.",
+    "acceptance": "Po G19 i warunkach #28 porównać ranking, 0.8B i 2B na tych samych przypadkach. d1 wymaga osobnego interfejsu."
+  },
+  {
+    "id": "D15",
+    "priority": "P2",
+    "area": "Niezależna ocena",
+    "status": "NOT_RUN",
+    "repo": "subactor/twin-bench",
+    "gap": "Wyniki zawsze verified=false. Lokalny test i potwierdzenie transportu nie stanowią atestacji.",
+    "acceptance": "Wyjaśnić wcześniejszy FAIL powiązania raportu. Powtórzyć na tej samej wersji danych i uzyskać niezależny werdykt."
+  },
+  {
+    "id": "D16",
+    "priority": "P1",
+    "area": "Pochodzenie, wersje i migracje",
+    "status": "PARTIAL",
+    "repo": "wellmanifest/semver",
+    "gap": "API v1 i paczka v0.2.0. Brak migracji SQLite i przypięcia wersji selektora dla pierwotnego żądania w fazie new.",
+    "acceptance": "Oddzielne pliki DB per wersja i konfiguracja. Porównać wznowienie przed zmianą kodu z migrowaną kopią."
+  }
+]

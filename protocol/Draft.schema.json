@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "lab.draft/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "author": {
+      "pattern": "^[a-z][a-z0-9-]{0,47}$",
+      "title": "Author",
+      "type": "string"
+    },
+    "request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Sha256",
+      "type": "string"
+    },
+    "node": {
+      "pattern": "^[a-z][a-z0-9-]{0,47}$",
+      "title": "Node",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 39,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+      "title": "Title",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 420,
+      "minLength": 1,
+      "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "author",
+    "request_sha256",
+    "node",
+    "title",
+    "summary"
+  ],
+  "title": "Draft",
+  "type": "object"
+}

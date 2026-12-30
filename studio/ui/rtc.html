@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subactor Duplex • próba WebRTC</title>
+<link rel="stylesheet" href="/studio/rtc.css">
+<main>
+<header><a href="/">← Registry Studio</a><span>SUBACTOR DUPLEX · 0.8</span></header>
+<h1>Próba ciągłości rozmowy</h1>
+<p>Dwa końce połączenia w tej karcie. Tylko fikcyjne dane, ruchomy obraz i dwie ścieżki ciszy. Kamera i mikrofon pozostają wyłączone.</p>
+<video id="video" muted autoplay playsinline></video>
+<canvas id="canvas" width="900" height="240" hidden></canvas>
+<div class="stats">
+<div>Obraz<strong id="frames">—</strong></div><div>Audio A / B<strong id="sound">—</strong></div>
+<div>Podgląd AR<strong id="preview">—</strong></div><div>Registry<strong id="state">—</strong></div></div>
+<p id="info" role="status">Rozpocznij bez zapisu. Sprawdź kanały danych i liczniki odebranych pakietów.</p>
+<div class="buttons"><button id="go">Połącz</button><button id="end" disabled>Zakończ</button>
+<button id="poll">Odczytaj stan</button></div>
+<h2>Próba z zapisem</h2>
+<p>Zapis dotyczy jednej próbki 40 000 B w lokalnym dzienniku SQLite. Ponowienie używa tego samego identyfikatora. Zakończenie połączenia zachowuje zapis.</p>
+<label><input id="lost" type="checkbox" checked> Pomiń zwrotny ACK po zapisie</label>
+<div class="buttons"><button id="save" disabled>Zapisz próbkę</button></div>
+<pre id="log" aria-live="polite"></pre>
+</main><script src="/studio/rtc-policy.js"></script><script src="/studio/rtc.js"></script></html>

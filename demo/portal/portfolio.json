@@ -1,0 +1,504 @@
+{
+  "schema": "lab.portfolio/v1",
+  "identity": {
+    "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+    "flow": "portal",
+    "flow_version": "1.0.0",
+    "brief_sha256": "c0b7d2d8874c79e05e2a1ba7fa7227892268b00f784f5f6fb5678514798bbd28",
+    "conversation_id": "review-42",
+    "case_id": "atlas-42",
+    "source": {
+      "uri": "urn:example:dockuri:view:invoices:v1",
+      "revision": "8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+      "sha256": "8e7c826b09c9c95d63681cc754dbba4484fc3c2ca724141f7656b1ed6e669639"
+    },
+    "catalog_pin": "sha256:3ea2f6b0735a1057a609eac34fee42c5ab5809290db18f714331fbf30df2c2b5",
+    "project": "wellmanifest/registry"
+  },
+  "graph": {
+    "id": "portal",
+    "version": 1,
+    "kind": "dependency",
+    "nodes": [
+      {
+        "id": "spec",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:dsl-card",
+        "depends_on": [],
+        "payload": {
+          "author": "author",
+          "format": "dsl",
+          "execution_authority": false
+        }
+      },
+      {
+        "id": "graphic",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:svg-card",
+        "depends_on": [
+          "spec"
+        ],
+        "payload": {
+          "author": "designer",
+          "format": "svg",
+          "execution_authority": false
+        }
+      },
+      {
+        "id": "module",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:js-card",
+        "depends_on": [
+          "spec"
+        ],
+        "payload": {
+          "author": "author",
+          "format": "js",
+          "execution_authority": false
+        }
+      },
+      {
+        "id": "reader",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:py-card",
+        "depends_on": [
+          "spec"
+        ],
+        "payload": {
+          "author": "author",
+          "format": "py",
+          "execution_authority": false
+        }
+      },
+      {
+        "id": "web",
+        "kind": "artifact",
+        "operation": "preview",
+        "uri": "urn:example:duplex:template:cards:1.0.0:html-card",
+        "depends_on": [
+          "spec",
+          "graphic"
+        ],
+        "payload": {
+          "author": "designer",
+          "format": "html",
+          "execution_authority": false
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "spec",
+        "to": "graphic",
+        "type": "data"
+      },
+      {
+        "from": "spec",
+        "to": "module",
+        "type": "data"
+      },
+      {
+        "from": "spec",
+        "to": "reader",
+        "type": "data"
+      },
+      {
+        "from": "spec",
+        "to": "web",
+        "type": "data"
+      },
+      {
+        "from": "graphic",
+        "to": "web",
+        "type": "data"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "schema": "lab.author-request/v1",
+      "identity": {
+        "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+        "flow": "portal",
+        "flow_version": "1.0.0",
+        "brief_sha256": "c0b7d2d8874c79e05e2a1ba7fa7227892268b00f784f5f6fb5678514798bbd28",
+        "conversation_id": "review-42",
+        "case_id": "atlas-42",
+        "source": {
+          "uri": "urn:example:dockuri:view:invoices:v1",
+          "revision": "8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+          "sha256": "8e7c826b09c9c95d63681cc754dbba4484fc3c2ca724141f7656b1ed6e669639"
+        },
+        "catalog_pin": "sha256:3ea2f6b0735a1057a609eac34fee42c5ab5809290db18f714331fbf30df2c2b5",
+        "project": "wellmanifest/registry"
+      },
+      "node": "spec",
+      "author": "author",
+      "port": {
+        "role": "writer",
+        "family": "slm",
+        "contract": "lab.draft/v1",
+        "model_ref": "local-dsl-writer"
+      },
+      "template": "urn:example:duplex:template:cards:1.0.0:dsl-card",
+      "format": "dsl",
+      "requires": {},
+      "content": {
+        "title": "Przegląd widoku faktur",
+        "summary": "Sprawdź pochodzenie widoku przed niezależnym odbiorem."
+      },
+      "execution_authority": false,
+      "request_sha256": "663318f0ed7713e69bc8139b92ada7afa8f8b0b0d505af3e86ab993a3a616e7e"
+    },
+    {
+      "schema": "lab.author-request/v1",
+      "identity": {
+        "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+        "flow": "portal",
+        "flow_version": "1.0.0",
+        "brief_sha256": "c0b7d2d8874c79e05e2a1ba7fa7227892268b00f784f5f6fb5678514798bbd28",
+        "conversation_id": "review-42",
+        "case_id": "atlas-42",
+        "source": {
+          "uri": "urn:example:dockuri:view:invoices:v1",
+          "revision": "8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+          "sha256": "8e7c826b09c9c95d63681cc754dbba4484fc3c2ca724141f7656b1ed6e669639"
+        },
+        "catalog_pin": "sha256:3ea2f6b0735a1057a609eac34fee42c5ab5809290db18f714331fbf30df2c2b5",
+        "project": "wellmanifest/registry"
+      },
+      "node": "graphic",
+      "author": "designer",
+      "port": {
+        "role": "writer",
+        "family": "llm",
+        "contract": "lab.draft/v1",
+        "model_ref": "local-view-writer"
+      },
+      "template": "urn:example:duplex:template:cards:1.0.0:svg-card",
+      "format": "svg",
+      "requires": {
+        "spec": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1"
+      },
+      "content": {
+        "title": "Przegląd widoku faktur",
+        "summary": "Sprawdź pochodzenie widoku przed niezależnym odbiorem."
+      },
+      "execution_authority": false,
+      "request_sha256": "260023652fbcf6fd38a5f8ca9ea2d12b3054e551e4c96f9a6fb75f58aaa8a28a"
+    },
+    {
+      "schema": "lab.author-request/v1",
+      "identity": {
+        "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+        "flow": "portal",
+        "flow_version": "1.0.0",
+        "brief_sha256": "c0b7d2d8874c79e05e2a1ba7fa7227892268b00f784f5f6fb5678514798bbd28",
+        "conversation_id": "review-42",
+        "case_id": "atlas-42",
+        "source": {
+          "uri": "urn:example:dockuri:view:invoices:v1",
+          "revision": "8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+          "sha256": "8e7c826b09c9c95d63681cc754dbba4484fc3c2ca724141f7656b1ed6e669639"
+        },
+        "catalog_pin": "sha256:3ea2f6b0735a1057a609eac34fee42c5ab5809290db18f714331fbf30df2c2b5",
+        "project": "wellmanifest/registry"
+      },
+      "node": "module",
+      "author": "author",
+      "port": {
+        "role": "writer",
+        "family": "slm",
+        "contract": "lab.draft/v1",
+        "model_ref": "local-dsl-writer"
+      },
+      "template": "urn:example:duplex:template:cards:1.0.0:js-card",
+      "format": "js",
+      "requires": {
+        "spec": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1"
+      },
+      "content": {
+        "title": "Przegląd widoku faktur",
+        "summary": "Sprawdź pochodzenie widoku przed niezależnym odbiorem."
+      },
+      "execution_authority": false,
+      "request_sha256": "fd5969f0b2fd47b06d45e2e28165fffc9546cab354c48adee0c29995ea0429c4"
+    },
+    {
+      "schema": "lab.author-request/v1",
+      "identity": {
+        "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+        "flow": "portal",
+        "flow_version": "1.0.0",
+        "brief_sha256": "c0b7d2d8874c79e05e2a1ba7fa7227892268b00f784f5f6fb5678514798bbd28",
+        "conversation_id": "review-42",
+        "case_id": "atlas-42",
+        "source": {
+          "uri": "urn:example:dockuri:view:invoices:v1",
+          "revision": "8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+          "sha256": "8e7c826b09c9c95d63681cc754dbba4484fc3c2ca724141f7656b1ed6e669639"
+        },
+        "catalog_pin": "sha256:3ea2f6b0735a1057a609eac34fee42c5ab5809290db18f714331fbf30df2c2b5",
+        "project": "wellmanifest/registry"
+      },
+      "node": "reader",
+      "author": "author",
+      "port": {
+        "role": "writer",
+        "family": "slm",
+        "contract": "lab.draft/v1",
+        "model_ref": "local-dsl-writer"
+      },
+      "template": "urn:example:duplex:template:cards:1.0.0:py-card",
+      "format": "py",
+      "requires": {
+        "spec": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1"
+      },
+      "content": {
+        "title": "Przegląd widoku faktur",
+        "summary": "Sprawdź pochodzenie widoku przed niezależnym odbiorem."
+      },
+      "execution_authority": false,
+      "request_sha256": "8ffbddae2c93a1ec5939b9783cad18dc7deeb848c274f853f071bc7ad449ff2c"
+    },
+    {
+      "schema": "lab.author-request/v1",
+      "identity": {
+        "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+        "flow": "portal",
+        "flow_version": "1.0.0",
+        "brief_sha256": "c0b7d2d8874c79e05e2a1ba7fa7227892268b00f784f5f6fb5678514798bbd28",
+        "conversation_id": "review-42",
+        "case_id": "atlas-42",
+        "source": {
+          "uri": "urn:example:dockuri:view:invoices:v1",
+          "revision": "8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+          "sha256": "8e7c826b09c9c95d63681cc754dbba4484fc3c2ca724141f7656b1ed6e669639"
+        },
+        "catalog_pin": "sha256:3ea2f6b0735a1057a609eac34fee42c5ab5809290db18f714331fbf30df2c2b5",
+        "project": "wellmanifest/registry"
+      },
+      "node": "web",
+      "author": "designer",
+      "port": {
+        "role": "writer",
+        "family": "llm",
+        "contract": "lab.draft/v1",
+        "model_ref": "local-view-writer"
+      },
+      "template": "urn:example:duplex:template:cards:1.0.0:html-card",
+      "format": "html",
+      "requires": {
+        "spec": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1",
+        "graphic": "urn:example:duplex:draft:07832e2efae119f47db0a30730bc61ed8d44d22f133d798532f602fc09f89e0c:v1"
+      },
+      "content": {
+        "title": "Przegląd widoku faktur",
+        "summary": "Sprawdź pochodzenie widoku przed niezależnym odbiorem."
+      },
+      "execution_authority": false,
+      "request_sha256": "9bcaaf3e31c2d9efb79523761b8fffbdc625a8b622a71f01711ce63e9a872467"
+    }
+  ],
+  "artifacts": {
+    "spec": {
+      "request_sha256": "663318f0ed7713e69bc8139b92ada7afa8f8b0b0d505af3e86ab993a3a616e7e",
+      "sha256": "f16bbdc9b13c539a64f2af460538cfc244dff5ef692c6fe03a9919c4ada9c017",
+      "bytes": 250,
+      "format": "dsl",
+      "origin": "local_template",
+      "input_urns": {},
+      "draft_hash": null,
+      "execution_authority": false,
+      "urn": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1",
+      "content": "{\n  \"schema\": \"lab.card/v1\",\n  \"case_id\": \"atlas-42\",\n  \"title\": \"Przegląd widoku faktur\",\n  \"summary\": \"Sprawdź pochodzenie widoku przed niezależnym odbiorem.\",\n  \"source\": \"urn:example:dockuri:view:invoices:v1\",\n  \"execution_authority\": false\n}\n"
+    },
+    "graphic": {
+      "request_sha256": "260023652fbcf6fd38a5f8ca9ea2d12b3054e551e4c96f9a6fb75f58aaa8a28a",
+      "sha256": "303504c2dae428bba2d184ce034c54438c35d2c44298c9aae474a2a167fd4a54",
+      "bytes": 677,
+      "format": "svg",
+      "origin": "local_template",
+      "input_urns": {
+        "spec": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1"
+      },
+      "draft_hash": null,
+      "execution_authority": false,
+      "urn": "urn:example:duplex:draft:07832e2efae119f47db0a30730bc61ed8d44d22f133d798532f602fc09f89e0c:v1",
+      "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1000\" height=\"294\" viewBox=\"0 0 1000 294\" role=\"img\">\n<title>Przegląd widoku faktur</title><rect width=\"1000\" height=\"294\" rx=\"18\" fill=\"#eff4f1\"/><path d=\"M22 22H978\" stroke=\"#12605a\" stroke-width=\"5\"/>\n<g fill=\"#203932\" font-family=\"sans-serif\"><text x=\"44\" y=\"72\" font-size=\"17\" letter-spacing=\"3\">REGISTRY     /     atlas-42</text>\n<text x=\"44\" y=\"137\" font-weight=\"bold\" font-size=\"31\">Przegląd widoku faktur</text>\n<text x=\"44\" y=\"187\" font-family=\"monospace\" font-size=\"17\">urn:example:dockuri:view:invoices:v1</text>\n<text x=\"44\" y=\"247\" font-size=\"17\" fill=\"#12605a\">SZKIC   ·   Do niezależnej oceny</text></g></svg>\n"
+    },
+    "module": {
+      "request_sha256": "fd5969f0b2fd47b06d45e2e28165fffc9546cab354c48adee0c29995ea0429c4",
+      "sha256": "de7ea1f6cd5582c58610ce05f3239b62405a4d777e4733f13b44df16eca1cd5e",
+      "bytes": 277,
+      "format": "js",
+      "origin": "local_template",
+      "input_urns": {
+        "spec": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1"
+      },
+      "draft_hash": null,
+      "execution_authority": false,
+      "urn": "urn:example:duplex:draft:a4d548cf5e86a0dcc7e4296af52fb882bcd1eea3ee457525a088ee5cd53991e6:v1",
+      "content": "// Draft data module for manual review.\nexport const card = Object.freeze({\n  caseId: \"atlas-42\",\n  title: \"Przegląd widoku faktur\",\n  summary: \"Sprawdź pochodzenie widoku przed niezależnym odbiorem.\",\n  source: \"urn:example:dockuri:view:invoices:v1\",\n  verified: false\n});\n"
+    },
+    "reader": {
+      "request_sha256": "8ffbddae2c93a1ec5939b9783cad18dc7deeb848c274f853f071bc7ad449ff2c",
+      "sha256": "8778b5b086ea65beee4bdf8dda433bb8e282cc3b7974a11899bc881865ded696",
+      "bytes": 282,
+      "format": "py",
+      "origin": "local_template",
+      "input_urns": {
+        "spec": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1"
+      },
+      "draft_hash": null,
+      "execution_authority": false,
+      "urn": "urn:example:duplex:draft:a34ef0ec9a69e57c0b0ae4ed3e5c64000ea38b183134f41a216d9cba2735dbab:v1",
+      "content": "\"\"\"Draft data projection for independent review.\"\"\"\nCARD = {\n    \"case_id\": \"atlas-42\",\n    \"title\": \"Przegląd widoku faktur\",\n    \"summary\": \"Sprawdź pochodzenie widoku przed niezależnym odbiorem.\",\n    \"source\": \"urn:example:dockuri:view:invoices:v1\",\n    \"verified\": False,\n}\n"
+    },
+    "web": {
+      "request_sha256": "9bcaaf3e31c2d9efb79523761b8fffbdc625a8b622a71f01711ce63e9a872467",
+      "sha256": "51fed35a423e0c954b9c60100b7fdb84fb95fa6c9478aa88091b1c9f22305ae3",
+      "bytes": 792,
+      "format": "html",
+      "origin": "local_template",
+      "input_urns": {
+        "spec": "urn:example:duplex:draft:fcc8ee8f5ce25bcd24dbe329ec72064065f323571530abce99c9fecd669a940c:v1",
+        "graphic": "urn:example:duplex:draft:07832e2efae119f47db0a30730bc61ed8d44d22f133d798532f602fc09f89e0c:v1"
+      },
+      "draft_hash": null,
+      "execution_authority": false,
+      "urn": "urn:example:duplex:draft:c2e571450216fd0b5dacd78b15018bee9e6e546b6d4976ea8c3a81f659481cbd:v1",
+      "content": "<!doctype html><html lang=\"pl\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none';style-src 'unsafe-inline';base-uri 'none'\"><title>Przegląd widoku faktur</title>\n<style>body{background:#e5eee8;color:#193730;font:17px/1.5 system-ui;margin:6vw auto;padding:16px;max-width:760px}main{border-top:6px solid #12605a;padding:6%;background:white;overflow-wrap:anywhere}code,small{color:#12605a }small{letter-spacing:.08em}</style>\n<main><small>REGISTRY / atlas-42 · SZKIC</small><h1>Przegląd widoku faktur</h1><p>Sprawdź pochodzenie widoku przed niezależnym odbiorem.</p><code>urn:example:dockuri:view:invoices:v1</code><hr><p>Odbiór niezależny pozostaje otwarty.</p></main></html>\n"
+    }
+  },
+  "ports": {
+    "decision": {
+      "role": "decision",
+      "family": "d1",
+      "contract": "lab.d1-packet/v1",
+      "model_ref": "d1:2b"
+    },
+    "retrieval": {
+      "role": "retrieval",
+      "family": "slm",
+      "contract": "lab.retrieval/v1",
+      "model_ref": "local-index"
+    },
+    "stt": {
+      "role": "stt",
+      "family": "stt",
+      "contract": "lab.intent/v1",
+      "model_ref": "local-stt"
+    },
+    "tts": {
+      "role": "tts",
+      "family": "tts",
+      "contract": "lab.speech/v1",
+      "model_ref": "local-tts"
+    },
+    "reviewer": {
+      "role": "critic",
+      "family": "rules",
+      "contract": "lab.review/v1",
+      "model_ref": "independent-review"
+    }
+  },
+  "speech": {
+    "schema": "lab.speech/v1",
+    "case_id": "atlas-42",
+    "conversation_id": "review-42",
+    "locale": "pl-PL",
+    "provider": "voice",
+    "text": "Przegląd widoku faktur. Sprawdź pochodzenie widoku przed niezależnym odbiorem.",
+    "state": "DRAFT",
+    "execution_authority": false
+  },
+  "assessment": {
+    "schema": "twin-graph.read-only-assessment/v1",
+    "graph_id": "flow:portal",
+    "revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+    "snapshot_id": "c0b7d2d8874c79e05e2a1ba7fa7227892268b00f784f5f6fb5678514798bbd28",
+    "nodes": {
+      "part:spec": {
+        "label": "spec",
+        "assessment": "PASS",
+        "dependencies": {},
+        "evidence": {
+          "spec": "PASS"
+        }
+      },
+      "part:graphic": {
+        "label": "graphic",
+        "assessment": "PASS",
+        "dependencies": {
+          "part:spec": "PASS"
+        },
+        "evidence": {
+          "graphic": "PASS"
+        }
+      },
+      "part:module": {
+        "label": "module",
+        "assessment": "PASS",
+        "dependencies": {
+          "part:spec": "PASS"
+        },
+        "evidence": {
+          "module": "PASS"
+        }
+      },
+      "part:reader": {
+        "label": "reader",
+        "assessment": "PASS",
+        "dependencies": {
+          "part:spec": "PASS"
+        },
+        "evidence": {
+          "reader": "PASS"
+        }
+      },
+      "part:web": {
+        "label": "web",
+        "assessment": "PASS",
+        "dependencies": {
+          "part:spec": "PASS",
+          "part:graphic": "PASS"
+        },
+        "evidence": {
+          "web": "PASS"
+        }
+      },
+      "review": {
+        "label": "Odbiór",
+        "assessment": "UNKNOWN",
+        "dependencies": {
+          "part:spec": "PASS",
+          "part:graphic": "PASS",
+          "part:module": "PASS",
+          "part:reader": "PASS",
+          "part:web": "PASS"
+        },
+        "evidence": {
+          "independent-review": "UNKNOWN"
+        }
+      }
+    },
+    "counts": {
+      "FAIL": 0,
+      "PASS": 5,
+      "UNKNOWN": 1
+    },
+    "authority": "observation_only_no_execution_grant",
+    "grants_execution_authority": false,
+    "acceptance_granted": false,
+    "note": "Assessment of supplied observations, not proof or a grant. No scheduler, routing, execution, or system mutation."
+  },
+  "classification": "DRAFT",
+  "verified": false,
+  "execution_authority": false,
+  "urn": "urn:example:duplex:portfolio:a645e46aae955c6bfba54e9e04af2360cb19dee2617118a3ac34f3d248d93e17:v1"
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "asset": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "const": "REPORT"
+    },
+    "topic": {
+      "enum": [
+        "SOURCE",
+        "BINDING",
+        "REVIEW",
+        "INVENTORY",
+        "FLOW",
+        "ADAPTER_TEST",
+        "NATIVE_LINK"
+      ]
+    },
+    "state": {
+      "enum": [
+        "UNKNOWN",
+        "PASS",
+        "FAIL",
+        "HOLD"
+      ]
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "parent": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "origin": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 512
+    }
+  },
+  "required": [
+    "id",
+    "asset",
+    "revision",
+    "kind",
+    "topic",
+    "state"
+  ]
+}

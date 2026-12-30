@@ -1,0 +1,53 @@
+{
+  "github_blob_refs": [
+    {
+      "url": "https://github.com/wellmanifest/registry/blob/main/README.md",
+      "blob_sha": "92494326ad0f110f11729f24a64884c5b3147457"
+    },
+    {
+      "url": "https://github.com/wellmanifest/registry/blob/main/spec/REGISTRY_STANDARD.md",
+      "blob_sha": "f83ed1e43a69380b44018f58554664506681fa51"
+    },
+    {
+      "url": "https://github.com/wellmanifest/registry/blob/main/spec/registry-dsl.v1.gbnf",
+      "blob_sha": "123e28c12ca82d1d291a1e99bec6e4f190d04ff1"
+    },
+    {
+      "url": "https://github.com/wellmanifest/registry/blob/main/examples/generated/poa-registry.json",
+      "blob_sha": "9403e093ea857cadaa0beb636f2550a00d5fd6f5"
+    },
+    {
+      "url": "https://github.com/wellmanifest/registry/blob/main/examples/generated/poa-registry.json.meta.json",
+      "blob_sha": "589318db018f07f28fe62439aa78a1855c886832"
+    },
+    {
+      "url": "https://github.com/wellmanifest/registry/blob/main/examples/ecosystem.registry.policy",
+      "blob_sha": "1c4b9ba50c3546b8417256dfcb977638af6a21f0"
+    },
+    {
+      "url": "https://github.com/wellmanifest/policy-dsl/blob/main/README.md",
+      "blob_sha": "e774a6d05f9302b1dd50fa78856f0b086a99b9da"
+    },
+    {
+      "url": "https://github.com/wellmanifest/dsl/blob/main/README.md",
+      "blob_sha": "1d0881446958be1a492323d7eb032cc9faa2500d"
+    },
+    {
+      "url": "https://github.com/cotutorial/cotutorial/blob/main/src/cotutorial/oql_bridge.py",
+      "blob_sha": "a2e354dfa2f57310ebf2485760e29407f8fcfd7e"
+    },
+    {
+      "url": "https://github.com/oqlos/oqlos/blob/main/README.md",
+      "blob_sha": "379078c15c6c2c9bec7b0c01610c7eac50dc8888"
+    },
+    {
+      "url": "https://github.com/oqlos/dsllm/blob/main/performance/ranking_comparison_plan.json",
+      "blob_sha": "a7544814f3107b9ce8ff80703f63027d8d60d67a"
+    },
+    {
+      "url": "https://github.com/uritime/uribus/blob/main/README.md",
+      "blob_sha": "5e00d006e560650687fb8433f315c00fb22ea97d"
+    }
+  ],
+  "note": "GitHub blob ID identyfikuje odczytany plik. Przed badaniem należy przypiąć zgodną rewizję każdego repo."
+}

@@ -1,0 +1,13 @@
+{
+  "install": "PASS",
+  "platform": "Linux x86_64 CPython 3.12, isolated venv, local wheelhouse, no index",
+  "pip_check": "No broken requirements found.",
+  "cli": "PASS",
+  "tui": "PASS",
+  "preview_urn": "urn:example:duplex:portfolio:a645e46aae955c6bfba54e9e04af2360cb19dee2617118a3ac34f3d248d93e17:v1",
+  "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+  "asgi_ui_assets": "PASS",
+  "docker_image": "NOT_RUN",
+  "compose_up": "NOT_RUN",
+  "actual_pc": "NOT_RUN"
+}

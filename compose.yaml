@@ -1,0 +1,40 @@
+name: subactor-duplex-09
+services:
+  studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: subactor-duplex:0.9.0
+    init: true
+    user: "10001:10001"
+    command: ["serve", "--container", "--state", "/state", "--port", "8045"]
+    ports:
+      - "127.0.0.1:8045:8045"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 96
+    mem_limit: 512m
+    cpus: 1.0
+    volumes:
+      - type: bind
+        source: ./registry
+        target: /app/registry
+        read_only: true
+      - type: bind
+        source: ./samples/faktury
+        target: /app/samples/faktury
+        read_only: true
+      - type: volume
+        source: studio_state
+        target: /state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8045/studio/index',timeout=3).close()"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 12s
+volumes:
+  studio_state: {}

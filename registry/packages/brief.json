@@ -1,0 +1,34 @@
+{
+  "schema": "lab.package/v1",
+  "id": "brief",
+  "kind": "flow",
+  "version": "1.0.0",
+  "execution_authority": false,
+  "label": "Skrót głosowy",
+  "purpose": "summarize-catalog",
+  "accent": "ink",
+  "models": "models",
+  "design": "cards",
+  "decision": "chooser",
+  "reviewer": "checker",
+  "retrieval": "reader",
+  "stt": "ears",
+  "tts": "voice",
+  "reference": "urn:example:dockuri:view:products:v1",
+  "nodes": [
+    {
+      "id": "spec",
+      "template": "dsl-card",
+      "author": "author",
+      "needs": []
+    },
+    {
+      "id": "graphic",
+      "template": "svg-card",
+      "author": "designer",
+      "needs": [
+        "spec"
+      ]
+    }
+  ]
+}

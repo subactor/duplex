@@ -1,0 +1,1984 @@
+[
+  {
+    "repo": "anonflow-com/anonflow-handoff",
+    "scope": "canonical",
+    "revision": "5679ef64484b7d3388fe7c49e036df14b4f75214",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "anonflow-com/anonflow-handoff/tc-12"
+    ],
+    "criteria": 2,
+    "review_sha256": "987c6b59100981ff06c6c9df6822866bb53e4a689fc5ff444f0e1206c2d3027f",
+    "backlog_sha256": "1f7963c7428e622ead5882120caa534df73c32e734c8e41b1b05581bb3829484",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/anonflow-com/anonflow-handoff"
+  },
+  {
+    "repo": "cotutorial/cotutorial",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "DECLARED_DEPENDENCY_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "f83719f0f8043147cf31826f79c078df12976f257dad9d9f70bda797f758f878",
+    "backlog_sha256": "88baa0a6fb093f2c01e5581fb37ed2fd0e2aff62575fb0ce581b86c741133760",
+    "local_check": "Wykazać ekwiwalencję wybranego fenced block i pliku oraz brak regresji w OQL bridge.",
+    "catalog_url": "https://github.com/cotutorial/cotutorial"
+  },
+  {
+    "repo": "cotutorial/docs",
+    "scope": "canonical",
+    "revision": "a62d1aa7c626198e37671f5ec942c9adad95f307",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "cotutorial/docs/ct-01"
+    ],
+    "criteria": 3,
+    "review_sha256": "f1c0f75dba7c8d8a4a9dbef28f7e4ffecc3a3e9d4f0ccca1b02222f114cd98f9",
+    "backlog_sha256": "530b817240824d2e8d9720139069cd148e22b7b5382ac284902bb26a6b315228",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/cotutorial/docs"
+  },
+  {
+    "repo": "digitaltwin-run/artifact2dsl",
+    "scope": "canonical",
+    "revision": "d6591d8246cb57a410dd4d647b711384f9fd9f48",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "digitaltwin-run/artifact2dsl/ar-01",
+      "digitaltwin-run/artifact2dsl/manifest-migration-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "2e47aa430a8320479e3155de8fe008eadda0641d7f498b337741424dc0e8eb43",
+    "backlog_sha256": "f7ada654647a26168a6024c9abcaac53e2ec8f58f4aad371fdbb59c5faf96702",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/digitaltwin-run/artifact2dsl"
+  },
+  {
+    "repo": "digitaltwin-run/twin",
+    "scope": "canonical",
+    "revision": "93872c7f58bf3affcfe7cc3d6f8c01bd87768c9c",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "digitaltwin-run/twin/dt-01",
+      "digitaltwin-run/twin/adopt-03"
+    ],
+    "criteria": 4,
+    "review_sha256": "c0f924104936e6dbc22e89439777e0e2326e2c20ad86e317338193d39485bf49",
+    "backlog_sha256": "125f785589f4cb2ae4ce78434eed6a51302c1d150e203d89c3a4ec1db515f039",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/digitaltwin-run/twin"
+  },
+  {
+    "repo": "digitaltwin-run/twin-projects",
+    "scope": "canonical",
+    "revision": "260f5a07dda762ff1f36fba577a28b7b8e29718e",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "digitaltwin-run/twin-projects/tp-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "6a4d1a003968f8332c5d3970d8f535f5b1298f941a9d3484e5f2dca56dce5197",
+    "backlog_sha256": "39337b7b4f7781c1f911fcbef1ac31bf3d6f64efa3bf2c049af3121ecd864fa7",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/digitaltwin-run/twin-projects"
+  },
+  {
+    "repo": "digitaltwin-run/twinapi",
+    "scope": "canonical",
+    "revision": "c360680c1c2222ee6bb3eafe642aba9c3c1eb4a8",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "digitaltwin-run/twinapi/ta-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "2bc904444192da5849a45b81ec2cc4b1d3606f0a40d986610392b2ad82677877",
+    "backlog_sha256": "18bfd4c0c6ce8e3a761f023fde92eaf81e191f458a5c5e41a6b5760cd7707efc",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/digitaltwin-run/twinapi"
+  },
+  {
+    "repo": "digitaltwin-run/twinpart",
+    "scope": "canonical",
+    "revision": "adfd58cd0c72e230bafb2c29b91e7d9252e19170",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "digitaltwin-run/twinpart/tpa-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "30a372305db7257ea5eee995c21568d5857d0334eb106ae79957b4da588d96f2",
+    "backlog_sha256": "b4ab49b3c6b33bbcba3df863e235975356ac96f8f8b3ac8c9a16ae773aba236f",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/digitaltwin-run/twinpart"
+  },
+  {
+    "repo": "digitaltwin-run/twinstudio",
+    "scope": "canonical",
+    "revision": "fd0ab2efb52f4b018e84d2f4526352c37a8ae278",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "digitaltwin-run/twinstudio/ts-01",
+      "digitaltwin-run/twinstudio/manifest-migration-01"
+    ],
+    "criteria": 3,
+    "review_sha256": "0b8e705ec3bd9455fc7f6891ef7540ba0a48c1d4ab1cba276446688f1c55163a",
+    "backlog_sha256": "8c639bc05ce2d36c6d2ccb76259f56cbe5d9001ffad751ba445ed7c209799524",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/digitaltwin-run/twinstudio"
+  },
+  {
+    "repo": "dockuri/uripack",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "06eb7c9337a54c18de47f53c004f5ec8c5644f8bf8673db896f7e75d03cebebb",
+    "backlog_sha256": "17100c445ba4d856d704dece327303b1772c19e0b07aa0eb1ef0a01f66f5c81a",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/dockuri/uripack"
+  },
+  {
+    "repo": "heyasa/ecosystem-hi",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "heyasa/ecosystem-hi/hi-01",
+      "heyasa/ecosystem-hi/hi-02"
+    ],
+    "criteria": 12,
+    "review_sha256": "8a36321b4d9452104973bfa7ab8efd9b7679f7b4361984a1ee9e7b5a6ef35c1d",
+    "backlog_sha256": "bf3c4e6cde762915d39f2d472e480013f9072667c488b742cef1f5cef7081cfd",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/heyasa/ecosystem-hi"
+  },
+  {
+    "repo": "heyasa/pagevm-wasm",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "heyasa/pagevm-wasm/pv-01",
+      "heyasa/pagevm-wasm/pv-02"
+    ],
+    "criteria": 4,
+    "review_sha256": "2c2b89fd3fb6d9abce9d109720857a1d2053032ea86ff32aee2268ad077e2b63",
+    "backlog_sha256": "3c7310d68ec202f003337d3214e9de8072345b045b760c48f6864fa65272e36a",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/heyasa/pagevm-wasm"
+  },
+  {
+    "repo": "moditok/moditok",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "moditok/moditok/mt-01",
+      "moditok/moditok/mt-02",
+      "moditok/moditok/mt-03"
+    ],
+    "criteria": 6,
+    "review_sha256": "cc93a88671c742e75f198b9a2eb07d47e548095f84eb12662f5e23fbec7dcd9c",
+    "backlog_sha256": "f1158334e4786ee44f4802a075153f53f81fd3a19d4aee29b15796a21c46ac48",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/moditok/moditok"
+  },
+  {
+    "repo": "onitok/onitok",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "onitok/onitok/on-01",
+      "onitok/onitok/on-02",
+      "onitok/onitok/on-core-routing-01",
+      "onitok/onitok/on-nas-01",
+      "onitok/onitok/on-marketplace-01",
+      "onitok/onitok/on-voice-01"
+    ],
+    "criteria": 11,
+    "review_sha256": "42a4e6b3ebb097e453daeafcc007bcffa6d3f04fa37a4db3f77c2928f4e5a930",
+    "backlog_sha256": "a70637ff350ef77dcd0b7c8020509036ecc73f7a81ae27304bbe23110a824f1f",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/onitok/onitok"
+  },
+  {
+    "repo": "onmykey/atlas-audio-bridge",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "onmykey/atlas-audio-bridge/ab-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "f8695f20c30256786fdf6177848337770abb119f5a80fd208f333199ae4582d7",
+    "backlog_sha256": "d915c403c2a998e09d5d31e6aa91e33b3dc9d429e7a5936c167fc0c328664782",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/onmykey/atlas-audio-bridge"
+  },
+  {
+    "repo": "onmykey/atlas-pi-audio",
+    "scope": "canonical",
+    "revision": null,
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "onmykey/atlas-pi-audio/pi-01",
+      "onmykey/atlas-pi-audio/pi-02",
+      "onmykey/atlas-pi-audio/pi-03",
+      "onmykey/atlas-pi-audio/pi-04",
+      "onmykey/atlas-pi-audio/pi-05",
+      "onmykey/atlas-pi-audio/pi-06",
+      "onmykey/atlas-pi-audio/pi-08",
+      "onmykey/atlas-pi-audio/pi-07",
+      "onmykey/atlas-pi-audio/pi-09",
+      "onmykey/atlas-pi-audio/pi-10",
+      "onmykey/atlas-pi-audio/pi-11"
+    ],
+    "criteria": 12,
+    "review_sha256": "add70f356c053dfdd175e230efe07471c81124e86f0de1e4a99274ed419f18a0",
+    "backlog_sha256": "fcbb70286d856d4f3abc369c86d170076366b6c8fbbb3fc16130f1df68102e5c",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/onmykey/atlas-pi-audio"
+  },
+  {
+    "repo": "onmykey/hid",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "onmykey/hid/hid-01",
+      "onmykey/hid/hid-02"
+    ],
+    "criteria": 3,
+    "review_sha256": "f68a05140aa2f3ec7f1a0f362773c50a6b1fe5c752c304e511bbcb9c68905f5e",
+    "backlog_sha256": "0ec9d0bf17316f57abd05173c65e09a5f68d5ba52c2c96dddf03d1deadc4fd83",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/onmykey/hid"
+  },
+  {
+    "repo": "oqllm/oqllm",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqllm/oqllm/oq-01",
+      "oqllm/oqllm/oq-02"
+    ],
+    "criteria": 3,
+    "review_sha256": "480fc884c187533aeec82a2b3c14f5c1dff7ea14dfb0df620c39cd76eeea9f2b",
+    "backlog_sha256": "6cbfe1535dd62e6bb740f467be04f47396e29ebe47936b8ad4586395f6f8acf4",
+    "local_check": "Rozróżnić błąd przed wysłaniem, po wysłaniu i brak informacji usage. Bez powtórki w ciemno.",
+    "catalog_url": "https://github.com/oqllm/oqllm"
+  },
+  {
+    "repo": "oqlos/dsllm",
+    "scope": "canonical",
+    "revision": "d6ebe0e62234d5bfba9055262f185a5609e39759",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/dsllm/budget-residual-01",
+      "oqlos/dsllm/d-01",
+      "oqlos/dsllm/ds-01",
+      "oqlos/dsllm/adopt-02",
+      "oqlos/dsllm/d-02",
+      "oqlos/dsllm/d-04",
+      "oqlos/dsllm/d-03",
+      "oqlos/dsllm/ds-02"
+    ],
+    "criteria": 12,
+    "review_sha256": "83f6f81895a61fc7bebfad1060356bdcb2ffa5d03c3413d5e5e901062a207bed",
+    "backlog_sha256": "cc5a4bf8b4653dc3196873e5d0cf121580c1d02346054341253870dd982fdef5",
+    "local_check": "Ocenić reguły i dopasowanie w ramach #28, wstrzymać G1 do decyzji właściciela.",
+    "catalog_url": "https://github.com/oqlos/dsllm"
+  },
+  {
+    "repo": "oqlos/dsllm-browser",
+    "scope": "canonical",
+    "revision": "5e9e932931de60ae4617fa05893617f866cbc819",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/dsllm-browser/db-01",
+      "oqlos/dsllm-browser/db-02"
+    ],
+    "criteria": 2,
+    "review_sha256": "2a22fa6c2cdbd767f1fcd3d838aa2f82a74855ae398b54481d13cd836e9190b1",
+    "backlog_sha256": "518f11228d4ea80472607db24b55212ff2a85acf4041a2aec241ca65c2f4ec28",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/dsllm-browser"
+  },
+  {
+    "repo": "oqlos/oql-scenario",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/oql-scenario/osq-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "739d0839b36ed1ac9a05b8c8ca18b7851ab7a6b014803d787c5330850af3048e",
+    "backlog_sha256": "65be74cfd16fd3f8949b4179e2034126354c5f21ebb4589063af2bac09d438b2",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/oql-scenario"
+  },
+  {
+    "repo": "oqlos/oqlos",
+    "scope": "canonical",
+    "revision": "ab9f0db9a2703a14b39aa793eb06ff28f5007c2b",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/oqlos/oq-00",
+      "oqlos/oqlos/oq-01",
+      "oqlos/oqlos/oq-02"
+    ],
+    "criteria": 3,
+    "review_sha256": "7b10945b05520c2696834371030c72742ff46a0d4d6c0e88968141d7e49af656",
+    "backlog_sha256": "c2cd1f186211adda552614519ffd6ef6cb74f86fdafea52181dba7aef33c82be",
+    "local_check": "Sprawdzić parytet AST między wersjami, nie uruchamiać scenariuszy.",
+    "catalog_url": "https://github.com/oqlos/oqlos"
+  },
+  {
+    "repo": "oqlos/oqlos-com",
+    "scope": "canonical",
+    "revision": "405f623d5241353be9391cf7294add88dbac9aca",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/oqlos-com/inv-05"
+    ],
+    "criteria": 2,
+    "review_sha256": "e0b18730ed2bc4ef51e50e8db00190c5794bc2dc25d0a1f7d23d85dd099fe2d5",
+    "backlog_sha256": "d2f04a9adf46686a9e4e23805d6ffccbac3bda17445931a24aba6f2d29c9a403",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/oqlos-com"
+  },
+  {
+    "repo": "oqlos/org-metadata",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/org-metadata/inv-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "713abe5f7f690abb258677cc30aa0afee6ba655145a66dcdda55b77bc59094bf",
+    "backlog_sha256": "40e3203c4884fc21c03eb8492798f9a00e7f378ac96b7fd8c1f28f83e1962897",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/org-metadata"
+  },
+  {
+    "repo": "oqlos/pay",
+    "scope": "canonical",
+    "revision": "f597856ef6d6018098ee63ccc181e62822ba73a6",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/pay/inv-07"
+    ],
+    "criteria": 1,
+    "review_sha256": "326093d12a9646cce85e9973c8f160151f651f0bea6fd7f74c53083035f24da5",
+    "backlog_sha256": "fc5ea8ad04445699b833d6cd8f959d0adb0c633e704cfe5fec0d1ef5aa0ab6d2",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/pay"
+  },
+  {
+    "repo": "oqlos/pay-oqlos-com",
+    "scope": "canonical",
+    "revision": "a9d648dcfe375c5bf14532d5fe72dbc1123e1e46",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/pay-oqlos-com/inv-08"
+    ],
+    "criteria": 1,
+    "review_sha256": "0c621f47c913452c5fb3d6405ae8e7435710f24cbc6db5d4363842d985426de5",
+    "backlog_sha256": "adca226ba6416b5ed9f3e8251b9f38512b46bf5bba9e680fa963e15977646aca",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/pay-oqlos-com"
+  },
+  {
+    "repo": "oqlos/pilcd",
+    "scope": "canonical",
+    "revision": "05f4c010e3652380047426eb05b577cae787fce3",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/pilcd/inv-02"
+    ],
+    "criteria": 1,
+    "review_sha256": "e6cf57e2ec58fee9a3ce6cb03e6dfedce020e9bca7a8a2dde9e7bdbb402fb6c5",
+    "backlog_sha256": "97128a6041e943021c246d547522dcf333555b4c91358a3f60cfad95b465278f",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/pilcd"
+  },
+  {
+    "repo": "oqlos/usb-adc-dfr1184",
+    "scope": "canonical",
+    "revision": "a25478bc57bea806c0d40f459c41216f92c5590c",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/usb-adc-dfr1184/inv-04"
+    ],
+    "criteria": 1,
+    "review_sha256": "9afb503d0bb316fb103e50b136d46d1101ea1f83486781562596a32cb028b262",
+    "backlog_sha256": "8565e362b9fe82a8812d01a7cc26632ccf886610ca0c040482a8c29d5f475bfb",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/usb-adc-dfr1184"
+  },
+  {
+    "repo": "oqlos/usb-adc-mcp2221",
+    "scope": "canonical",
+    "revision": "aedc70f9914f38cd7e5fc87a4506ec33bcbef124",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/usb-adc-mcp2221/inv-03"
+    ],
+    "criteria": 1,
+    "review_sha256": "2be1ebf3093384119f65b10251b3ef549996db8fcff74d2e8ab3064d331ef72d",
+    "backlog_sha256": "194a75c0477f8fcfc966b96c70cba4a56e0abb95578b2430bfe857df33cc13d5",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/usb-adc-mcp2221"
+  },
+  {
+    "repo": "oqlos/user",
+    "scope": "canonical",
+    "revision": "64bd688073063a658a4b087f119d45384806c445",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "oqlos/user/inv-06"
+    ],
+    "criteria": 1,
+    "review_sha256": "319953d4261b46d15d125c9cba739ffe1b0c322aa5c040af0a0cffab78c32918",
+    "backlog_sha256": "9748ca9874ee2a695d218f6ab0bcf2b68b2571f76f39771c9898c76ce2f10e1a",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/oqlos/user"
+  },
+  {
+    "repo": "personauth/docs",
+    "scope": "canonical",
+    "revision": "623093dcded7e593abdd5b0d4181146d46835728",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "personauth/docs/pa-doc-01",
+      "personauth/docs/pa-doc-02",
+      "personauth/docs/pa-doc-03"
+    ],
+    "criteria": 5,
+    "review_sha256": "d0ff58868bbe45ea6a4994d786e1c6f3625e836b520925e276341ecb9ac913ee",
+    "backlog_sha256": "47b6ac08c0d6877db90ecc90fc47a5510d50e58bff06671b7aafeb799095345d",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/personauth/docs"
+  },
+  {
+    "repo": "personauth/php",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "personauth/php/tc-05",
+      "personauth/php/tc-14"
+    ],
+    "criteria": 14,
+    "review_sha256": "d73361b7c30297a8259dd583d7df81de9bf2b716c5aae2ac2036e2c2f056c84a",
+    "backlog_sha256": "ee310cbe14e438be38bfa669da3ba31f187065cd300f4fc617a248e94afef484",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/personauth/php"
+  },
+  {
+    "repo": "prototypowanie/artifact-resolver",
+    "scope": "canonical",
+    "revision": null,
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/artifact-resolver/arv-01",
+      "prototypowanie/artifact-resolver/arv-02",
+      "prototypowanie/artifact-resolver/arv-03"
+    ],
+    "criteria": 3,
+    "review_sha256": "09690049c729fd4113e2c2d28040cfd1863e1442a7c0f605ece483db118bd251",
+    "backlog_sha256": "1ce5a3419428f296641b9b5e99123324b5df7772e92a88ef7fc14a3c80e0e697",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/artifact-resolver"
+  },
+  {
+    "repo": "prototypowanie/atlas",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "97d8dcafa2fb310dce2fbfa4f7230a715a71f4a1644309568c71ade37598ab96",
+    "backlog_sha256": "58504cfe19bc046d27112b590739b152753cc5c8d178e9684c1f863127d6e640",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/atlas"
+  },
+  {
+    "repo": "prototypowanie/atlas-agent",
+    "scope": "canonical",
+    "revision": null,
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/atlas-agent/aa-00",
+      "prototypowanie/atlas-agent/aa-01",
+      "prototypowanie/atlas-agent/aa-02",
+      "prototypowanie/atlas-agent/aa-03",
+      "prototypowanie/atlas-agent/aa-04",
+      "prototypowanie/atlas-agent/aa-05",
+      "prototypowanie/atlas-agent/aa-06",
+      "prototypowanie/atlas-agent/aa-07",
+      "prototypowanie/atlas-agent/aa-08",
+      "prototypowanie/atlas-agent/aa-09",
+      "prototypowanie/atlas-agent/aa-10",
+      "prototypowanie/atlas-agent/aa-12",
+      "prototypowanie/atlas-agent/aa-15",
+      "prototypowanie/atlas-agent/aa-16",
+      "prototypowanie/atlas-agent/aa-11",
+      "prototypowanie/atlas-agent/aa-17",
+      "prototypowanie/atlas-agent/aa-13",
+      "prototypowanie/atlas-agent/aa-18",
+      "prototypowanie/atlas-agent/aa-14"
+    ],
+    "criteria": 23,
+    "review_sha256": "07efd59ef50fdb7ee2dd49fdad550c14642e89bf6a8cafaa73f331c4305efa3f",
+    "backlog_sha256": "41d1b762a0fca2604fa3dcac925e9114239b58fd0e85608ca5b8b90ca816f3ea",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/atlas-agent"
+  },
+  {
+    "repo": "prototypowanie/fabless",
+    "scope": "canonical",
+    "revision": null,
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/fabless/mfg-01",
+      "prototypowanie/fabless/mfg-02",
+      "prototypowanie/fabless/mfg-03",
+      "prototypowanie/fabless/mfg-04",
+      "prototypowanie/fabless/mfg-05",
+      "prototypowanie/fabless/mfg-06",
+      "prototypowanie/fabless/mfg-07",
+      "prototypowanie/fabless/mfg-08",
+      "prototypowanie/fabless/mfg-09",
+      "prototypowanie/fabless/mfg-10",
+      "prototypowanie/fabless/mfg-11",
+      "prototypowanie/fabless/mfg-12",
+      "prototypowanie/fabless/mfg-13"
+    ],
+    "criteria": 29,
+    "review_sha256": "9e232ba480c03bf7e49525f83eca763c4e89a0f88d2ab9b5baf919318ced4aa1",
+    "backlog_sha256": "b9c61d59b229b4eee8a1fc6b29f8e3c56c6437301c51e71dc43cf6d489e816f5",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/fabless"
+  },
+  {
+    "repo": "prototypowanie/interaction-form",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/interaction-form/if-intake-policy-links-01",
+      "prototypowanie/interaction-form/if-01",
+      "prototypowanie/interaction-form/if-02"
+    ],
+    "criteria": 5,
+    "review_sha256": "85da0795bbf329bcb9e4a6fcb6c11eaa981e1c99dacf069faa4aa3c156bfa872",
+    "backlog_sha256": "e5ca26e830507515cb4ce6bfb87653af60bcf17ee7ca12d93c73254acfcdd423",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/interaction-form"
+  },
+  {
+    "repo": "prototypowanie/offer-studio",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/offer-studio/st-01",
+      "prototypowanie/offer-studio/st-04",
+      "prototypowanie/offer-studio/st-02",
+      "prototypowanie/offer-studio/st-03"
+    ],
+    "criteria": 16,
+    "review_sha256": "a0c57f189f0e56abd44e81a414472cac384dff2c408fe3f42272777590c2b6de",
+    "backlog_sha256": "a8905b04a2fb7746bad14f0bee686e2913a451716751e2a62662b2a6988d4e78",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/offer-studio"
+  },
+  {
+    "repo": "prototypowanie/paxlet",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/paxlet/px-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "d217f8a83a3e08c4520265a36677813ff85da3c2771dfd194308cd42f1b39a30",
+    "backlog_sha256": "e5fc8c6d0d5b1c82cd411b07fd2c4734e7ebfc4aad5b53b1307de23c1733cbc0",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/paxlet"
+  },
+  {
+    "repo": "prototypowanie/pay-szybkawycena-pl",
+    "scope": "canonical",
+    "revision": "3344c1626ded9696a6fdc5c97c4ac29f366d7486",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/pay-szybkawycena-pl/pay-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "596b539b9be1a02b5dda91e01f5b04934f19111d6b20c7112bc5320c8afe4faa",
+    "backlog_sha256": "610e37a906a544d090184769ae049f98968d87b05ea3e9fd86f7bfbe05a13d25",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/pay-szybkawycena-pl"
+  },
+  {
+    "repo": "prototypowanie/serwis-maszynowy",
+    "scope": "canonical",
+    "revision": null,
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/serwis-maszynowy/sm-01",
+      "prototypowanie/serwis-maszynowy/sm-02",
+      "prototypowanie/serwis-maszynowy/sm-03",
+      "prototypowanie/serwis-maszynowy/sm-04",
+      "prototypowanie/serwis-maszynowy/sm-05",
+      "prototypowanie/serwis-maszynowy/sm-06",
+      "prototypowanie/serwis-maszynowy/sm-07",
+      "prototypowanie/serwis-maszynowy/sm-08"
+    ],
+    "criteria": 21,
+    "review_sha256": "d26fb09e96810b11fa2faf39524703db9c1b903d1ee42bc6439adf78b76b12f6",
+    "backlog_sha256": "8c6b7f3e8f0c4526902f7e26fe205099278c21744bf4cba933021e550f4f166c",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/serwis-maszynowy"
+  },
+  {
+    "repo": "prototypowanie/szybkawycena",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/szybkawycena/sw-01",
+      "prototypowanie/szybkawycena/sw-02",
+      "prototypowanie/szybkawycena/sw-04",
+      "prototypowanie/szybkawycena/sw-03",
+      "prototypowanie/szybkawycena/sw-05",
+      "prototypowanie/szybkawycena/sw-06",
+      "prototypowanie/szybkawycena/sw-07"
+    ],
+    "criteria": 12,
+    "review_sha256": "38edbcb459d34fc89c2ef7ef33f28c0722c47fa01c132ecfab01706ffbab7db2",
+    "backlog_sha256": "09a2b9fbbb890d03cb00ecf32e8df569be673f33593cde3c65b5dfc07205379b",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/szybkawycena"
+  },
+  {
+    "repo": "prototypowanie/uripot",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "prototypowanie/uripot/up-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "7439065713dd225d59bba82db8a56179c60febdeaba2510af771cb06a5d08a23",
+    "backlog_sha256": "474c18fddad35ecf0c66947daaac6478ddb733aa2db5a5773f475a26e60e99cd",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/prototypowanie/uripot"
+  },
+  {
+    "repo": "semcod/agent-telemetry",
+    "scope": "canonical",
+    "revision": null,
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "semcod/agent-telemetry/at-01",
+      "semcod/agent-telemetry/at-02",
+      "semcod/agent-telemetry/at-03",
+      "semcod/agent-telemetry/at-04",
+      "semcod/agent-telemetry/at-05",
+      "semcod/agent-telemetry/at-06",
+      "semcod/agent-telemetry/at-07",
+      "semcod/agent-telemetry/at-08"
+    ],
+    "criteria": 19,
+    "review_sha256": "4ecc958d5ca107c0ab8ec1573111d41da933904aec4e50c3ef8ba21a898c2497",
+    "backlog_sha256": "705ec246a2dc8f649ba78cd7d4863f031f4ce64c9faa9f59cc62d4cb520ae3ef",
+    "local_check": "Rozdzielić p95 zapisu ACK, analizy oraz odbioru z kolejki.",
+    "catalog_url": "https://github.com/semcod/agent-telemetry"
+  },
+  {
+    "repo": "semcod/apifit",
+    "scope": "canonical",
+    "revision": "8b6cf723e29714f8ed310ac05a83f071bb0c2c6b",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "semcod/apifit/ap-01",
+      "semcod/apifit/ap-02"
+    ],
+    "criteria": 4,
+    "review_sha256": "e18a4087bf3509a995a672d58217c126ba8bf423b3551f2b78148c82b5e5de1a",
+    "backlog_sha256": "68314c21854fb8acbaf0768f6b31583fc80b79e22d4b26a903ba9c2c45f54086",
+    "local_check": "Porównać wygenerowaną specyfikację OpenAPI z rzeczywistym zakresem Chat Completions.",
+    "catalog_url": "https://github.com/semcod/apifit"
+  },
+  {
+    "repo": "semcod/complementarity",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "semcod/complementarity/comp-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "7d78c78e0d2a40a30d0f7dea28c547067c671cd0f9983e0cf8a8aa80425e64ea",
+    "backlog_sha256": "d1ddd5360b84660444344d3712454707de3ced117bb92bdd19a5480fe307329e",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/semcod/complementarity"
+  },
+  {
+    "repo": "semcod/fixmem",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "DOCUMENTED_OR_UNKNOWN_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "host resource observation or diagnostic consumer",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "585c3a0b34d002ddd1db40ded992793c17d715619415d843ada8f9c693c5572d",
+    "backlog_sha256": "cd72aecf0589a967126b3c0f7fcdadadd994bcbca4a5bf855ccb817eb42d7b02",
+    "local_check": "Sprawdzić tylko format historycznej obserwacji i świeżość bez poleceń hosta.",
+    "catalog_url": "https://github.com/semcod/fixmem"
+  },
+  {
+    "repo": "semcod/fixos",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "DOCUMENTED_OR_UNKNOWN_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "host resource observation or diagnostic consumer",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "2383d9460eb7f78a88926325f4d8192db1b8b118b9c6077644c43e38dfe917b9",
+    "backlog_sha256": "e6577082e63c908892a7e3eb2f209f569ff1dd9050df5faab267d4f4865e08bb",
+    "local_check": "Sprawdzić tylko format historycznej obserwacji i świeżość bez poleceń hosta.",
+    "catalog_url": "https://github.com/semcod/fixos"
+  },
+  {
+    "repo": "semcod/fixswap",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "DOCUMENTED_OR_UNKNOWN_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "host resource observation or diagnostic consumer",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "ee68ddafa3f7c6400c1ee15495f21112984410b7efb88d8be7843b61bb2ee491",
+    "backlog_sha256": "fd6528c39ac7ed0e7dfe22c3f238abd0905ee10f0eccb368ad9d84b073dbaae4",
+    "local_check": "Sprawdzić tylko format historycznej obserwacji i świeżość bez poleceń hosta.",
+    "catalog_url": "https://github.com/semcod/fixswap"
+  },
+  {
+    "repo": "semcod/flowguard",
+    "scope": "canonical",
+    "revision": "c7d4b92c1c6d5fb0a26137978ebde8c86cb57b16",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "semcod/flowguard/fg-01"
+    ],
+    "criteria": 3,
+    "review_sha256": "92858294740af5082c4ebb6d5346ee970f19eb693c0f46406c026bd6ab6a5cec",
+    "backlog_sha256": "ba7e2e23050b28ed240095465915c9a38ef05b50102f3713e3278ec85972470c",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/semcod/flowguard"
+  },
+  {
+    "repo": "semcod/gitev",
+    "scope": "canonical",
+    "revision": "88d12df03ec4a8fae50f01889a82b44da16fa40f",
+    "review": "EXPLICIT_PENDING_PER_README",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "semcod/gitev/adopt-04",
+      "semcod/gitev/gv-01",
+      "semcod/gitev/gv-02",
+      "semcod/gitev/gv-03"
+    ],
+    "criteria": 5,
+    "review_sha256": "438300864c011b12f9b751c8477ae59fe9a7f67a54c4c043126438c576f8133e",
+    "backlog_sha256": "c3376f49c247b1dc584d96ee6eb94cb5d7ff1d4766314a93e95d11ec4f4214b8",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/semcod/gitev"
+  },
+  {
+    "repo": "semcod/koru",
+    "scope": "canonical",
+    "revision": "233b6f16b3d908d02e99560d67bf525bdfda08ff",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "semcod/koru/bench-adopt-01"
+    ],
+    "criteria": 6,
+    "review_sha256": "c4aa070dfebffa2852969f8e8f34842435667eb02da7c7ff8dc5111578c488e8",
+    "backlog_sha256": "7a441904897e0d104a74596af475793eb072adc9397450692caa09360d33090b",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/semcod/koru"
+  },
+  {
+    "repo": "semcod/nxdo",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "3d0dddabfe9552026b9d53e4be51d16a4000d54e6f3831ccbf46002f9ec165d3",
+    "backlog_sha256": "9fe6e3170fc537b74f6309377a27c5073bc782babe054e0ebca04da1409455d4",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/semcod/nxdo"
+  },
+  {
+    "repo": "semcod/planfile",
+    "scope": "canonical",
+    "revision": "8a37440664db97fa5e7e0658714f3aab360d3d37",
+    "review": "DECLARED_DEPENDENCY_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "semcod/planfile/tc-03",
+      "semcod/planfile/pf-01"
+    ],
+    "criteria": 15,
+    "review_sha256": "04a9aaad74e4292440853aefbaa8eb37768ea504e62eb915edaa84da3afedfdd",
+    "backlog_sha256": "b6923a48cc93fa91e52ff0267c307e364b6b025e11dd0027fe1f962aa1db5c6b",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/semcod/planfile"
+  },
+  {
+    "repo": "subactor/coding-agent",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "74fe95749eb193d41bda3a728ced76ba4c35ad1256e5eed39c4031e201d5dab2",
+    "backlog_sha256": "7d20e7fb20cf6b254cdc5b711c1cc1ca2bc068b0462269175179719a70f48c28",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/subactor/coding-agent"
+  },
+  {
+    "repo": "subactor/hostguard",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "DOCUMENTED_OR_UNKNOWN_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "host resource observation or diagnostic consumer",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "d50f4caeac7144ec21e918f182217794a42f2c810b4a7cb7070dbfc09c2bcea0",
+    "backlog_sha256": "a1e95789eadbb5f2ebe64588b306bb094fb71c9b1124ef538421b3ed8b96bc8a",
+    "local_check": "Sprawdzić tylko format historycznej obserwacji i świeżość bez poleceń hosta.",
+    "catalog_url": "https://github.com/subactor/hostguard"
+  },
+  {
+    "repo": "subactor/twin-bench",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "PROTOTYPE_NO_NATIVE_BUS",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "f823ced995f921d41906cad5d5a1675cb6d4ba04616da15ea2b86c1dfa99df0f",
+    "backlog_sha256": "8271b2bbda4f91bac142e518382347a4e4536e3d0685c8ea88b01575a7a510d3",
+    "local_check": "Wyjaśnić FAIL natywnego powiązania raportu zanim wyniki będą podstawą oceny.",
+    "catalog_url": "https://github.com/subactor/twin-bench"
+  },
+  {
+    "repo": "subactor/twin-graph",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "PROTOTYPE_NO_NATIVE_BUS",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "474228b728fc7ec8410fd8c694ef2279af76534bf8a9cad135c4883e8c9d98c1",
+    "backlog_sha256": "9c170444c351246ec9f7121708250add21198f7f418218d74dae599a38012053",
+    "local_check": "Zweryfikować relację reply_to i korelację źródeł z właściwą rewizją.",
+    "catalog_url": "https://github.com/subactor/twin-graph"
+  },
+  {
+    "repo": "subactor/twin-owner",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "7d012fd277a3b725063bb18fc6138984d2fc4406da6363b3eb01797b2218ab07",
+    "backlog_sha256": "d473ae50941ef13d844ff08c78dc11acc5fe5031bf9d1bef9f32889e63bc912c",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/subactor/twin-owner"
+  },
+  {
+    "repo": "taskinity/api",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "taskinity/api/tc-04"
+    ],
+    "criteria": 7,
+    "review_sha256": "6170fce7e8ebd7115e9b29f4858631104451f1e1bf5d1994badde4005d2b9e7c",
+    "backlog_sha256": "daac9f79410775e000da33a869f9cbb7f669d1228d62517604f2d1aad5f5f104",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/taskinity/api"
+  },
+  {
+    "repo": "taskinity/docs",
+    "scope": "canonical",
+    "revision": "b79e3263219f37d409db5dcc5e9d60cd1fcaa766",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "taskinity/docs/tc-10"
+    ],
+    "criteria": 1,
+    "review_sha256": "d92f8d3a8f6131b8e119c6ed8e1bca39874c2a681cf490f38ac510851626318c",
+    "backlog_sha256": "be8a60bd8522e064dce7760872ab68b152ea555f1575820c321222f20de72a5f",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/taskinity/docs"
+  },
+  {
+    "repo": "taskinity/python",
+    "scope": "canonical",
+    "revision": "b82a91c796545abecc4722c0d8a18098b44e0a53",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "taskinity/python/tc-01",
+      "taskinity/python/adopt-01",
+      "taskinity/python/tc-02",
+      "taskinity/python/tc-18",
+      "taskinity/python/tc-08",
+      "taskinity/python/tc-17",
+      "taskinity/python/tc-13"
+    ],
+    "criteria": 32,
+    "review_sha256": "faf89cb81169a7e6bb35000ddf78c85350e4051f3919f73bea169e1fc6f5a04e",
+    "backlog_sha256": "5be13f01c44e727247f870af865befdd92d37422c743188ef9941bf44077fed4",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/taskinity/python"
+  },
+  {
+    "repo": "taskinity/www",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "taskinity/www/tc-16",
+      "taskinity/www/tc-09"
+    ],
+    "criteria": 7,
+    "review_sha256": "26a97576b1550375c684d369a808d18a646d53ca1058852a641af636724bc25a",
+    "backlog_sha256": "c846b11bc05d458b30326ca487b4d01d51b45dc76eec3f1e4634e86c7a0ad1d8",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/taskinity/www"
+  },
+  {
+    "repo": "tellmesh/uri2flow",
+    "scope": "canonical",
+    "revision": "cb246f22a260e0cb0fe72214198134c4c6116fa7",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "tellmesh/uri2flow/u2f-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "9d67b9c3bb835ea6fd16910e9a40902a22be56cc66ba117b2ebb18ea76cf204f",
+    "backlog_sha256": "0b08b9cbf05d52f6198d07689af032ffc466177645f4769c83b17a4a35b91fb4",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/tellmesh/uri2flow"
+  },
+  {
+    "repo": "tellmesh/uricontrol",
+    "scope": "canonical",
+    "revision": "5d043384ac3bd5fd3c565ad634b5022f1b14c62e",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "tellmesh/uricontrol/co-01"
+    ],
+    "criteria": 5,
+    "review_sha256": "83d69a03eba07fe924eac59b97530b086919e0e14c0b10b510f8d89fd6ee20e0",
+    "backlog_sha256": "788e31548a460a239bd3a11dfada49acdc000d2ab6988e97d69a4d34cb79bba0",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/tellmesh/uricontrol"
+  },
+  {
+    "repo": "tellmesh/uriresolver",
+    "scope": "canonical",
+    "revision": "7b0c829390464be0c9f6bbc97267bcb11025d081",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "tellmesh/uriresolver/ro-01"
+    ],
+    "criteria": 6,
+    "review_sha256": "194b5c0a1ffe8bf0794abc388d6c7666226f2ce6696acb0fa658c95c2083b5e9",
+    "backlog_sha256": "25aee91e1642d6cf0f8775e2c93262a4dbcb6b27880fdc66d74609bfe2ea1743",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/tellmesh/uriresolver"
+  },
+  {
+    "repo": "tellmesh/urisys",
+    "scope": "canonical",
+    "revision": "6efb5e046cb01b3e7080085a964839feca344fd1",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "tellmesh/urisys/lab-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "98c2dbf14d7769fc68e389dbc14abb133c5ec575c35cc8114d29645af53241dd",
+    "backlog_sha256": "4017ed44a32daec0fb7ebc82b02c37bfe2c8bb8794429aeaa27bfbca91a8e3dc",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/tellmesh/urisys"
+  },
+  {
+    "repo": "tellmesh/urisys-automation-lab",
+    "scope": "canonical",
+    "revision": "1a5e992d742fdd79adaeba3fe049986196bf43f7",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "tellmesh/urisys-automation-lab/lab-02"
+    ],
+    "criteria": 1,
+    "review_sha256": "98bf31c9d65299e17d5f1dc070df16e1eec2721b74711eac8e0b8a2e16e26452",
+    "backlog_sha256": "120a944668ec1d6ed21c83677117b60ae0ad8dec15f66ee3eb58019f8de06f93",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/tellmesh/urisys-automation-lab"
+  },
+  {
+    "repo": "tellmesh/uritransport",
+    "scope": "canonical",
+    "revision": "741e64381108ba41a78a89bcd2a853a0b0f122f5",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "tellmesh/uritransport/ut-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "7f2c7334b751c4bda34106373da3705f8f4ace18bc1c7610a25aa985ef477a6c",
+    "backlog_sha256": "4e780203393f25d1e667831e1e3a8d59f4e567f6018c84f5385c521beb6088e3",
+    "local_check": "ut-01 • sprawdzić, czy wspólny transport zastępuje adaptery WS/MQTT przy zachowaniu cursor i błędów.",
+    "catalog_url": "https://github.com/tellmesh/uritransport"
+  },
+  {
+    "repo": "tom-sapletta-com/onlydsl",
+    "scope": "canonical",
+    "revision": "ade925337b4b9c05b9875f748e90b8a3f0262ad7",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "tom-sapletta-com/onlydsl/od-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "9617f31ae992f5d0c517eec62800ab2acb3c0dd3edf350e3eeb8b49dac3d9367",
+    "backlog_sha256": "44d96a2662174485fd3a5899607d5796025bb461838937d0c7912e071f68a495",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/tom-sapletta-com/onlydsl"
+  },
+  {
+    "repo": "uritime/uribus",
+    "scope": "canonical",
+    "revision": "11ffcaa0c2a10c3697b1296ba58fe49553804a52",
+    "review": "DECLARED_DEPENDENCY_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "core_transport_or_store",
+    "tasks": [
+      "uritime/uribus/tc-06",
+      "uritime/uribus/ub-03",
+      "uritime/uribus/ub-02",
+      "uritime/uribus/ub-01",
+      "uritime/uribus/ub-04"
+    ],
+    "criteria": 19,
+    "review_sha256": "4749a2552fb096823fa610127f8ff3ab5bf05a3f125de384fe95f666c8dfa865",
+    "backlog_sha256": "ec1dad72968c777274ef4aa1dbcb23d5af33c31634741ba79f83cc99073e0aa5",
+    "local_check": "Porównać obie koperty i klucze idempotencji na duplikacie i konﬂikcie rewizji.",
+    "catalog_url": "https://github.com/uritime/uribus"
+  },
+  {
+    "repo": "uritime/uribus-mqtt",
+    "scope": "canonical",
+    "revision": null,
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "core_transport_or_store",
+    "tasks": [
+      "uritime/uribus-mqtt/mq-01",
+      "uritime/uribus-mqtt/mq-02"
+    ],
+    "criteria": 5,
+    "review_sha256": "fa361598a0c5316608d89d7d37d4940b31baf6a5f544c1d55b995deddd078dc6",
+    "backlog_sha256": "07e11b99e659525e9c70c3832532382b89e0f083e4a586ecd1c350e237b37cab",
+    "local_check": "mq-01/02 • porównać mapowanie MQTT 5, tożsamość brokera, expiry i trwałość outbox z lokalnym mostem.",
+    "catalog_url": "https://github.com/uritime/uribus-mqtt"
+  },
+  {
+    "repo": "uritime/urireactor",
+    "scope": "canonical",
+    "revision": "f2ad35089c197606894ea56126e1fcb307f29b8a",
+    "review": "DOCUMENTED_TEST_OR_TRIAL_NATIVE_SCOPE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "uritime/urireactor/tc-07",
+      "uritime/urireactor/re-01",
+      "uritime/urireactor/re-02",
+      "uritime/urireactor/re-03"
+    ],
+    "criteria": 52,
+    "review_sha256": "7a6f1a663677eac4832e742758baf240d59d24b85e69d4c1d93492dca1451014",
+    "backlog_sha256": "0255f3e02804f8e06839311161d563f73bdb29c470e48e284b6a03c8748bfa10",
+    "local_check": "Odwołać się do projekcji dowodów, zmiana kursora nie zmienia HOLD.",
+    "catalog_url": "https://github.com/uritime/urireactor"
+  },
+  {
+    "repo": "uritime/urtlog",
+    "scope": "canonical",
+    "revision": "3fcf4f6f8fed68b22eb7f4d0869c0ebb8f59cb97",
+    "review": "DECLARED_DEPENDENCY_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "core_transport_or_store",
+    "tasks": [
+      "uritime/urtlog/ul-02",
+      "uritime/urtlog/ul-04",
+      "uritime/urtlog/ul-01",
+      "uritime/urtlog/ul-03"
+    ],
+    "criteria": 4,
+    "review_sha256": "af86fac397facd27f9373a8267f962b3b522020eee20a5969282fdf8830b2934",
+    "backlog_sha256": "5192ca5f26c714ca859ba75a834000f0887a09ffa103f511303ec5bb24af4320",
+    "local_check": "Sprawdzić eksport historii do URTLog i zgodność odtworzenia bez podwójnego zapisu.",
+    "catalog_url": "https://github.com/uritime/urtlog"
+  },
+  {
+    "repo": "wellmanifest/atlas-agent",
+    "scope": "canonical",
+    "revision": "70021868086012a28202bf8ba3674262597d2367",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/atlas-agent/at-02",
+      "wellmanifest/atlas-agent/atag-01",
+      "wellmanifest/atlas-agent/atag-02"
+    ],
+    "criteria": 4,
+    "review_sha256": "6acfa58e2cf9b71ff8c39541a0fe40825deabdd25bd94586bb17bcd1e5b0954e",
+    "backlog_sha256": "4a3cc01d7bed28756f6bb9aa4b71d86013f65fe7e02529ab4db326e4214b3233",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/atlas-agent"
+  },
+  {
+    "repo": "wellmanifest/auth-lifecycle",
+    "scope": "canonical",
+    "revision": "2a05f44dfa155bf33b2e8cabdc9a3ed0d5062290",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/auth-lifecycle/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "42e782df636f78db5fcbe3d8a69e65e70d4a535cfe9f42276324ba4ccc12803e",
+    "backlog_sha256": "15c7d96f309ab242aa2bb4a444899662168099e73ca91616f2eb860834b5fd3b",
+    "local_check": "Tożsamość lokalna jest deklaracją, testować oddzielnie mapowanie uprawnień bez zmian zgód.",
+    "catalog_url": "https://github.com/wellmanifest/auth-lifecycle"
+  },
+  {
+    "repo": "wellmanifest/autonomy",
+    "scope": "canonical",
+    "revision": "22713951b83f260933b4a3d2dfd1944aceab02b7",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/autonomy/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "d2924000a9bdcb87ce2140f0de13a541b3f6f3591f8cc5cb38cc6a58e0adf700",
+    "backlog_sha256": "570a7ad153a46bf7f61539b74293d297aa530953fff91955151c37ada5573e9e",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/autonomy"
+  },
+  {
+    "repo": "wellmanifest/code-dsl",
+    "scope": "canonical",
+    "revision": "0c873f0251cc31602a2ff9d6d20cd56851037cea",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/code-dsl/cd-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "a86d6257c74f9eafe355ca6a6db25b4e510cc35f6844778dc219e543976193b1",
+    "backlog_sha256": "3790f367ae983b4b26413b37c0952873416bb57789c024444e73f96e31f154d7",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/code-dsl"
+  },
+  {
+    "repo": "wellmanifest/complementarity",
+    "scope": "canonical",
+    "revision": "5839dd2a91c5d6d6c3f231e76777e0f8f74a2852",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/complementarity/comp-std-01"
+    ],
+    "criteria": 3,
+    "review_sha256": "2eb1fdd0efda937586ecc63aba022fe40628c014cacb555288c7e7ae788384dc",
+    "backlog_sha256": "18c4766496027549f8d84c6c478293f2c66f973200176a89fe19e70a681433fc",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/complementarity"
+  },
+  {
+    "repo": "wellmanifest/conversation-atlas",
+    "scope": "canonical",
+    "revision": "e823d0b0b6d9c3fab564982e57665435549bfeb1",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/conversation-atlas/at-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "b0c38736d048e9464aaa02236f02d2dffae2d02f8cad0fb3fa96ea09efad36ae",
+    "backlog_sha256": "c4799ccf57b8a4b5ed5644bcdd8cb7dc5f9c7d8ac9a187387cdeb519f5cb924d",
+    "local_check": "Uzgodnić odczyt widoku zdarzeń, luki seq i oznaczenie nieznanej skuteczności.",
+    "catalog_url": "https://github.com/wellmanifest/conversation-atlas"
+  },
+  {
+    "repo": "wellmanifest/conversation-protocol",
+    "scope": "canonical",
+    "revision": "106f9c67a053c8327bf5defc8b9f5aa6c7dac733",
+    "review": "DOCUMENTED_TEST_OR_TRIAL_NATIVE_SCOPE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/conversation-protocol/cp-01",
+      "wellmanifest/conversation-protocol/cp-03",
+      "wellmanifest/conversation-protocol/cp-02",
+      "wellmanifest/conversation-protocol/cp-04"
+    ],
+    "criteria": 8,
+    "review_sha256": "c72279b1c31cd592152bf6408081a1c5abcda38603059bf54a990719777bdabf",
+    "backlog_sha256": "3225338a24a5c977c34946e81e034ff50c0694f810283dd235dca44664f4a48d",
+    "local_check": "cp-01 • zmapować ID, seq, actor, revision i lossless replay. Profil lokalny nie emituje consent.*.",
+    "catalog_url": "https://github.com/wellmanifest/conversation-protocol"
+  },
+  {
+    "repo": "wellmanifest/deployment",
+    "scope": "canonical",
+    "revision": "6821c1383939f2271a79a8abe3d02c10c11c6f1b",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/deployment/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "041760a62f52799e86fa06d9633e0474ea83100c092c209c65b99340fc6de49b",
+    "backlog_sha256": "e05c0f6560a06d09607170da2ce1846776515c5981b9e35e77d540319064fd84",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/deployment"
+  },
+  {
+    "repo": "wellmanifest/docs",
+    "scope": "canonical",
+    "revision": "3c44d73f5c8c80d4db7c46777b9fc82439343d3f",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/docs/docs-gap-01"
+    ],
+    "criteria": 4,
+    "review_sha256": "6e911033a0613ffcc45ddb494c6e71c0349090f23848d9e58d6e87b66ee92934",
+    "backlog_sha256": "70545f4e935d1decdcf297871124bcd574cb867414dfc0bc8c51d2ed6ef6ae2a",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/docs"
+  },
+  {
+    "repo": "wellmanifest/dsl",
+    "scope": "canonical",
+    "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/dsl/dsl-01",
+      "wellmanifest/dsl/dsl-02"
+    ],
+    "criteria": 5,
+    "review_sha256": "d8b304cfa0d76769cdd5830cebb934a20a3434504a3b690afc4a5f076833af7a",
+    "backlog_sha256": "ffe54abef684a169442b09de4ed318b35c00cc70ca06f250b78c1c41ee7045d7",
+    "local_check": "Porównać pola wersji i wspólny rdzeń AST z dokumentem lab.registry-case.",
+    "catalog_url": "https://github.com/wellmanifest/dsl"
+  },
+  {
+    "repo": "wellmanifest/gesture-control",
+    "scope": "canonical",
+    "revision": "7afe471e4378df84878dbd1876e48e7cd16e7c3e",
+    "review": "DOCUMENTED_TEST_OR_TRIAL_NATIVE_SCOPE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/gesture-control/gc-01",
+      "wellmanifest/gesture-control/gc-02",
+      "wellmanifest/gesture-control/gc-03",
+      "wellmanifest/gesture-control/gc-04",
+      "wellmanifest/gesture-control/gc-05",
+      "wellmanifest/gesture-control/gc-06",
+      "wellmanifest/gesture-control/gc-07",
+      "wellmanifest/gesture-control/gc-08"
+    ],
+    "criteria": 9,
+    "review_sha256": "5bc6ad8daa38ba81eafd19c3cc2780014ffc52d21a76dd30ffcb31cf97752d3f",
+    "backlog_sha256": "d7172df0eb4814ee4d96a9b6a2a98e4c03433069c3934619a8bd8f76b41bf618",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/gesture-control"
+  },
+  {
+    "repo": "wellmanifest/hostguard",
+    "scope": "canonical",
+    "revision": "ec26aee465bac1ada2390e48129331eba1e3adde",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/hostguard/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "3c5f060a953726a93f21d46461605f3b26ee2dac5f816240a10771175af9e7da",
+    "backlog_sha256": "818b8c8d285bfe59605e4a9903eba0908481b7e161607afc44b85315b3e8b455",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/hostguard"
+  },
+  {
+    "repo": "wellmanifest/legal-lifecycle",
+    "scope": "canonical",
+    "revision": "133fda7dd26cc900484df27eabaa2f477bcff444",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/legal-lifecycle/old-schema-compatibility-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "3b031718d14b215543f1a4fd81e6b21b22254eccaacb3d2014f8638883233c03",
+    "backlog_sha256": "d5081e617fe60a5ac5a3d1aaef65ffc23123e9b8fddff746c3f672a7ffb12a51",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/legal-lifecycle"
+  },
+  {
+    "repo": "wellmanifest/lifecycle",
+    "scope": "canonical",
+    "revision": "9423f0b5a15cfc3db57ca98170118a202b940223",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/lifecycle/l-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "20739350112c1ef478337c272801f986e83e9e60b4a270645ed398894eb4a4bb",
+    "backlog_sha256": "f66ad7578d9a2765fb73d59b01f6a67849e28ec9f4a2c015801be178a4ad6191",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/lifecycle"
+  },
+  {
+    "repo": "wellmanifest/llm",
+    "scope": "canonical",
+    "revision": "8cd5cf51455278659ef67fb6ca25674995533310",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/llm/existing-015-017-reconcile"
+    ],
+    "criteria": 1,
+    "review_sha256": "b481c6319f6d805b7c9781cf214b45133708b9c6a4b7f7e63fea1302797a6560",
+    "backlog_sha256": "ba9b23ee1210e98ac701de98bb1b8305ede79947e7909df9f24d5df9dcec55e1",
+    "local_check": "Zmapować capabilities MCP i potwierdzenia pochodzenia bez dorozumianej zgody.",
+    "catalog_url": "https://github.com/wellmanifest/llm"
+  },
+  {
+    "repo": "wellmanifest/new-project",
+    "scope": "canonical",
+    "revision": "50e448fc96fcd01a4e27f144e7e6cad4fad12b99",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/new-project/manifest-migration-01",
+      "wellmanifest/new-project/propagation-adoption-review"
+    ],
+    "criteria": 4,
+    "review_sha256": "029df1eaedd525fdc95810259a9e795cb2f5b3a98091ab71d334c05737f5911e",
+    "backlog_sha256": "f476604d82906489a82ebec80f9e4c99e7802cad498ba132289f261b0f424d34",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/new-project"
+  },
+  {
+    "repo": "wellmanifest/nl-dsl-llm",
+    "scope": "canonical",
+    "revision": "c868ae9812ebe1d44492a2375be043feac0b84ff",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/nl-dsl-llm/nd-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "a0610706452ea1e3d79d0cf4dad858cbc2123e19b414732f89e6a2382d80d86b",
+    "backlog_sha256": "e8bdb220d3829128b0170a109b7e28615da3a68f3905ee28ffcbb5490f24332d",
+    "local_check": "Wyłączyć tekstowe sterowanie, sprawdzić wyłącznie warstwę DSL.",
+    "catalog_url": "https://github.com/wellmanifest/nl-dsl-llm"
+  },
+  {
+    "repo": "wellmanifest/nohardcode",
+    "scope": "canonical",
+    "revision": "957ef0686c459a82ad992207dfc141d24863349f",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/nohardcode/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "9c15248d6fc54017e86dfbf1937fc4c9fa336257db1b5c37bb784ee1c80a61e8",
+    "backlog_sha256": "99117e17cbf7d9fbb25c4458f0d2d91df225fb692eeeda7a208cf6fa56d0ba54",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/nohardcode"
+  },
+  {
+    "repo": "wellmanifest/offer",
+    "scope": "canonical",
+    "revision": "19ab6fd363d45b8a54f044db0a086e293c3387b7",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/offer/wo-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "8f5eed43a19775a4ffa6499d95a80d89035e8cdf5c526ad02e133c7c82a76df7",
+    "backlog_sha256": "39edb6cda7d341b9f946d348de6a991ad261ea0e811707d47035b7571fe9f365",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/offer"
+  },
+  {
+    "repo": "wellmanifest/opportunity-lifecycle",
+    "scope": "canonical",
+    "revision": null,
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/opportunity-lifecycle/ol-01",
+      "wellmanifest/opportunity-lifecycle/ol-02",
+      "wellmanifest/opportunity-lifecycle/ol-03",
+      "wellmanifest/opportunity-lifecycle/ol-04",
+      "wellmanifest/opportunity-lifecycle/ol-05",
+      "wellmanifest/opportunity-lifecycle/ol-06",
+      "wellmanifest/opportunity-lifecycle/ol-07"
+    ],
+    "criteria": 14,
+    "review_sha256": "635af782fb7f5a8bf2cbf8a4850d799f8c456d09af2d90a2f65d3a2dac2b6658",
+    "backlog_sha256": "7a770783ac853211a7cdf083e4d141a3b89c9d925f0ae9ebaa901e1c529cccba",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/opportunity-lifecycle"
+  },
+  {
+    "repo": "wellmanifest/oql",
+    "scope": "canonical",
+    "revision": "1a137c6c5b05eba7f99e5c89931f91f88cd7d2bd",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/oql/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "885ac606e3df4bde3329e4f06c1f032542ffc30cabbada65578929468859fe25",
+    "backlog_sha256": "6972e6018ff04b45f39076f02b6325e181c8c8b5b8911d684aa8b8535b8785cc",
+    "local_check": "Sprawdzić zgodność wersji OQL bez operacji wdrożeniowych.",
+    "catalog_url": "https://github.com/wellmanifest/oql"
+  },
+  {
+    "repo": "wellmanifest/pcb",
+    "scope": "canonical",
+    "revision": "26bbd0b73b797afb65a688dd3752b38d474d094c",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/pcb/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "03525f8fc36e85b0978633a3faef5fedf2abab1a668942f07a6c2271ca57338f",
+    "backlog_sha256": "c71e2f70d9044409b089c2d6b546e7c699a9755ca295ba3e61821fed8bd14d38",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/pcb"
+  },
+  {
+    "repo": "wellmanifest/policy-dsl",
+    "scope": "canonical",
+    "revision": "e821a2e2a50e099a84148be550676e89019d38bb",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/policy-dsl/np-pin-01",
+      "wellmanifest/policy-dsl/p-02",
+      "wellmanifest/policy-dsl/manifest-migration-01",
+      "wellmanifest/policy-dsl/p-01"
+    ],
+    "criteria": 6,
+    "review_sha256": "7eb93d4c73a4b6b5f8652fd75b08aedbc71e59506ca5bd0d4a936be8ee5b8ddd",
+    "backlog_sha256": "9c3c31e2568327188661fd689bb32b3c5299463643dcbcace892b21b34256090",
+    "local_check": "Sprawdzić ponownie rzeczywisty checker p-02 oraz odrzucanie efektów spoza profilu.",
+    "catalog_url": "https://github.com/wellmanifest/policy-dsl"
+  },
+  {
+    "repo": "wellmanifest/portal",
+    "scope": "canonical",
+    "revision": "55a773e1d7375623d6c78803df28732fcda023ae",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/portal/manifest-migration-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "01932ab4fe3b867e1e201dcfe452e84be166860c97d355e95a86463d77ee1669",
+    "backlog_sha256": "e18e32405f14a70f7065db94a8f44b18f2bfec07d8e25d48a132a0071dbd295b",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/portal"
+  },
+  {
+    "repo": "wellmanifest/project-evidence",
+    "scope": "canonical",
+    "revision": "9323fee8395f9ad2c73ccd82ed7dbfeeb56ca6e4",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "c08e64832f60f83c7936f4005fccae180b0a4f4dbfd4ec4b6a0d9fc5517cd401",
+    "backlog_sha256": "a2c6727a990f7ff07340b47d54d1589cf21224495b048d8da79404f6c560c637",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/project-evidence"
+  },
+  {
+    "repo": "wellmanifest/project-ssot",
+    "scope": "canonical",
+    "revision": "26760c928d40f9e93247e26e4ee165caa62afb41",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/project-ssot/ss-01",
+      "wellmanifest/project-ssot/manifest-migration-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "dd41310dd733338afce293d5acb31abe651a6670658a2aa0754bd5a48b1c4677",
+    "backlog_sha256": "42eafa34c4a3a3a6428589907fae8cdf67a6619fbbb41180a80136a702d597ac",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/project-ssot"
+  },
+  {
+    "repo": "wellmanifest/registry",
+    "scope": "supplementary_advisory",
+    "revision": null,
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [],
+    "criteria": 0,
+    "review_sha256": "a2cdf3557e5607e30e9c03f1d4917307b83d9753fc0f50f8158ffcf7aea6fbde",
+    "backlog_sha256": "c00585139c56af25443dd6a1b66337285e056d3416810ea4d880c58e2a59add5",
+    "local_check": "Zweryfikować JCS, specSha256 i artifactSha256 dla natywnej projekcji. Odróżnić od profilu laboratoryjnego.",
+    "catalog_url": "https://github.com/wellmanifest/registry"
+  },
+  {
+    "repo": "wellmanifest/saas-lifecycle",
+    "scope": "canonical",
+    "revision": "f36de45771a9d5256ce9b133b80b1f128e3a6087",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/saas-lifecycle/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "f7a9f1b8627c6b59b2605b2122144540ee878e4b94473ef693844ab0aee31c92",
+    "backlog_sha256": "d772e12ea40ed37703afa83f10be8294ed421dd2dd07bf709bab412b5538e268",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/saas-lifecycle"
+  },
+  {
+    "repo": "wellmanifest/sch",
+    "scope": "canonical",
+    "revision": "d7cac7d064471995e32ebb8e2d525ebe75d599b0",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/sch/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "d4a211c581b88b20535c429ed92e7f430b529cb6a963108ed51178cb9749975a",
+    "backlog_sha256": "22263dc80138280e6a1a8ae1ac24c661a8d4947d6e5b21749eb027c4ae4de5a9",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/sch"
+  },
+  {
+    "repo": "wellmanifest/scope",
+    "scope": "canonical",
+    "revision": "405d71c8d4556ac9c7d93021ebf9c29b358c5c70",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/scope/sc-01",
+      "wellmanifest/scope/sc-02",
+      "wellmanifest/scope/scope-adopt-01",
+      "wellmanifest/scope/manifest-migration-01",
+      "wellmanifest/scope/pe-01",
+      "wellmanifest/scope/sc-03",
+      "wellmanifest/scope/docs-adopt-01"
+    ],
+    "criteria": 14,
+    "review_sha256": "3be7871bac5bba99e46c3e8d75522417c786d27e75d58216a79dd080708bac23",
+    "backlog_sha256": "077c7c4c3a6713b49273dac0f7ed05fdc818b4aa054a2270ad251b46c66dc4b4",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/scope"
+  },
+  {
+    "repo": "wellmanifest/secrets",
+    "scope": "canonical",
+    "revision": "27953a6654d225d05a47ad0c52d675c828663cd3",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/secrets/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "5555c12a95426f933cc62fbc7ef57ee65e9f38e907ec7226fb6372674414a59a",
+    "backlog_sha256": "52c28507ff608ca500a84b5bf50e4b4d6f5892abe8b3def1f2fa3ef78d2d8f4a",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/secrets"
+  },
+  {
+    "repo": "wellmanifest/semver",
+    "scope": "canonical",
+    "revision": "fcad2a97932d9503b7260ef1723ed66947068035",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/semver/manifest-migration-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "24849ff426e895ffd16210dd4af0dd3c8cd2baa1f01762b14e88c6a4f5846e9f",
+    "backlog_sha256": "98872c9f4148cc89ecf1964720daac87c17c1028a257319f4ec5465e0da0716d",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/semver"
+  },
+  {
+    "repo": "wellmanifest/ssot",
+    "scope": "canonical",
+    "revision": "7f24a1e17dc16cc797aa0ab172df8b7972d9d5ef",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/ssot/manifest-migration-01"
+    ],
+    "criteria": 1,
+    "review_sha256": "e866b61b908a9bcf3fef68b74c4ddae99b54734b654af5faa5b84ec5851d16b4",
+    "backlog_sha256": "e421d51dbef5b4603bd36ff06c6be65633c3eae635fbad9f0ea7f38d3154d804",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/ssot"
+  },
+  {
+    "repo": "wellmanifest/taskand",
+    "scope": "canonical",
+    "revision": "2b55a170b0125ae6a273cd66dc111ca2f132dd42",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/taskand/tk-01"
+    ],
+    "criteria": 2,
+    "review_sha256": "c5aa40bb91444ee2f7c62fb193b20e58c4f71fd130fe2bf1fc82eb7a97058fea",
+    "backlog_sha256": "b776c6ce151a3712b065bcaa6fab56afdf60fd38df423fa65113e0c0316dbdc2",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/taskand"
+  },
+  {
+    "repo": "wellmanifest/twin-lifecycle",
+    "scope": "canonical",
+    "revision": "fd80810189f965f10aca6ce45937b639c76b1044",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/twin-lifecycle/tl-01",
+      "wellmanifest/twin-lifecycle/tl-02"
+    ],
+    "criteria": 2,
+    "review_sha256": "d6994d131d4725ef209949a390f216299a47e12088272b025cd47aa12aa0dc81",
+    "backlog_sha256": "6c899be163df04507795c010d3adcf9bec3d45dbca1a1977bececcfa81336aff",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/twin-lifecycle"
+  },
+  {
+    "repo": "wellmanifest/urg",
+    "scope": "canonical",
+    "revision": "a8c72577296d6bc03431e144227da63b1419c61f",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/urg/urg-lifecycle-01",
+      "wellmanifest/urg/urg-01",
+      "wellmanifest/urg/urg-02",
+      "wellmanifest/urg/urg-03"
+    ],
+    "criteria": 12,
+    "review_sha256": "5fe44412ef4aacf1919c5a348308e045daa3f28f2fb04ffc430df69fdb476345",
+    "backlog_sha256": "af5d799b6339561eeb4a92f39fce09398a982e2c3b15762fc72cf9734ac1070f",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/urg"
+  },
+  {
+    "repo": "wellmanifest/uribench",
+    "scope": "canonical",
+    "revision": "91fcfdc70762450dad4e021dc5b30e39a125083f",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/uribench/benchmark-binding-01"
+    ],
+    "criteria": 6,
+    "review_sha256": "1f5b48307c6a66ffab20fdb2578146477c8348e20ea7a268db3064ed5eefc4a0",
+    "backlog_sha256": "08e6ea8265da4f2206c0c8c12b0872a1dbb218f3fa3f1726345d13a9e76b7ca0",
+    "local_check": "Przygotować sparowane pomiary transportów, nie łączyć z wynikami modelu.",
+    "catalog_url": "https://github.com/wellmanifest/uribench"
+  },
+  {
+    "repo": "wellmanifest/uriprocess",
+    "scope": "canonical",
+    "revision": "e98314f8d4f5c917e304e18582f952abb60a05b4",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/uriprocess/dev-004",
+      "wellmanifest/uriprocess/ur-01"
+    ],
+    "criteria": 3,
+    "review_sha256": "9f12eebc9417e2ed3fb019f1f63808b67e4ec250753f4ec4bbf48b33eb160375",
+    "backlog_sha256": "4462aa42d26e530b6c1d1ce8917b80847ed03561a74db668c00eb24c1c22c6b1",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/uriprocess"
+  },
+  {
+    "repo": "wellmanifest/validation-attestation",
+    "scope": "canonical",
+    "revision": "3839e97cfec37a421df3918d540caaaf2dc96fb6",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/validation-attestation/va-readback-01"
+    ],
+    "criteria": 3,
+    "review_sha256": "ca8cd72d090a65bbf52ad2dcb1370417931246f20f0a18fb34e5327ce467e824",
+    "backlog_sha256": "ea353561d7cc428b1a43f51539116f68a965c02b8be864eff3d428fb0b0db8ce",
+    "local_check": "Zachować rozdział rekomendacji i atestacji względem dokładnej rewizji.",
+    "catalog_url": "https://github.com/wellmanifest/validation-attestation"
+  },
+  {
+    "repo": "wellmanifest/wellm",
+    "scope": "canonical",
+    "revision": "3bf3e0d8b7a352216c46bd8a5e9fc9ba77cb9763",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/wellm/wm-01",
+      "wellmanifest/wellm/wm-02"
+    ],
+    "criteria": 2,
+    "review_sha256": "bba0f4b975203bfa9fd83e25c7e74209d91045b31051d40ca3d68498cfa20f9c",
+    "backlog_sha256": "3a3d5c1bde36cc6437351dc700cbac501dad1961b4fe240e9a5c0893d102ae08",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/wellm"
+  },
+  {
+    "repo": "wellmanifest/wellman",
+    "scope": "canonical",
+    "revision": "67bfdcfc87dc39b64e6e168961d08041e37f4f71",
+    "review": "UNKNOWN_NEEDS_SOURCE_REVIEW",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "review_consumer_or_app",
+    "tasks": [
+      "wellmanifest/wellman/man-01",
+      "wellmanifest/wellman/wm-submodule-01"
+    ],
+    "criteria": 5,
+    "review_sha256": "69ec97d726b0072901f9dcf3d9bce2f04dbfc9213f654ae45a9d5940d2950ea8",
+    "backlog_sha256": "0caedb0d946ed5360dad04d94c426fb78825d65b6ba6db146e377ac3630c9c1c",
+    "local_check": "Zweryfikować, czy istnieje uprawniona, pasywna projekcja danych. Przy braku zastosowania udokumentować N/A.",
+    "catalog_url": "https://github.com/wellmanifest/wellman"
+  },
+  {
+    "repo": "wellmanifest/www",
+    "scope": "canonical",
+    "revision": "94ba7a1199450892ef6f7666f8b9271c1d8a5578",
+    "review": "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED",
+    "native": "UNKNOWN_OR_NOT_RUN",
+    "role": "normative_catalog_or_standard",
+    "tasks": [
+      "wellmanifest/www/schema-sync-01"
+    ],
+    "criteria": 5,
+    "review_sha256": "e11df8998646cd8fbefedfa15f98cd1b505a306782ecc578b7423c73c0a050cc",
+    "backlog_sha256": "c3184e3370732ad0be28957dee0731f0fe084788d140ade4b0b891f5809aeaec",
+    "local_check": "Przypiąć wersję specyfikacji i fixture zgodności. Nie wymuszać połączenia z runtime.",
+    "catalog_url": "https://github.com/wellmanifest/www"
+  }
+]

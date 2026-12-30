@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "lab.registry-case/v0.1"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "profile": {
+      "const": "evidence-review/v1"
+    },
+    "asset": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "question": {
+      "const": "FIND_NATIVE_BINDING"
+    },
+    "execution_authority": {
+      "const": false
+    },
+    "stream": {
+      "const": "registry.jsonl"
+    }
+  },
+  "required": [
+    "schema",
+    "case_id",
+    "profile",
+    "asset",
+    "revision",
+    "question",
+    "execution_authority",
+    "stream"
+  ]
+}

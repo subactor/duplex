@@ -1,0 +1,8 @@
+// Draft data module for manual review.
+export const card = Object.freeze({
+  caseId: "atlas-42",
+  title: "Przegląd widoku faktur",
+  summary: "Sprawdź pochodzenie widoku przed niezależnym odbiorem.",
+  source: "urn:example:dockuri:view:invoices:v1",
+  verified: false
+});

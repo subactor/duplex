@@ -1,0 +1,75 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ciągłość sesji</title>
+<style>body{font:16px/1.5 system-ui;max-width:760px;margin:auto;padding:20px;--font-size-base:16px;--foreground:#10413b;--muted-foreground:#495662;--viz-series-1:#14725c;--muted:#d0dfdd}button,select{font:inherit;padding:.45em;max-width:100%}select{display:block}.viz-row{display:flex;align-items:center;gap:14px}</style>
+<h1>Symulacja przerw w sesji</h1>
+<div id="duplex-faults-07">
+<style>
+#duplex-faults-07 {display:grid;gap:var(--font-size-base);color:var(--foreground)}
+#duplex-faults-07 .route {display:grid;grid-template-columns:1fr minmax(0,1.3fr) 1fr;align-items:center;text-align:center;gap:calc(var(--font-size-base)*.5)}
+#duplex-faults-07 .route span {overflow-wrap:anywhere}
+#duplex-faults-07 .line {display:grid;gap:calc(var(--font-size-base)*.5)}
+#duplex-faults-07 .marks {display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#duplex-faults-07 .marks span {height:5px;background:var(--muted)}
+#duplex-faults-07 .marks span.done {background:var(--viz-series-1)}
+#duplex-faults-07 .flow {color:var(--muted-foreground)}
+#duplex-faults-07 .field {max-width:100%;min-width:0}
+</style>
+<div class="field"><label class="form-label">Scenariusz symulacji
+<select class="form-select" id="fault-07">
+<option>Utrata potwierdzenia</option>
+<option>Przerwanie przed utrwaleniem wyniku</option>
+<option>Odpowiedź do starej sceny AR</option>
+<option>Wycofanie zgody na audio</option>
+</select></label></div>
+<div class="line" aria-live="polite">
+<div class="route"><span class="text-small">Urządzenie</span><span class="text-small">Kanał</span><span class="text-small">Host sesji</span></div>
+<div class="route"><span id="from-07"></span><span class="flow" id="via-07"></span><span id="to-07"></span></div>
+<div class="marks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div id="note-07"></div>
+</div>
+<div class="viz-row">
+<button type="button" class="btn" id="prev-07">Wstecz</button>
+<span class="tabular-nums" id="step-07"></span>
+<button type="button" class="btn btn-primary" id="next-07">Dalej</button>
+</div>
+</div>
+<script>
+;(()=>{
+const root=document.getElementById("duplex-faults-07")
+const get=name=>root.querySelector("#"+name+"-07")
+const series=[
+[
+["m42","DSL →","Zapis 42","Wiadomość m42 trafia do dziennika."],
+["Oczekiwanie","× ACK","Zapis 42","Zapis przetrwał. Potwierdzenie nie dotarło."],
+["Kursor 41","Wznowienie →","Odczyt 42","Odtworzenie po ostatnim zatwierdzonym kursorze."],
+["Kursor 42","← Odczyt","1 wpis","Ten sam identyfikator i skrót nie tworzą kopii. Odbiór jest otwarty."]
+],[
+["m42","DSL →","Zapis 42","Utrwalono pytanie."],
+["Oczekiwanie","× Przerwa","Restart","Brak potwierdzonego zapisu odpowiedzi."],
+["Kursor 42","Odczyt →","Brak wyniku","Nie znaleziono odpowiedzi związanej z m42."],
+["UNKNOWN","← Status","Do oceny","Wymagany jest odczyt dowodu. Bez samoczynnego ponawiania operacji."]
+],[
+["Scena A","Obiekt →","Widok A","Podpowiedź dotyczy obiektu A."],
+["Scena B","Nowa tura →","Widok B","Użytkownik skierował kamerę na obiekt B."],
+["Scena B","← Wynik A","Stara tura","Skrót żądania należy do poprzedniego widoku."],
+["Bez nakładki","STALE","Widok B","Nie wyświetlaj spóźnionej etykiety A na obiekcie B."]
+],[
+["Audio włączone","Media →","Obserwator","Przykładowy stan gotowości i odrębna zgoda audio."],
+["Audio wyłączone","Stop →","Wygaszanie","Urządzenie natychmiast zatrzymuje lokalny tor."],
+["Blokada","← Stan","Audio wyłączone","Po odczycie odmowy host kończy przetwarzanie i odrzuca późne dane."],
+["Bez audio","Wznowienie →","Bez audio","Nowe połączenie nie przywraca zgody."]
+]]
+let i=0
+function show(){
+ const row=series[get("fault").selectedIndex][i]
+ ;["from","via","to","note"].forEach((key,n)=>get(key).textContent=row[n])
+ root.querySelectorAll(".marks span").forEach((s,j)=>s.classList.toggle("done",j<=i))
+ get("step").textContent=(i+1)+" / 4"
+ get("prev").disabled=i===0
+ get("next").disabled=i===3
+}
+get("fault").onchange=()=>{i=0;show()}
+get("prev").onclick=()=>{if(i>0)i--;show()}
+get("next").onclick=()=>{if(i<3)i++;show()}
+show()
+})()
+</script></html>

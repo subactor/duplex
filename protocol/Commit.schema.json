@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "consumer_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Consumer Id",
+      "type": "string"
+    },
+    "conversation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "seq": {
+      "maximum": 9223372036854775807,
+      "minimum": 1,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "event_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Event Hash",
+      "type": "string"
+    }
+  },
+  "required": [
+    "consumer_id",
+    "conversation_id",
+    "seq",
+    "event_hash"
+  ],
+  "title": "Commit",
+  "type": "object"
+}

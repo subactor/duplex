@@ -1,0 +1,32 @@
+DOCUMENT FAKTURY2_VIEWS
+VERSION 1
+LANGUAGE EN
+MODE STRICT
+PURPOSE "Read-only SVGDoc view descriptors"
+POLICY "wellmanifest.registry/policy/v1"
+
+SOURCE VIEW_ARTIFACTS
+  KIND = "artifact"
+  ADAPTER = "json-entries@v1"
+  ROOTS = ["projection/input/*.json"]
+  SYMLINKS = "forbid"
+  PIN_MODE = "content-sha256"
+END
+
+PROJECTION VIEWS_V1
+  SCHEMA = "willapx.faktury2/view-metadata/v1"
+  FORMAT = "repo-json@1"
+  OUTPUT = "projection/generated/views.json"
+  ALSO_EMIT = ["gbnf@1"]
+  TRACK_SOURCES = TRUE
+  HASHES = ["artifactSha256", "semanticSha256"]
+  SORT_BY = ["uri"]
+END
+
+RULE VIEW-INC-001 TYPE REQUIRED
+WHEN ENTRY.HAS_SECRET_LITERAL = FALSE AND ENTRY.IS_SYMLINK = FALSE AND ENTRY.URI STARTS_WITH "urn:example:dockuri:view:"
+DO INCLUDE TARGET = VIEWS_V1
+
+ASSERT UNIQUE(VIEWS_V1, "uri")
+ASSERT COUNT(VIEWS_V1) = 2
+ASSERT ALL_HAVE(VIEWS_V1, ["source_id", "content_sha256", "uri"])

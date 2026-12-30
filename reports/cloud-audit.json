@@ -1,0 +1,200 @@
+{
+  "scope": "inventory_only",
+  "writes": false,
+  "python": "3.12.16",
+  "docker_cli": "MISSING",
+  "docker_daemon": "NOT_RUN",
+  "compose": "NOT_RUN",
+  "execution_authority": false,
+  "packages": {
+    "annotated-doc": {
+      "reference": "0.0.7",
+      "installed": "0.0.7",
+      "status": "MATCH"
+    },
+    "annotated-types": {
+      "reference": "0.9.0",
+      "installed": "0.9.0",
+      "status": "MATCH"
+    },
+    "anyio": {
+      "reference": "4.17.0",
+      "installed": "4.17.0",
+      "status": "MATCH"
+    },
+    "attrs": {
+      "reference": "26.1.0",
+      "installed": "26.1.0",
+      "status": "MATCH"
+    },
+    "certifi": {
+      "reference": "2026.11.20",
+      "installed": "2026.11.20",
+      "status": "MATCH"
+    },
+    "click": {
+      "reference": "8.1.8",
+      "installed": "8.1.8",
+      "status": "MATCH"
+    },
+    "fastapi": {
+      "reference": "0.170.5",
+      "installed": "0.170.5",
+      "status": "MATCH"
+    },
+    "grpcio": {
+      "reference": "1.86.1",
+      "installed": "1.86.1",
+      "status": "MATCH"
+    },
+    "h11": {
+      "reference": "0.16.0",
+      "installed": "0.16.0",
+      "status": "MATCH"
+    },
+    "httpcore": {
+      "reference": "1.0.9",
+      "installed": "1.0.9",
+      "status": "MATCH"
+    },
+    "httpx": {
+      "reference": "0.29.0",
+      "installed": "0.29.0",
+      "status": "MATCH"
+    },
+    "httpx-sse": {
+      "reference": "0.4.3",
+      "installed": "0.4.3",
+      "status": "MATCH"
+    },
+    "idna": {
+      "reference": "3.22",
+      "installed": "3.22",
+      "status": "MATCH"
+    },
+    "jsonschema": {
+      "reference": "4.26.0",
+      "installed": "4.26.0",
+      "status": "MATCH"
+    },
+    "jsonschema-specifications": {
+      "reference": "2025.9.1",
+      "installed": "2025.9.1",
+      "status": "MATCH"
+    },
+    "markdown-it-py": {
+      "reference": "4.4.0",
+      "installed": "4.4.0",
+      "status": "MATCH"
+    },
+    "mcp": {
+      "reference": "1.30.0",
+      "installed": "1.30.0",
+      "status": "MATCH"
+    },
+    "mdurl": {
+      "reference": "0.1.2",
+      "installed": "0.1.2",
+      "status": "MATCH"
+    },
+    "opentelemetry-api": {
+      "reference": "1.46.2",
+      "installed": "1.46.2",
+      "status": "MATCH"
+    },
+    "paho-mqtt": {
+      "reference": "2.2.0",
+      "installed": "2.2.0",
+      "status": "MATCH"
+    },
+    "protobuf": {
+      "reference": "7.37.1",
+      "installed": "7.37.1",
+      "status": "MATCH"
+    },
+    "pydantic": {
+      "reference": "2.14.4",
+      "installed": "2.14.4",
+      "status": "MATCH"
+    },
+    "pydantic-core": {
+      "reference": "2.50.5",
+      "installed": "2.50.5",
+      "status": "MATCH"
+    },
+    "pydantic-settings": {
+      "reference": "2.16.4",
+      "installed": "2.16.4",
+      "status": "MATCH"
+    },
+    "pyjwt": {
+      "reference": "2.15.1",
+      "installed": "2.15.1",
+      "status": "MATCH"
+    },
+    "python-dotenv": {
+      "reference": "1.2.5",
+      "installed": "1.2.5",
+      "status": "MATCH"
+    },
+    "python-multipart": {
+      "reference": "0.0.37",
+      "installed": "0.0.37",
+      "status": "MATCH"
+    },
+    "referencing": {
+      "reference": "0.37.0",
+      "installed": "0.37.0",
+      "status": "MATCH"
+    },
+    "rfc8785": {
+      "reference": "0.1.4",
+      "installed": "0.1.4",
+      "status": "MATCH"
+    },
+    "rpds-py": {
+      "reference": "2026.12.2",
+      "installed": "2026.12.2",
+      "status": "MATCH"
+    },
+    "sse-starlette": {
+      "reference": "5.0.1",
+      "installed": "5.0.1",
+      "status": "MATCH"
+    },
+    "starlette": {
+      "reference": "1.11.2",
+      "installed": "1.11.2",
+      "status": "MATCH"
+    },
+    "typing-extensions": {
+      "reference": "4.16.0",
+      "installed": "4.16.0",
+      "status": "MATCH"
+    },
+    "typing-inspection": {
+      "reference": "0.4.5",
+      "installed": "0.4.5",
+      "status": "MATCH"
+    },
+    "uvicorn": {
+      "reference": "0.58.0",
+      "installed": "0.58.0",
+      "status": "MATCH"
+    },
+    "websockets": {
+      "reference": "15.0.1",
+      "installed": "15.0.1",
+      "status": "MATCH"
+    }
+  },
+  "sources": [],
+  "projects": {},
+  "registry": {
+    "status": "CHECKED",
+    "revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea"
+  },
+  "subactor": "NO_PATH",
+  "dockuri": "NO_PATH",
+  "github": "NO_PATH"
+}

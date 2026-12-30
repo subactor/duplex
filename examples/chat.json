@@ -1,0 +1,10 @@
+{
+  "model": "registry-auto",
+  "messages": [
+    {
+      "role": "user",
+      "content": "{\"version\": \"registry.duplex/1\", \"project\": \"oqlos/dsllm\", \"conversation_id\": \"c-01\", \"registry_id\": \"lab:review\", \"registry_revision\": \"r7\", \"message_id\": \"m1\", \"actor_id\": \"analyst\", \"kind\": \"ask\", \"model\": \"registry-auto\", \"document\": \"```json file=registry.json\\n{\\\"schema\\\":\\\"lab.registry-case/v0.1\\\",\\\"case_id\\\":\\\"review-01\\\",\\\"profile\\\":\\\"evidence-review/v1\\\",\\\"asset\\\":\\\"R99\\\",\\\"revision\\\":7,\\\"question\\\":\\\"FIND_NATIVE_BINDING\\\",\\\"execution_authority\\\":false,\\\"stream\\\":\\\"registry.jsonl\\\"}\\n```\\n\\n```jsonl file=registry.jsonl\\n{\\\"id\\\":\\\"E-A\\\",\\\"asset\\\":\\\"R99\\\",\\\"revision\\\":7,\\\"kind\\\":\\\"REPORT\\\",\\\"topic\\\":\\\"ADAPTER_TEST\\\",\\\"state\\\":\\\"PASS\\\"}\\n{\\\"id\\\":\\\"E-B\\\",\\\"asset\\\":\\\"R99\\\",\\\"revision\\\":7,\\\"kind\\\":\\\"REPORT\\\",\\\"topic\\\":\\\"NATIVE_LINK\\\",\\\"state\\\":\\\"FAIL\\\"}\\n{\\\"id\\\":\\\"E-C\\\",\\\"asset\\\":\\\"R99\\\",\\\"revision\\\":6,\\\"kind\\\":\\\"REPORT\\\",\\\"topic\\\":\\\"NATIVE_LINK\\\",\\\"state\\\":\\\"PASS\\\"}\\n```\\n\"}"
+    }
+  ],
+  "stream": false
+}

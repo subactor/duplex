@@ -1,0 +1,13 @@
+{
+  "schema": "lab.guard-prefix/v1",
+  "unique": 2,
+  "native_schema": "FAIL",
+  "source_pattern_errors": 3,
+  "chain": "CONTIGUOUS_FROM_ONE",
+  "diagnostic_only": true,
+  "duplicates": 1,
+  "event_hash": "ac73e6508e99d8abdaa1cf9295f8c929b4990e7bf9a6dc2fae6120154ffe2171",
+  "source_freshness": "UNKNOWN",
+  "verified": false,
+  "execution_authority": false
+}

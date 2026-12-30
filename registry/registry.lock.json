@@ -1,0 +1,16 @@
+{
+  "schema": "lab.package-lock/v1",
+  "sha256": {
+    "packages/brief.json": "6cb3c6b7cc0e134aa9515298dd0578cafcc93021bc0bad533f100ee6dc35f096",
+    "packages/cards.json": "0d7b7b2f42dce57761bc00ad726a4d4e6d362ba2213af2ed57022794a60457c7",
+    "packages/models.json": "977afa5355b78490fd869466c55d7d6c9206dca1fcfc9a0ea4c5f062a80b167c",
+    "packages/portal.json": "d5606f2268097f2c78f1f1ff144ea7066e2060ab4240f036c2abc8569aa84979",
+    "templates/dsl-card.txt": "c06fe529a014c35123a492961e879f9a8684b5a44fcc80c08277482897e63b5f",
+    "templates/html-card.txt": "6a00aa1d729a4ad678fea4ebe937968f9fff95511d3b4378542b56d08e08d7b6",
+    "templates/js-card.txt": "c9e590298b603f5746daba721134f762e333dbc1838d8689abc927512cc5f841",
+    "templates/py-card.txt": "6e346f1517ef4e3a8e63342e2c89910b754a0310b918f8958169a3d9d3385cd8",
+    "templates/svg-card.txt": "f8df256f836f1e6c306a54ada53a6017afdf9a905a5cdd17f8d09c4ccdf70abb"
+  },
+  "views_pin": "sha256:3ea2f6b0735a1057a609eac34fee42c5ab5809290db18f714331fbf30df2c2b5",
+  "execution_authority": false
+}

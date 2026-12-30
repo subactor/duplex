@@ -1,0 +1,18 @@
+{
+  "schema": "subactor.duplex/live-fixtures/v1",
+  "scenes": {
+    "A": {
+      "code": "1280",
+      "figures": 1,
+      "swatch": "amber"
+    },
+    "B": {
+      "code": "1820",
+      "figures": 2,
+      "swatch": "violet"
+    }
+  },
+  "tone_a_hz": 620,
+  "tone_b_hz": 1130,
+  "authorization": false
+}

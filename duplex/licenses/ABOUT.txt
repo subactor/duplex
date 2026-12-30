@@ -1,0 +1,4 @@
+Registry Duplex 0.4.0. Bundled offline subsets with modifications. No other modules imported from these packages.
+subactor/twin-graph 0.1.0 (Apache-2.0) • extracted evaluate only, removed CLI and file reader. 
+dockuri/uripack 0.1.0a1 (MIT) • extracted canonicalization, related helpers and local journal, added explicit timestamp for repeatable output and combined imports.
+Both excerpts formatted with Ruff. Upstream URLs and Git blob identifiers in atlas/upstream.json. These subsets do not qualify full native applications.

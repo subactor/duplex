@@ -1,0 +1,272 @@
+{
+  "method": "tokenizers 0.22.2, Tokenizer.from_file, encode(add_special_tokens=False), UTF-8 LF, no wrapper, no weights",
+  "tokenizers": {
+    "q3": {
+      "repo": "Qwen/Qwen3-0.6B",
+      "url": "https://huggingface.co/Qwen/Qwen3-0.6B/resolve/main/tokenizer.json",
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    "q35s": {
+      "repo": "Qwen/Qwen3.5-0.8B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/tokenizer.json",
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    "q35": {
+      "repo": "Qwen/Qwen3.5-2B",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-2B/resolve/main/tokenizer.json",
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    },
+    "q25": {
+      "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct/resolve/main/tokenizer.json",
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    "d1": {
+      "repo": "LiquidAI/d1-2B",
+      "url": "https://huggingface.co/LiquidAI/d1-2B/resolve/main/tokenizer.json",
+      "sha256": "a39eed58008cbcbc09e5b629b81338a654269c64cd13348aaa6090f4db75c7e7"
+    }
+  },
+  "samples": [
+    {
+      "id": "compact-40000",
+      "bytes": 40000,
+      "pad_bytes": 10,
+      "records": 435,
+      "sha256": "fc7a4538725266b17b643524fa17daa6a20faff1c97b323f88123081972ac1de",
+      "raw": {
+        "q3": 13964,
+        "q35s": 14409,
+        "q35": 14409,
+        "q25": 13964,
+        "d1": 14081
+      },
+      "blocks": {
+        "q3": 13932,
+        "q35s": 14377,
+        "q35": 14377,
+        "q25": 13932,
+        "d1": 14050
+      },
+      "reduced": {
+        "q3": 122,
+        "q35s": 123,
+        "q35": 123,
+        "q25": 122,
+        "d1": 131
+      },
+      "reduced_bytes": 417
+    },
+    {
+      "id": "mix-40000",
+      "bytes": 40000,
+      "pad_bytes": 110,
+      "records": 238,
+      "sha256": "c586b10fb5631ffbb193352cd392f60a380b75c590d438462df1c68dd4a4e896",
+      "raw": {
+        "q3": 21708,
+        "q35s": 21952,
+        "q35": 21952,
+        "q25": 21708,
+        "d1": 17472
+      },
+      "blocks": {
+        "q3": 21675,
+        "q35s": 21919,
+        "q35": 21919,
+        "q25": 21675,
+        "d1": 17440
+      },
+      "reduced": {
+        "q3": 122,
+        "q35s": 123,
+        "q35": 123,
+        "q25": 122,
+        "d1": 131
+      },
+      "reduced_bytes": 413
+    },
+    {
+      "id": "mix-40960",
+      "bytes": 40960,
+      "pad_bytes": 66,
+      "records": 244,
+      "sha256": "2e9a54556e55dee27b921460848cc1efa2e28e3259222d8a210731dd4809abc4",
+      "raw": {
+        "q3": 22252,
+        "q35s": 22502,
+        "q35": 22502,
+        "q25": 22252,
+        "d1": 17919
+      },
+      "blocks": {
+        "q3": 22220,
+        "q35s": 22470,
+        "q35": 22470,
+        "q25": 22220,
+        "d1": 17888
+      },
+      "reduced": {
+        "q3": 122,
+        "q35s": 123,
+        "q35": 123,
+        "q25": 122,
+        "d1": 131
+      },
+      "reduced_bytes": 413
+    },
+    {
+      "id": "dense-40960",
+      "bytes": 40960,
+      "pad_bytes": 135,
+      "records": 129,
+      "sha256": "f9d519fbb9b3c445a6b7356efeff2e312935ee5cd40aefb5b2d1a71d6d23acdb",
+      "raw": {
+        "q3": 26721,
+        "q35s": 26856,
+        "q35": 26856,
+        "q25": 26721,
+        "d1": 19587
+      },
+      "blocks": {
+        "q3": 26688,
+        "q35s": 26823,
+        "q35": 26823,
+        "q25": 26688,
+        "d1": 19555
+      },
+      "reduced": {
+        "q3": 122,
+        "q35s": 123,
+        "q35": 123,
+        "q25": 122,
+        "d1": 130
+      },
+      "reduced_bytes": 415
+    },
+    {
+      "id": "pl-40000",
+      "bytes": 40000,
+      "pad_bytes": 68,
+      "records": 139,
+      "sha256": "d16e04cd1decc5de93492f7394c01f97ad6f23c8e23234d96f61eced452486fe",
+      "raw": {
+        "q3": 17956,
+        "q35s": 16879,
+        "q35": 16879,
+        "q25": 17956,
+        "d1": 14519
+      },
+      "blocks": {
+        "q3": 17924,
+        "q35s": 16847,
+        "q35": 16847,
+        "q25": 17924,
+        "d1": 14488
+      },
+      "reduced": {
+        "q3": 122,
+        "q35s": 123,
+        "q35": 123,
+        "q25": 122,
+        "d1": 130
+      },
+      "reduced_bytes": 412
+    },
+    {
+      "id": "atlas-proxy-40000",
+      "bytes": 40000,
+      "pad_bytes": 128,
+      "records": 61,
+      "sha256": "bfd0ee3caa3ba4a22a77e2cd5d46e2f888f4ded4e1e3b5c78ef78d72dd610589",
+      "raw": {
+        "q3": 16541,
+        "q35s": 16638,
+        "q35": 16638,
+        "q25": 16541,
+        "d1": 14366
+      },
+      "blocks": {
+        "q3": 16509,
+        "q35s": 16606,
+        "q35": 16606,
+        "q25": 16509,
+        "d1": 14335
+      }
+    },
+    {
+      "id": "atlas-proxy-40960",
+      "bytes": 40960,
+      "pad_bytes": 196,
+      "records": 63,
+      "sha256": "4703c79abe6428c81d5a6261ffaf4e15861845d6f33cc4c3c1b8df888bc86f05",
+      "raw": {
+        "q3": 16949,
+        "q35s": 17048,
+        "q35": 17048,
+        "q25": 16949,
+        "d1": 14700
+      },
+      "blocks": {
+        "q3": 16916,
+        "q35s": 17015,
+        "q35": 17015,
+        "q25": 16916,
+        "d1": 14668
+      }
+    },
+    {
+      "id": "poa-proxy-40000",
+      "bytes": 40000,
+      "pad_bytes": 401,
+      "records": 83,
+      "sha256": "a6f6f03a3110f699f0d46addea976d026ba69b06ec97f9f5383d5d40f0902fe8",
+      "raw": {
+        "q3": 18066,
+        "q35s": 18168,
+        "q35": 18168,
+        "q25": 18066,
+        "d1": 15130
+      },
+      "blocks": {
+        "q3": 18031,
+        "q35s": 18133,
+        "q35": 18133,
+        "q25": 18031,
+        "d1": 15095
+      }
+    },
+    {
+      "id": "poa-proxy-40960",
+      "bytes": 40960,
+      "pad_bytes": 425,
+      "records": 85,
+      "sha256": "45a5dbe4547b573921155ddc58efa75d1e7c4b5fe9265f291435b869ba7d1dd6",
+      "raw": {
+        "q3": 18477,
+        "q35s": 18581,
+        "q35": 18581,
+        "q25": 18477,
+        "d1": 15483
+      },
+      "blocks": {
+        "q3": 18442,
+        "q35s": 18546,
+        "q35": 18546,
+        "q25": 18442,
+        "d1": 15449
+      }
+    }
+  ],
+  "atlas_proxy_sources": {
+    "development/walidacja/r682/GATE-REGISTER.json": "3f7ba7de63a1e039a46c73a1a7a466283ae400bc1d3a7ebddade1244424caf3d",
+    "development/walidacja/r682/ALL-OPEN-BACKLOG.json": "0d935922a8da108431de05e4ea3be6a24061121509742643e3af09a07d6454d2"
+  },
+  "POA_example": {
+    "artifactSha256": "sha256:b4145b27ae09371185921b28fde1c5da3f4d61fd14c3f17d60f1d719d8b80928",
+    "specSha256": "sha256:47e811db84091ff4da0021f2c37f40e6cb63defaf29181ccb47b1eddd2f2eb43",
+    "semanticSha256": "sha256:9dc4eda4c58157129bf394f07cc1cfd0231e427040422cb474d174776ac1cfa2",
+    "sidecar_sha256": "4b29d7a48b81e6766554c571e58a0f931c92f8971f7467d86cf1a26414ff7f9e",
+    "scope": "one example, only local digest comparison, not native conformance"
+  }
+}

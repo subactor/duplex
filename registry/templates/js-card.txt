@@ -1,0 +1,8 @@
+// Draft data module for manual review.
+export const card = Object.freeze({
+  caseId: {{case_json}},
+  title: {{title_json}},
+  summary: {{summary_json}},
+  source: {{source_json}},
+  verified: false
+});

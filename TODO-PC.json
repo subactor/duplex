@@ -1,0 +1,326 @@
+{
+  "schema": "lab.pc-review/v1",
+  "version": "0.5.0",
+  "basis": "r6.82-095004Z",
+  "actual_pc": "NOT_RUN",
+  "execution_authority": false,
+  "items": [
+    {
+      "id": "PC01",
+      "priority": "P0",
+      "after": [],
+      "project": "PC i Atlas",
+      "status": "UNKNOWN",
+      "atlas_gap": [
+        "D02",
+        "D16"
+      ],
+      "location": "constraints.txt • atlas/SOURCE-LOCK.json • tools/pc_audit.py",
+      "observation": "116 powiązań Atlasu, 39 bez źródłowego SHA. Stan lokalnych checkoutów i sterowników pozostaje nieznany.",
+      "proposed_change": "W osobnym venv 3.12 porównać wersje i skróty. Do raportu dopisać commit, zmiany robocze, architekturę, dostępny dysk i RAM. Zarchiwizować oryginalną wersję Registry i kopię zamkniętego stanu.",
+      "acceptance": "116 wierszy z dowodem lub jawnym UNKNOWN. Każdy użyty fragment ma znaną rewizję. Kopia otwiera się w izolacji.",
+      "applied": false
+    },
+    {
+      "id": "PC02",
+      "priority": "P0",
+      "after": [
+        "PC01"
+      ],
+      "project": "subactor/guard-agent ↔ doctor-agent",
+      "status": "FAIL",
+      "atlas_gap": [
+        "D18"
+      ],
+      "location": "guard_agent/events.py • logs-event.schema.v1.json • examples/guard.jsonl",
+      "observation": "guard_agent.probe zawiera podkreślenie w pierwszym członie. W próbce 3 błędy wzorca dla 2 unikalnych zdarzeń i 1 duplikatu.",
+      "proposed_change": "Uzgodnić wersjonowany identyfikator producenta lub nową wersję schematu u konsumenta. Dla wcześniejszych logów rozdzielić surowe bajty od opcjonalnej projekcji zgodności. Nie przeliczać historycznego łańcucha.",
+      "acceptance": "Stary profil nadal zgłasza znaną rozbieżność. Nowy akceptuje zgodnego producenta, odrzuca zły format i konflikt ID. Pozostają 2 rekordy, 1 powtórzenie i nienaruszone oryginały.",
+      "applied": false
+    },
+    {
+      "id": "PC03",
+      "priority": "P0",
+      "after": [
+        "PC01"
+      ],
+      "project": "subactor/process-envelope ↔ wellmanifest/registry",
+      "status": "DIFF",
+      "atlas_gap": [
+        "D01"
+      ],
+      "location": "src/process_envelope/registry_loader.py • _semantic_sha256 • reports/contracts.json",
+      "observation": "Kontrola z liczbą całkowitą jest zgodna. Zapisy 1.0, -0.0 i para kluczy U+E000 oraz U+10000 dały inny skrót w Python JSON i JCS.",
+      "proposed_change": "Wersjonować metodę kanonizacji w metadanych. Wydzielić surowy SHA i semantyczny SHA. Porównać wektory w Pythonie, JS i źródłowym narzędziu, nie zastępować historycznych hashy.",
+      "acceptance": "W obrębie wybranego profilu 4/4 wektory zgodne albo odrzucone zgodnie ze specyfikacją. Zły profil, brak źródła z sourceDigests lub podmiana extraArtifacts zatrzymuje odczyt.",
+      "applied": false
+    },
+    {
+      "id": "PC04",
+      "priority": "P0",
+      "after": [
+        "PC01"
+      ],
+      "project": "subactor/process-envelope • klucze D1",
+      "status": "DIFF",
+      "atlas_gap": [
+        "D14"
+      ],
+      "location": "src/process_envelope/decision_d1.py • _short_option_key",
+      "observation": "one:local-id oraz two:local_id dają ten sam klucz local_id w wyodrębnionej funkcji. Nie potwierdzono takiej kolizji w danych Toma.",
+      "proposed_change": "Zachować pełne identyfikatory i bijekcję kodów E01…En związaną ze skrótem żądania. Wykryć kolizje przed utworzeniem słownika.",
+      "acceptance": "Obie opcje wracają jednoznacznie lub żądanie zostaje jawnie odrzucone. Zmieniona lista opcji unieważnia odpowiedź.",
+      "applied": false
+    },
+    {
+      "id": "PC05",
+      "priority": "P0",
+      "after": [
+        "PC04"
+      ],
+      "project": "Process Envelope ↔ Doctor ↔ Guard",
+      "status": "DIFF",
+      "atlas_gap": [
+        "D14"
+      ],
+      "location": "decision_d1.py • d1_advisor.py • duplex/d1.py",
+      "observation": "Suma 0,995 przechodzi tolerancję 0,01, lecz nie lokalną 10⁻⁶. Doctor i Process Envelope deklarują d1:2b, Guard d1:3b. Alias nie potwierdza wag.",
+      "proposed_change": "Przypiąć profil walidatora, identyfikator dostawcy, wersję wag i tokenizera. Uzgodnić tolerancję bez automatycznego normalizowania wyniku. Nie podmieniać 3b na 2b globalnie.",
+      "acceptance": "Przypadki 1, 0,995, brak klucza, wartość nieliczbowa, remis, abstencja, obcy alias i nieaktualny skrót dają uzgodniony wynik w każdym adapterze.",
+      "applied": false
+    },
+    {
+      "id": "PC06",
+      "priority": "P0",
+      "after": [
+        "PC01",
+        "PC03"
+      ],
+      "project": "Registry Studio • Docker Compose",
+      "status": "NOT_RUN",
+      "atlas_gap": [
+        "D19"
+      ],
+      "location": "Dockerfile • compose.yaml • constraints.txt",
+      "observation": "Sprawdzono specyfikację YAML i lokalne koło. Brakuje pomiaru kontenera na PC. Obraz bazowy ma zmienny tag, a zależności przypięte wersje bez hashy plików.",
+      "proposed_change": "Przygotować odrębny projekt Compose dla laboratorium, potwierdzić platformę, przypiąć zatwierdzony digest obrazu oraz hashe kół dla niej. Zanotować zużycie pamięci, CPU i miejsca po uruchomieniu.",
+      "acceptance": "config -q, build, healthy, jeden zapis pod URN, restart i identyczny odczyt. UID 10001 może zapisywać stan. Registry pozostaje tylko do odczytu. Port hosta ograniczony do 127.0.0.1.",
+      "applied": false
+    },
+    {
+      "id": "PC07",
+      "priority": "P0",
+      "after": [
+        "PC01"
+      ],
+      "project": "wellmanifest/auth-lifecycle • Koru",
+      "status": "NOT_RUN",
+      "atlas_gap": [
+        "D03"
+      ],
+      "location": "sesja lokalna • REST, WS, MCP, broker",
+      "observation": "Identyfikatory rozmowy i deklarowany autor nie uwierzytelniają nadawcy. Lokalny profil nie obsługuje izolacji wielu użytkowników.",
+      "proposed_change": "Pozostawić prywatny profil. Przed współdzieleniem zaprojektować osobne mapowanie tożsamości, odbiorcy i widoczności Registry w istniejącej warstwie dostępu. Wykluczyć treści prywatne z logów.",
+      "acceptance": "Na fikcyjnych użytkownikach odczyt cudzej rozmowy i obcego URN jest odrzucony. Wygaśnięcie sesji unieważnia wznowienie. Brak automatycznej zmiany uprawnień.",
+      "applied": false
+    },
+    {
+      "id": "PC08",
+      "priority": "P0",
+      "after": [
+        "PC01",
+        "PC02"
+      ],
+      "project": "URI Bus • URIReactor • URTLog",
+      "status": "PARTIAL",
+      "atlas_gap": [
+        "D04",
+        "D05",
+        "D06",
+        "D09"
+      ],
+      "location": "uribus/docs/usage.md • urireactor/examples/planfile_trial.py • uriloop/eventstore.py",
+      "observation": "Historyczne ograniczenie URI Bus 0.1.0 przy wielu instancjach i po 500 rekordach. Obecna wersja UNKNOWN. Pomyślna próba lokalnej bazy nie rozstrzyga zachowania magistrali.",
+      "proposed_change": "Porównać trwałą tożsamość zdarzenia, pozycję konsumenta i zapis wyniku po restarcie na kopii. Oddzielić retencję od checkpointów. Zestawić lukę webhooków z odczytem stanu źródła.",
+      "acceptance": "Ponowienie po 504 zdarzeniach, utrata ACK, konflikt identyfikatora, bufor pełny, stary cursor i brak wyniku po przerwaniu są rozliczone. Spóźniony NXDO #200 FAIL nie zastępuje #201 PASS.",
+      "applied": false
+    },
+    {
+      "id": "PC09",
+      "priority": "P1",
+      "after": [
+        "PC03",
+        "PC08"
+      ],
+      "project": "paxlet • URIpack • URIFront",
+      "status": "PARTIAL",
+      "atlas_gap": [
+        "D01",
+        "D17"
+      ],
+      "location": "paxlet/{store,resolver,receipt}.py • uripack_refactor/journal.py • studio/archive.py",
+      "observation": "Studio odtwarza dane przy tej samej wersji Registry. Natywne rozwiązanie URN, retencja starych rewizji i równoważność rendererów są niepotwierdzone.",
+      "proposed_change": "Przypisać URN do niezmiennej migawki źródła, szablonów, locka i wersji renderera. Zweryfikować odczyt wersji N po przejściu na N+1, łącznie z indeksami.",
+      "acceptance": "Każdy z pięciu wariantów zgadza się bajtowo po odtworzeniu N. Uszkodzenie treści, indeksu, źródła lub deskryptora jest wykryte. N+1 nie zmienia N.",
+      "applied": false
+    },
+    {
+      "id": "PC10",
+      "priority": "P1",
+      "after": [
+        "PC07",
+        "PC08"
+      ],
+      "project": "URITransport • uribus-mqtt • wellmanifest/llm",
+      "status": "NOT_RUN",
+      "atlas_gap": [
+        "D07",
+        "D08",
+        "D11",
+        "D13"
+      ],
+      "location": "MQTT 5 • MCP 2026-07-28 • REST/SSE • gRPC",
+      "observation": "Dotychczasowe próby obejmują MQTT 3.1.1 i MCP 2025-11-25. Brakuje testu nowszych profili i długotrwałego obciążenia.",
+      "proposed_change": "Przypiąć zgodne pary klient i serwer. Uzgodnić metadane możliwości MCP, czas życia sesji i zasady ponowień. Rozdzielić opóźnienie transportu i odczytu dowodu.",
+      "acceptance": "Na tym samym wejściu 40 kB i tej samej maszynie zebrać p50/p95, utraty, duplikaty, czas wznowienia i RSS. Utrata PUBACK nie duplikuje przyjęcia. Nieznana wersja daje jawny brak zgodności.",
+      "applied": false
+    },
+    {
+      "id": "PC11",
+      "priority": "P1",
+      "after": [
+        "PC03",
+        "PC05"
+      ],
+      "project": "URI2Flow • CoTutorial • Policy DSL • OQL/OQLOS",
+      "status": "PARTIAL",
+      "atlas_gap": [
+        "D12",
+        "D16"
+      ],
+      "location": "studio/workflow_graph.schema.json • registry/packages/*.json",
+      "observation": "Sprawdzany jest graf i lokalny profil dokumentów. Brak potwierdzenia pełnej semantyki źródłowych parserów i kompilatora.",
+      "proposed_change": "Na przypiętych wersjach porównać AST i relacje wejść z projekcją Studio. Oddzielić obsługę dokumentu Markdown/JSONL od modelu. Jawnie mapować wersje i typy.",
+      "acceptance": "Testy poprawnego dokumentu, nieznanej wersji, błędnego bloku, osierocenia, cyklu i dwuznacznego odwołania. Żadna swobodna rozmowa nie staje się decyzją.",
+      "applied": false
+    },
+    {
+      "id": "PC12",
+      "priority": "P1",
+      "after": [
+        "PC05",
+        "PC08"
+      ],
+      "project": "subactor/queue-agent",
+      "status": "UNKNOWN",
+      "atlas_gap": [
+        "D09",
+        "D14"
+      ],
+      "location": "src/queue_agent/{d1_advisor,urtlog_bridge}.py",
+      "observation": "Pozycje wynikają z mapy. Brakuje źródła równoważnego dostarczonym archiwom Doctor, Guard i Process Envelope.",
+      "proposed_change": "Przeprowadzić odczyt ścieżek i AST bez importowania pakietu. Porównać fallback, korelację i znaczenie obserwacji kolejki z profilem D1.",
+      "acceptance": "Raport ze skrótem pliku, listą symboli i różnicami. Brak pliku lub brak modelu nie generuje pozytywnego wyniku ani zapisu do kolejki.",
+      "applied": false
+    },
+    {
+      "id": "PC13",
+      "priority": "P1",
+      "after": [
+        "PC07",
+        "PC08",
+        "PC11"
+      ],
+      "project": "Koru • Willman • FlowGuard • Heyasa²",
+      "status": "UNKNOWN",
+      "atlas_gap": [
+        "D10",
+        "D20"
+      ],
+      "location": "sesje • checkpoint • TUI/GUI/VUI • atlas/upstream-v05.json",
+      "observation": "Różne projekty opisują pokrewne funkcje. Zgodność wymiany dokumentów i wznowień jest nieustalona.",
+      "proposed_change": "Porównać mapowanie sprawa → rozmowa → rola → wejściowe URN → szkic → dowód. Wybrać jeden autorytatywny dziennik. Najpierw wczytywać fikcyjne potwierdzenia, bez wywoływania narzędzi.",
+      "acceptance": "Po przerwaniu wszystkie interfejsy odczytują ten sam stan. Stary autor, nieznana rola i obcy skrót są odrzucane. Oczekiwanie pozostaje widoczne.",
+      "applied": false
+    },
+    {
+      "id": "PC14",
+      "priority": "P1",
+      "after": [
+        "PC05",
+        "PC07",
+        "PC11"
+      ],
+      "project": "Heyasa² • STT/TTS • modele autorów",
+      "status": "NOT_RUN",
+      "atlas_gap": [
+        "D14",
+        "D20"
+      ],
+      "location": "registry/packages/models.json • examples/voice.json • studio/ports.py",
+      "observation": "Warstwa VUI ma dokument wejściowy i wyjściowy. Brak pomiaru dźwięku, dialektów, odmów i realnych dostawców.",
+      "proposed_change": "Przypisać wersje dostawców do portów i mierzyć osobno STT, rozpoznanie intencji, generowanie szkicu i TTS na dozwolonych próbkach polskich.",
+      "acceptance": "Zmierzyć WER, trafność intencji, czas do pierwszego dźwięku, poprawność DSL i koszt korekty. Cisza, odwołanie, niepewność i powtórzenie nie zmieniają procesu automatycznie.",
+      "applied": false
+    },
+    {
+      "id": "PC15",
+      "priority": "P1",
+      "after": [
+        "PC03",
+        "PC05",
+        "PC11"
+      ],
+      "project": "DSLLM • Twin Bench • Twin Graph",
+      "status": "NOT_RUN",
+      "atlas_gap": [
+        "D14",
+        "D15"
+      ],
+      "location": "atlas/TOKEN-COUNTS.json • demo/decision.json • niezależny zbiór spraw",
+      "observation": "G19 odroczone. Publikacja bibliotek, poprawność formatu i zgodność wygenerowanego grafu nie pozwalają ocenić trafności decyzji.",
+      "proposed_change": "Najpierw odtworzyć natywne powiązanie Twin Bench. Utworzyć niezależne etykiety, rozdzielić rodziny spraw i czas. Porównać reguły, ranking, D1 i małego autora na wspólnej próbie.",
+      "acceptance": "Raport zawiera Recall@k, trafność i pokrycie po abstencji, błędne rekomendacje, ponowne otwarcia, czas właściciela, koszt oraz formalny odbiór z identyfikatorem oceniającego.",
+      "applied": false
+    },
+    {
+      "id": "PC16",
+      "priority": "P2",
+      "after": [
+        "PC06",
+        "PC08"
+      ],
+      "project": "HostGuard • Fixmem • Fixswap • FixOS",
+      "status": "UNKNOWN",
+      "atlas_gap": [
+        "D06",
+        "D11",
+        "D19"
+      ],
+      "location": "obserwacje zasobów • reports/installation.json",
+      "observation": "Historyczny snapshot nie opisuje aktualnego PC. Brak dowodu natywnej integracji oraz budżetu przy równoczesnej inferencji.",
+      "proposed_change": "Zestawić tylko odczytane metryki gospodarza i kontenera na spoczynku oraz w próbie. Ustalić zapas RAM, miejsce dla WAL, retencję i warunek odstąpienia od próby.",
+      "acceptance": "Raport z czasem i źródłem pomiaru, bez operacji naprawczych. Brak aktualnego pomiaru pozostawia budżet UNKNOWN.",
+      "applied": false
+    },
+    {
+      "id": "PC17",
+      "priority": "P2",
+      "after": [
+        "PC01",
+        "PC06"
+      ],
+      "project": "Środowisko testowe Python",
+      "status": "OBSERVED",
+      "atlas_gap": [
+        "D16",
+        "D19"
+      ],
+      "location": "amqtt • passlib/utils/__init__.py • pytest",
+      "observation": "Na Pythonie 3.12.16 test MQTT sygnalizuje wycofanie crypt w passlib. Nie oznacza to awarii produkcyjnego klienta MQTT.",
+      "proposed_change": "Sprawdzić zgodne wersje brokera testowego w osobnym środowisku 3.13+. Pozostawić zależności testowe poza obrazem runtime.",
+      "acceptance": "Porównać pełne testy TCP/WS na obu wersjach. Brak wymuszonej globalnej aktualizacji lub ukrywania ostrzeżeń.",
+      "applied": false
+    }
+  ]
+}

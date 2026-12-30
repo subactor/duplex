@@ -1,0 +1,13 @@
+ready-audio OK
+lobby OK
+lobby-capture ['ATAG-006']
+revoked OK
+revoked-active ['ATAG-003']
+unauthorized-screen ['ATAG-003']
+unauthorized-storage ['ATAG-003']
+hidden ['ATAG-001']
+stopped-active ['ATAG-006']
+unsupported ['ATAG-002']
+camera ['ATAG-001']
+no-fit OK
+{"schema": "wellmanifest.atlas-agent/session/v2", "sessionId": "synthetic-webrtc-lab", "adapter": {"kind": "livekit_webrtc", "officialSupport": true, "roomUrl": "https://rtc.example.invalid/rooms/test-room", "accessCodePresent": false, "accessCodeLogged": false}, "participant": {"identity": "agent:atlas-visible", "visible": true, "role": "observer", "explicitAgentDisclosure": true}, "consents": {"audio": true, "screen": false, "storage": false}, "lobby": {"awaitLobby": false, "bypassMfa": false}, "capture": {"audio": true, "screen": false, "storage": false}, "llmConnection": {"enabled": false, "redactedCodes": true, "secretKeysForwarded": false}, "status": "ready", "urgGapId": null, "logs": [], "executionAuthorized": false}

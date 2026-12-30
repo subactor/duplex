@@ -1,0 +1,158 @@
+{
+  "source": "map.toon.yaml",
+  "sha256": "fdbef4d21d10d10c7e419cf8d320ea79a0830f2ef4a09426b317e18834698a00",
+  "entries": 19697,
+  "top_level_folders": 95,
+  "matches": [
+    {
+      "path": "registry/src/pinned_bindings.py",
+      "lines": 210,
+      "index_line": 15576,
+      "detail_line": 32679,
+      "symbol": "qualify_pinned_binding",
+      "gap": "D01",
+      "review": "Porównać pin, typ i exact version. Zbiór zgodnych i błędnych przypadków użyć wspólnie z JS.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "registry/src/pinned-bindings.mjs",
+      "lines": 370,
+      "index_line": 15575,
+      "detail_line": 33631,
+      "symbol": "qualifyPinnedBinding",
+      "gap": "D01",
+      "review": "Sprawdzić parytet kanonizacji JS i Python, zwłaszcza dla Unicode i liczb.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "process-envelope/src/process_envelope/registry_loader.py",
+      "lines": 143,
+      "index_line": 14688,
+      "detail_line": 42784,
+      "symbol": "verify_projection_strict",
+      "gap": "D01",
+      "review": "Najpierw sprawdzić, czy może zastąpić lokalny loader. Porównać podmianę sidecar, zmianę polityki i katalog nadrzędny będący symlinkiem.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "platform/src/registry/verify-dsl-registry.mjs",
+      "lines": 42,
+      "index_line": 14582,
+      "detail_line": 52546,
+      "symbol": "verifyConnectorProjection",
+      "gap": "D12",
+      "review": "Odrębnie potwierdzić reguły domenowe konektorów i odrzucanie dowiązań.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "observability/services/analytics/src/durable-event-journal.mjs",
+      "lines": 112,
+      "index_line": 8153,
+      "detail_line": 41330,
+      "symbol": "DurableEventJournal",
+      "gap": "D04",
+      "review": "Skonfrontować zachowanie po urwaniu zapisu, ponowieniu ID i nieciągłości.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "orchestrator/src/resolution-engine/access-evidence-outbox.mjs",
+      "lines": 125,
+      "index_line": 10905,
+      "detail_line": 54111,
+      "symbol": "verifyAccessEvidenceRecords",
+      "gap": "D05",
+      "review": "Sprawdzić walidację kompletności łańcucha na fikcyjnych rekordach bez zmiany zasad dostępu.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "validator-agent/src/validator_agent/usage_outbox.py",
+      "lines": 437,
+      "index_line": 18645,
+      "detail_line": 35673,
+      "symbol": "UsageIdentityConflict",
+      "gap": "D07",
+      "review": "Porównać zachowanie przy kolizji ID i przepełnieniu trwałego bufora.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "contracts/schemas/message-delivery-receipt.schema.v1.json",
+      "lines": 138,
+      "index_line": 2569,
+      "detail_line": null,
+      "symbol": "",
+      "gap": "D05",
+      "review": "Porównać pola receipt z RECORDED, wynikiem i oddzielną atestacją.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "contracts/schemas/message-route-contract.schema.v1.json",
+      "lines": 69,
+      "index_line": 2570,
+      "detail_line": null,
+      "symbol": "",
+      "gap": "D10",
+      "review": "Sprawdzić zachowanie identyfikatorów stron i korelacji między transportami.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "registry/src/sqlite-registry-store.mjs",
+      "lines": 330,
+      "index_line": 15583,
+      "detail_line": 33650,
+      "symbol": "initRegistryDatabase",
+      "gap": "D16",
+      "review": "Sprawdzić granice transakcji i migracji. Używać wyłącznie osobnych kopii baz.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "queue-agent/src/queue_agent/urtlog_bridge.py",
+      "lines": 212,
+      "index_line": 15046,
+      "detail_line": 42852,
+      "symbol": "emit_snapshot_telemetry",
+      "gap": "D09",
+      "review": "Sprawdzić projekcję diagnostyczną dla URTLog, bez wysyłania zdarzeń do czynnych kanałów.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "queue-agent/src/queue_agent/d1_advisor.py",
+      "lines": 295,
+      "index_line": 15045,
+      "detail_line": 45578,
+      "symbol": "UriBusD1Error",
+      "gap": "D14",
+      "review": "Sprawdzić format odpowiedzi niejednoznacznych i odmowę przy niedostępności modelu.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "process-envelope/src/process_envelope/decision_d1.py",
+      "lines": 318,
+      "index_line": 14684,
+      "detail_line": 35986,
+      "symbol": "D1DecisionClient",
+      "gap": "D14",
+      "review": "Przed tworzeniem kolejnego adaptera d1 porównać ograniczony wybór i walidację prawdopodobieństw. Bez uruchamiania napraw.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "llm-harness-bench/examples/task-dedupe.json",
+      "lines": 32,
+      "index_line": 7688,
+      "detail_line": null,
+      "symbol": "",
+      "gap": "D11",
+      "review": "Rozważyć przeniesienie przypadku deduplikacji po usunięciu kontekstu wykonawczego.",
+      "source_status": "INDEX_ONLY"
+    },
+    {
+      "path": "runtime/src/message-delivery-process.mjs",
+      "lines": 165,
+      "index_line": 15952,
+      "detail_line": 42237,
+      "symbol": "receiptCore",
+      "gap": "D05",
+      "review": "Porównać typy pokwitowań bez uruchamiania dostawy.",
+      "source_status": "INDEX_ONLY"
+    }
+  ]
+}

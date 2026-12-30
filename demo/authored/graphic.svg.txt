@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="294" viewBox="0 0 1000 294" role="img">
+<title>Przegląd widoku faktur</title><rect width="1000" height="294" rx="18" fill="#eff4f1"/><path d="M22 22H978" stroke="#12605a" stroke-width="5"/>
+<g fill="#203932" font-family="sans-serif"><text x="44" y="72" font-size="17" letter-spacing="3">REGISTRY     /     atlas-42</text>
+<text x="44" y="137" font-weight="bold" font-size="31">Przegląd widoku faktur</text>
+<text x="44" y="187" font-family="monospace" font-size="17">urn:example:dockuri:view:invoices:v1</text>
+<text x="44" y="247" font-size="17" fill="#12605a">SZKIC   ·   Do niezależnej oceny</text></g></svg>

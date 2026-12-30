@@ -1,0 +1,14 @@
+{
+  "schema": "lab.voice-preview/v1",
+  "case_id": "atlas-42",
+  "conversation_id": "review-42",
+  "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+  "source_sha256": "00754b0fe047207208893b94a36ad0d410ce34e9a1fdfb13e5eb11037fadc74f",
+  "eligible": [
+    "portal"
+  ],
+  "classification": "REVIEW_ONLY",
+  "confidence": 0.91,
+  "execution_authority": false,
+  "automatic_transition": false
+}

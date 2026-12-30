@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "lab.d1-answer/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "model": {
+      "const": "d1:2b",
+      "title": "Model",
+      "type": "string"
+    },
+    "request_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Sha256",
+      "type": "string"
+    },
+    "choice": {
+      "title": "Choice",
+      "type": "string"
+    },
+    "confidence": {
+      "title": "Confidence",
+      "type": "number"
+    },
+    "probabilities": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Probabilities",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "model",
+    "request_sha256",
+    "choice",
+    "confidence",
+    "probabilities"
+  ],
+  "title": "Answer",
+  "type": "object"
+}

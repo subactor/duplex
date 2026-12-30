@@ -1,0 +1,59 @@
+{
+  "schema": "lab.observations/v1",
+  "authority": "none",
+  "checks": [
+    [
+      "slice-replay",
+      "PASS",
+      "real",
+      3
+    ],
+    [
+      "resource-simulation",
+      "PASS",
+      "simulated",
+      22
+    ],
+    [
+      "wellmanifest-pair",
+      "PASS",
+      "simulated",
+      1
+    ],
+    [
+      "guard-source",
+      "FAIL",
+      "real",
+      3
+    ],
+    [
+      "native-gbnf",
+      "NOT_RUN",
+      "none",
+      0
+    ],
+    [
+      "inference-and-audio",
+      "NOT_RUN",
+      "none",
+      0
+    ],
+    [
+      "provider-readback",
+      "NOT_RUN",
+      "none",
+      0
+    ]
+  ],
+  "coverage": {
+    "PASS": 3,
+    "FAIL": 1,
+    "NOT_RUN": 3
+  },
+  "acceptance": {
+    "state": "not_requested",
+    "reference": null
+  },
+  "delivery": "PENDING_OWNER_PREPARE",
+  "execution_authority": false
+}

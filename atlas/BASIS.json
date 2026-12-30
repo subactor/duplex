@@ -1,0 +1,20 @@
+{
+  "file": "Scope-Ecosystem-Atlas-r6.82-delta-20261230-095004Z.zip",
+  "sha256": "9f7b29cb3fa383f205a8dcf6f5520775419ef3904bfb8063bad05609dbb7fbb7",
+  "revision": "r6.82-095004Z",
+  "projects": 116,
+  "verified_review_pairs": 116,
+  "criteria": 564,
+  "tasks": 256,
+  "formal_acceptance": 0,
+  "execution_authority": false,
+  "review_counts": {
+    "DOCUMENTED_REFERENCE_NATIVE_UNVERIFIED": 18,
+    "DECLARED_DEPENDENCY_NATIVE_UNVERIFIED": 4,
+    "UNKNOWN_NEEDS_SOURCE_REVIEW": 84,
+    "DOCUMENTED_OR_UNKNOWN_NATIVE_UNVERIFIED": 4,
+    "EXPLICIT_PENDING_PER_README": 1,
+    "PROTOTYPE_NO_NATIVE_BUS": 2,
+    "DOCUMENTED_TEST_OR_TRIAL_NATIVE_SCOPE_UNVERIFIED": 3
+  }
+}

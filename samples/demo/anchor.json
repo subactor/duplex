@@ -1,0 +1,12 @@
+{
+  "schema": "lab.history-anchor/v1",
+  "profile_hash": "fb29d02a9d4b3532de9743c47fe7914f1cf5936baf7386ef79e2b5ba5c7d7f4e",
+  "tips": [
+    {
+      "conversation_id": "atlas-view",
+      "seq": 2,
+      "event_hash": "9ecefcb7e3d74e784c5f6e7c4d504d99a677c3c84959af6d728821ca4615ce44"
+    }
+  ],
+  "readers": {}
+}

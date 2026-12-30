@@ -1,0 +1,7 @@
+syntax = "proto3";
+package registry.v1;
+import "google/protobuf/wrappers.proto";
+// Each value contains exactly one UTF-8 JSON object. First request is a cursor.
+service Dialogue {
+  rpc Exchange(stream google.protobuf.BytesValue) returns (stream google.protobuf.BytesValue);
+}

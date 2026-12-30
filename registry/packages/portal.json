@@ -1,0 +1,59 @@
+{
+  "schema": "lab.package/v1",
+  "id": "portal",
+  "kind": "flow",
+  "version": "1.0.0",
+  "execution_authority": false,
+  "label": "Karta rejestru",
+  "purpose": "review-invoices",
+  "accent": "pine",
+  "models": "models",
+  "design": "cards",
+  "decision": "chooser",
+  "reviewer": "checker",
+  "retrieval": "reader",
+  "stt": "ears",
+  "tts": "voice",
+  "reference": "urn:example:dockuri:view:invoices:v1",
+  "nodes": [
+    {
+      "id": "spec",
+      "template": "dsl-card",
+      "author": "author",
+      "needs": []
+    },
+    {
+      "id": "graphic",
+      "template": "svg-card",
+      "author": "designer",
+      "needs": [
+        "spec"
+      ]
+    },
+    {
+      "id": "web",
+      "template": "html-card",
+      "author": "designer",
+      "needs": [
+        "spec",
+        "graphic"
+      ]
+    },
+    {
+      "id": "module",
+      "template": "js-card",
+      "author": "author",
+      "needs": [
+        "spec"
+      ]
+    },
+    {
+      "id": "reader",
+      "template": "py-card",
+      "author": "author",
+      "needs": [
+        "spec"
+      ]
+    }
+  ]
+}

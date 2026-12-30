@@ -1,0 +1,58 @@
+{
+  "scope": "extracted_functions_only",
+  "model_run": false,
+  "execution_authority": false,
+  "semantic_sha256": [
+    {
+      "case": "control",
+      "value": {
+        "id": "\u017c\u00f3\u0142\u0107",
+        "n": 1
+      },
+      "process_envelope": "sha256:d18878d50003204278cca692d77e67412a7c94b83f24f37406d24aa3b908e16c",
+      "jcs": "sha256:d18878d50003204278cca692d77e67412a7c94b83f24f37406d24aa3b908e16c",
+      "match": true
+    },
+    {
+      "case": "decimal",
+      "value": {
+        "n": 1.0
+      },
+      "process_envelope": "sha256:3b6b06ecd1c968c8e738e0f11c4bb361fca80a9a694de22fe66a05286afbd081",
+      "jcs": "sha256:2bfd14f43d17fc7cea24e0917a8879b4b2f880b8baeec1b9d90fbaad655e71bd",
+      "match": false
+    },
+    {
+      "case": "negative_zero",
+      "value": {
+        "n": -0.0
+      },
+      "process_envelope": "sha256:a8a313cade05001e69f7ddb5db01e1e2d06fb8f6913ab492cc4506d4e65d465a",
+      "jcs": "sha256:f3013f933b9fb80ab6d995e7ad9da36f683837ba1d81e950c943d40111eac2f0",
+      "match": false
+    },
+    {
+      "case": "keys_utf16",
+      "value": {
+        "\ue000": 1,
+        "\ud800\udc00": 2
+      },
+      "process_envelope": "sha256:8706b5798a29d65739b3d1bbb1d009f87d005c71c8130c5353c4990c15ddfec8",
+      "jcs": "sha256:9d4cdc71dda603c42f9b21d88d0c2ffc31a76cd1bd461d7359406cf169845f1e",
+      "match": false
+    }
+  ],
+  "short_keys": {
+    "one:local-id": "local_id",
+    "two:local_id": "local_id"
+  },
+  "collision": true,
+  "probabilities": {
+    "distribution": {
+      "E01": 0.5,
+      "E02": 0.495
+    },
+    "native_accepts": true,
+    "lab_sum_accepts": false
+  }
+}

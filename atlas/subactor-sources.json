@@ -1,0 +1,80 @@
+[
+  {
+    "archive": "doctor-agent.zip",
+    "archive_sha256": "52362df004cd1b563846c320c28ff4e90a031ba02125d7aa010a54df7bdedbb3",
+    "member": "src/ifuri_doctor/d1_advisor.py",
+    "source_sha256": "05065d29771e8ff14d10f23bc483dd2719bc84a24cf2c12220496d95b0df6e78",
+    "extracted": [
+      "_extract_choice",
+      "_safe_int",
+      "_eligible_actions",
+      "_check_prediction",
+      "_build_d1_arguments",
+      "_deterministic_fallback"
+    ],
+    "decision_d1": [],
+    "local": "duplex/native_doctor.py",
+    "model_run": false
+  },
+  {
+    "archive": "guard-agent.zip",
+    "archive_sha256": "136dbc3e846b6acd614121db6f504b34bc224b28a6d6d7ac08508b641a41dea9",
+    "member": "guard_agent/d1_advisor.py",
+    "source_sha256": "62aa6cd6108d4fbc2bdf8f73077abfea5f8d221fe5a1cfa89adbff8d455d5cb4",
+    "extracted": [
+      "_extract_choice",
+      "_summarize_cycle",
+      "_build_d1_arguments"
+    ],
+    "decision_d1": [],
+    "local": "duplex/native_guard.py",
+    "model_run": false
+  },
+  {
+    "archive": "process-envelope.zip",
+    "archive_sha256": "8202fbab43b3c1b53ead2322c32fcc3aada7640caead20aa258f0ba9dff7f96a",
+    "member": "src/process_envelope/decision_d1.py",
+    "source_sha256": "1572f455124543b742bb6802468b5ceb1d40a0339f99226d0b8b8bfc4f5b0629",
+    "extracted": [
+      "_short_option_key",
+      "_format_incident_sentence",
+      "_validate_probabilities",
+      "D1DecisionClient.build_decide_packet",
+      "D1DecisionClient.build_decide_payload"
+    ],
+    "local": "duplex/native_decision_d1.py",
+    "model_run": false
+  },
+  {
+    "archive": "process-envelope.zip",
+    "archive_sha256": "8202fbab43b3c1b53ead2322c32fcc3aada7640caead20aa258f0ba9dff7f96a",
+    "member": "src/process_envelope/registry_loader.py",
+    "source_sha256": "24a930188d470d86e9912b2a003e4ffafcb88dbffbb90d65753962d55b6beef4",
+    "extracted": [
+      "RegistryVerificationError",
+      "_sha256_bytes",
+      "_semantic_sha256",
+      "_check_no_symlink",
+      "_resolve_within",
+      "verify_projection_strict"
+    ],
+    "local": "duplex/native_registry_loader.py",
+    "model_run": false
+  },
+  {
+    "archive": "guard-agent.zip",
+    "archive_sha256": "136dbc3e846b6acd614121db6f504b34bc224b28a6d6d7ac08508b641a41dea9",
+    "member": "guard_agent/events.py",
+    "source_sha256": "d8268e53eb8213bd501d6ae07ccb7883ae622f3a0f1e1ab904ed3fe6909e8e53",
+    "local": "duplex/native_events.py",
+    "model_run": false
+  },
+  {
+    "archive": "doctor-agent.zip",
+    "archive_sha256": "52362df004cd1b563846c320c28ff4e90a031ba02125d7aa010a54df7bdedbb3",
+    "member": "src/ifuri_doctor/contracts/logs-event.schema.v1.json",
+    "source_sha256": "5afcc0a2234634ae1511f57d66522d13f9e330b897251c9b433d656a8ec96e4a",
+    "local": "duplex/logs-event.schema.v1.json",
+    "model_run": false
+  }
+]

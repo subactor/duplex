@@ -1,0 +1,40 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:c99c6a594abcd8f52e79c102f7a99cce5f6fd5e3dea27db60d2890498c2f05bb",
+      "effects": [
+        "read"
+      ],
+      "id": "invoices-8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+      "kind": "svgdoc",
+      "name": "Faktury",
+      "source_id": "VIEW_ARTIFACTS",
+      "source_kind": "artifact",
+      "source_path": "projection/input/invoices.json",
+      "uri": "urn:example:dockuri:view:invoices:v1"
+    },
+    {
+      "content_sha256": "sha256:0fd8f40ea145cf0b50d7361d2ff6f3bb621dd59444511949910e1d760c637159",
+      "effects": [
+        "read"
+      ],
+      "id": "products-a9efbb8bf584359ef8a2afdc39ff1f78653c494c758bee33d72a3e50632fc277",
+      "kind": "svgdoc",
+      "name": "Produkty",
+      "source_id": "VIEW_ARTIFACTS",
+      "source_kind": "artifact",
+      "source_path": "projection/input/products.json",
+      "uri": "urn:example:dockuri:view:products:v1"
+    }
+  ],
+  "entry_count": 2,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "VIEWS_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "projection/views.registry.policy",
+  "spec_sha256": "sha256:0d397cb3ced97487a55a1c3f61c6e58826497b21f8df60e6bda49a1617f86bd9",
+  "target_schema": "willapx.faktury2/view-metadata/v1",
+  "ttl": null
+}

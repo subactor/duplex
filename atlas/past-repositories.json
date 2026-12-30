@@ -1,0 +1,79 @@
+[
+  {
+    "name": "semcod/welllint",
+    "dates": [
+      "2026-12-28"
+    ],
+    "url": "https://github.com/semcod/welllint/blob/main/README.md",
+    "blob": "5b7968532171dc261f22e5ed01a95d3cb0e08677",
+    "priority": "P0",
+    "use": "Kontrola wersji standardu i zgodności polityki przed jej przyjęciem. Sprawdzić na trzech wersjach fixture.",
+    "limit": "Nie zastępuje walidacji danych ani źródła zaufania."
+  },
+  {
+    "name": "wellmanifest/report",
+    "dates": [
+      "2026-12-29"
+    ],
+    "url": "https://github.com/wellmanifest/report/blob/main/README.md",
+    "blob": "b599fab228ad5e1f3bd6d74c4177b19783e5b170",
+    "priority": "P0",
+    "use": "Powiązać raport integralności, braki dowodów i wynik odbioru z konkretną rewizją.",
+    "limit": "README opisuje inicjalizację standardu. Nie zakładać dojrzałego wydania."
+  },
+  {
+    "name": "semcod/grapholog",
+    "dates": [
+      "2026-12-28"
+    ],
+    "url": "https://github.com/semcod/grapholog/blob/main/README.md",
+    "blob": "cc89f78b9b15c0106be97bc54cce3dde179d1ce9",
+    "priority": "P1",
+    "use": "Sprawdzić podobieństwo nowych modułów ledger i registry do lokalnych implementacji Subactor przed ekstrakcją wspólnej paczki.",
+    "limit": "Wykorzystać raport podobieństwa. Nie generować zleceń ani migracji kodu."
+  },
+  {
+    "name": "wellmanifest/slm",
+    "dates": [
+      "2026-12-29"
+    ],
+    "url": "https://github.com/wellmanifest/slm/blob/main/README.md",
+    "blob": "3f4bd86650538f1c79383f044983f6856f4a0144",
+    "priority": "P2",
+    "use": "Zapożyczyć regułę ograniczania kontekstu i kontroli każdej propozycji osobnym przypadkiem testowym.",
+    "limit": "Profil dotyczy zmian kodu. Przeniesienie na decyzje Registry wymaga osobnego eksperymentu."
+  },
+  {
+    "name": "wellmanifest/triz",
+    "dates": [
+      "2026-12-29"
+    ],
+    "url": "https://github.com/wellmanifest/triz/blob/main/README.md",
+    "blob": "809f427dfcff6ebaf15eda6fb7c2d2857c2de231",
+    "priority": "P2",
+    "use": "Porównać konflikt niskiej latencji i trwałości, mierząc czas synchronizacji i liczbę utraconych potwierdzeń.",
+    "limit": "Metoda analizy kompromisów, bez wprowadzania zależności wykonawczej."
+  },
+  {
+    "name": "semcod/mcp",
+    "dates": [
+      "2026-12-29"
+    ],
+    "url": "https://github.com/semcod/mcp/blob/main/README.md",
+    "blob": "a654235711b46e6d1569bb0ebdd2019b475f600b",
+    "priority": "P2",
+    "use": "Przyjrzeć się przykładom QA i rozdzielenia klientów. Zestawić odczyt danych z własnym testem MCP.",
+    "limit": "Nie podpinać proxy Git i operacji refaktoryzacji. Nie jest to dowód zgodności z nową specyfikacją MCP."
+  },
+  {
+    "name": "dockuri/urirun-work",
+    "dates": [
+      "2026-12-28"
+    ],
+    "url": "https://github.com/dockuri/urirun-work/blob/main/README.md",
+    "blob": "9a72e313dc49f63820eafd7bfb56a309cf27c732",
+    "priority": "POZA ZAKRESEM",
+    "use": "Pomocne rozróżnienie między współbieżną analizą wiadomości i planowaniem pracy.",
+    "limit": "Scheduler wykonawców jest poza zakresem. Nie podłączono go."
+  }
+]

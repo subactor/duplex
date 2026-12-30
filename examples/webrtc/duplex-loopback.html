@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subactor Duplex • lokalna próba WebRTC</title>
+<style>
+body{max-width:760px;margin:5vh auto;padding:0 16px;font:16px/1.5 system-ui;color:#153333}
+button{padding:.7em 1em;margin:4px 4px 8px 0}
+video{display:block;width:100%;border-radius:12px;background:#102d31;aspect-ratio:3/1}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>Subactor Duplex</h1>
+<p>Tor wideo i odpowiedź DSL w jednej karcie. Tylko dane fikcyjne.</p>
+<button id="go">Uruchom próbę</button>
+<button id="end" disabled>Zakończ</button>
+<video id="out" muted autoplay playsinline></video>
+<canvas id="src" width="720" height="240" hidden></canvas>
+<pre id="log" aria-live="polite"></pre>
+<script>
+const el = id => document.getElementById(id)
+const log = s => el("log").textContent += s + "\n"
+let active = null
+function finish(ctx) {
+  if (!ctx || active !== ctx) return
+  active = null
+  clearInterval(ctx.tick)
+  clearTimeout(ctx.limit)
+  for (const t of ctx.stream?.getTracks() || []) t.stop()
+  ctx.a?.close()
+  ctx.b?.close()
+  el("out").srcObject = null
+  el("go").disabled = false
+  el("end").disabled = true
+}
+function fail(ctx,e) {
+  if (active !== ctx) return
+  log("Przerwano • " + e.message)
+  finish(ctx)
+}
+async function signal(from,to) {
+  // Opis SDP i kandydaci ICE pozostają w tej karcie.
+  if (from.iceGatheringState !== "complete") {
+    await new Promise((ok,no) => {
+      const stop = setTimeout(() => done(Error("Limit czasu ICE")),5000)
+      function done(error) {
+        clearTimeout(stop)
+        from.removeEventListener("icegatheringstatechange",check)
+        if (error) no(error)
+        else ok()
+      }
+      function check() {
+        if (from.iceGatheringState === "complete") done()
+      }
+      from.addEventListener("icegatheringstatechange",check)
+      check()
+    })
+  }
+  await to.setRemoteDescription(from.localDescription)
+}
+async function demo(ctx) {
+  const a = ctx.a = new RTCPeerConnection({iceServers:[]})
+  const b = ctx.b = new RTCPeerConnection({iceServers:[]})
+  const src = el("src"), pen = src.getContext("2d")
+  let n = 0
+  function frame() {
+    pen.fillStyle = "#102d31"
+    pen.fillRect(0,0,720,240)
+    pen.fillStyle = "#8ff1c0"
+    pen.font = "24px monospace"
+    pen.fillText("R99   /   rewizja 7   /   klatka " + (++n),36,60)
+    pen.fillStyle = "#f3fbfc"
+    pen.font = "32px sans-serif"
+    pen.fillText("Adapter PASS    •    Integracja FAIL",36,134)
+    pen.fillStyle = "#8ff1c0"
+    pen.fillRect(36,187,(n%50)*12,5)
+  }
+  ctx.stream = src.captureStream(5)
+  frame()
+  ctx.tick = setInterval(frame,200)
+  a.addTrack(ctx.stream.getVideoTracks()[0],ctx.stream)
+  b.ontrack = ev => {
+    if (active !== ctx) return
+    const view = el("out")
+    view.srcObject = ev.streams[0]
+    view.onplaying = () => {
+      if (active === ctx && view.videoWidth) log("B • odtwarzanie obrazu")
+    }
+    view.play().catch(e=>fail(ctx,e))
+  }
+  const doc = {schema:"lab.rtc/v1",id:"m1",asset:"R99",revision:7,
+    turn:1,records:[["E-A","ADAPTER_TEST","PASS"],["E-B","NATIVE_LINK","FAIL"]],
+    execution_authority:false}
+  const wire = JSON.stringify(doc)
+  const reply = JSON.stringify({schema:"lab.rtc-reply/v1",reply_to:"m1",
+    turn:1,revision:7,evidence:"E-B",state:"NATIVE_FAILURE",
+    verified:false,execution_authority:false})
+  b.ondatachannel = ev => {
+    const ch = ev.channel
+    if (ch.label !== "registry.v1" || !ch.ordered ||
+        ch.maxRetransmits !== null || ch.maxPacketLifeTime !== null) {
+      ch.close()
+      return
+    }
+    ch.onmessage = m => {
+      if (active !== ctx || m.data !== wire || ch.readyState !== "open") return
+      log("B • rozpoznano ustaloną próbkę m1")
+      ch.send(reply)
+    }
+  }
+  const data = a.createDataChannel("registry.v1",{ordered:true})
+  data.onopen = () => {
+    if (active !== ctx) return
+    log("A → B • syntetyczny dokument DSL")
+    data.send(wire)
+  }
+  data.onmessage = m => {
+    if (active === ctx && m.data === reply)
+      log("B → A • E-B • NATIVE_FAILURE • odbiór otwarty")
+  }
+  await a.setLocalDescription(await a.createOffer())
+  await signal(a,b)
+  if (active !== ctx) return
+  await b.setLocalDescription(await b.createAnswer())
+  await signal(b,a)
+}
+el("go").onclick = () => {
+  if (active) return
+  el("log").textContent = ""
+  el("go").disabled = true
+  el("end").disabled = false
+  const ctx = active = {}
+  ctx.limit = setTimeout(() => {
+    log("Koniec 30-sekundowej próby")
+    finish(ctx)
+  },30000)
+  demo(ctx).catch(e=>fail(ctx,e))
+}
+el("end").onclick = () => finish(active)
+window.addEventListener("pagehide",()=>finish(active))
+</script>
+</html>

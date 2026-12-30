@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "lab.registry-advice/v0.1"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "classification": {
+      "enum": [
+        "EVIDENCE_FOUND",
+        "CONFLICT",
+        "AMBIGUOUS",
+        "UNKNOWN"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+      },
+      "uniqueItems": true,
+      "maxItems": 20
+    },
+    "reason": {
+      "enum": [
+        "NATIVE_FAILURE",
+        "NATIVE_SUCCESS",
+        "CONTRADICTION",
+        "INSUFFICIENT",
+        "NO_EVIDENCE"
+      ]
+    },
+    "execution_authority": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema",
+    "case_id",
+    "classification",
+    "evidence_ids",
+    "reason",
+    "execution_authority"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "classification": {
+          "const": "EVIDENCE_FOUND"
+        },
+        "reason": {
+          "enum": [
+            "NATIVE_FAILURE",
+            "NATIVE_SUCCESS"
+          ]
+        },
+        "evidence_ids": {
+          "minItems": 1,
+          "maxItems": 20
+        }
+      }
+    },
+    {
+      "properties": {
+        "classification": {
+          "const": "CONFLICT"
+        },
+        "reason": {
+          "enum": [
+            "CONTRADICTION"
+          ]
+        },
+        "evidence_ids": {
+          "minItems": 2,
+          "maxItems": 20
+        }
+      }
+    },
+    {
+      "properties": {
+        "classification": {
+          "const": "UNKNOWN"
+        },
+        "reason": {
+          "enum": [
+            "NO_EVIDENCE"
+          ]
+        },
+        "evidence_ids": {
+          "minItems": 0,
+          "maxItems": 0
+        }
+      }
+    },
+    {
+      "properties": {
+        "classification": {
+          "const": "AMBIGUOUS"
+        },
+        "reason": {
+          "enum": [
+            "INSUFFICIENT"
+          ]
+        },
+        "evidence_ids": {
+          "minItems": 0,
+          "maxItems": 20
+        }
+      }
+    }
+  ]
+}

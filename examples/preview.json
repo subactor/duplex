@@ -1,0 +1,16 @@
+{
+  "schema": "lab.preview/v1",
+  "flow": "portal",
+  "brief": {
+    "schema": "lab.brief/v1",
+    "case_id": "atlas-42",
+    "project": "wellmanifest/registry",
+    "conversation_id": "review-42",
+    "intent": "review-invoices",
+    "title": "Przegląd widoku faktur",
+    "summary": "Sprawdź pochodzenie widoku przed niezależnym odbiorem.",
+    "locale": "pl-PL"
+  },
+  "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+  "drafts": []
+}

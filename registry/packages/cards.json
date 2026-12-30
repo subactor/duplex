@@ -1,0 +1,38 @@
+{
+  "schema": "lab.package/v1",
+  "id": "cards",
+  "kind": "design",
+  "version": "1.0.0",
+  "execution_authority": false,
+  "accents": {
+    "pine": "#12605a",
+    "ink": "#31457e"
+  },
+  "templates": {
+    "html-card": {
+      "format": "html",
+      "file": "html-card.txt",
+      "max_bytes": 4096
+    },
+    "js-card": {
+      "format": "js",
+      "file": "js-card.txt",
+      "max_bytes": 4096
+    },
+    "svg-card": {
+      "format": "svg",
+      "file": "svg-card.txt",
+      "max_bytes": 4096
+    },
+    "py-card": {
+      "format": "py",
+      "file": "py-card.txt",
+      "max_bytes": 4096
+    },
+    "dsl-card": {
+      "format": "dsl",
+      "file": "dsl-card.txt",
+      "max_bytes": 4096
+    }
+  }
+}

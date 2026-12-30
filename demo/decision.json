@@ -1,0 +1,56 @@
+{
+  "schema": "lab.d1-packet/v1",
+  "model": "d1:2b",
+  "state": {
+    "project": "wellmanifest/registry",
+    "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+    "registry_id": "studio",
+    "source_revision": "sha256:821dadb9080762d5bbb5542c63d6c30a08a2f1ff52241ddae1c8778aee423c2a",
+    "source_registry": "VIEWS_V1",
+    "conversation_id": "review-42",
+    "header": {
+      "case_id": "atlas-42",
+      "intent": "review-invoices",
+      "brief_sha256": "c0b7d2d8874c79e05e2a1ba7fa7227892268b00f784f5f6fb5678514798bbd28"
+    },
+    "options": {
+      "E01": {
+        "id": "brief",
+        "purpose": "summarize-catalog",
+        "source": "urn:example:dockuri:view:products:v1",
+        "graph_sha256": "a81668944a5da8af1abab9bf5fee4ece13bdd013c269076c7d6273fd1b773249",
+        "kinds": [
+          "dsl",
+          "svg"
+        ]
+      },
+      "E02": {
+        "id": "portal",
+        "purpose": "review-invoices",
+        "source": "urn:example:dockuri:view:invoices:v1",
+        "graph_sha256": "f0fbc33878439af7a2d733d6fcbd1a24354439f833f613b090cf0b21ca569f0f",
+        "kinds": [
+          "dsl",
+          "svg",
+          "js",
+          "py",
+          "html"
+        ]
+      }
+    }
+  },
+  "questions": {
+    "review": {
+      "type": "choice",
+      "criteria": {
+        "E01": "brief",
+        "E02": "portal",
+        "NO_MATCH": "NO_MATCH",
+        "CLARIFY": "CLARIFY",
+        "DEFER_TO_OWNER": "DEFER_TO_OWNER"
+      }
+    }
+  },
+  "execution_authority": false,
+  "request_sha256": "02800d5d378495e1bb80888f74eea3f3901ae68f7cde2b2453014646e318e2ba"
+}

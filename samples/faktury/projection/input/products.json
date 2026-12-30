@@ -1,0 +1,12 @@
+{
+  "effects": [
+    "read"
+  ],
+  "id": "products-a9efbb8bf584359ef8a2afdc39ff1f78653c494c758bee33d72a3e50632fc277",
+  "kind": "svgdoc",
+  "name": "Produkty",
+  "revision": "a9efbb8bf584359ef8a2afdc39ff1f78653c494c758bee33d72a3e50632fc277",
+  "sha256": "b28ad016585402466903fae5782d6123221fafcbc24074b8c118872644a8c6ed",
+  "uri": "urn:example:dockuri:view:products:v1",
+  "version": "1.0.1"
+}

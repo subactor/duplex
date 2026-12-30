@@ -1,0 +1,51 @@
+{
+  "schema": "lab.package/v1",
+  "id": "models",
+  "kind": "models",
+  "version": "1.0.0",
+  "execution_authority": false,
+  "ports": {
+    "reader": {
+      "role": "retrieval",
+      "family": "slm",
+      "model_ref": "local-index",
+      "contract": "lab.retrieval/v1"
+    },
+    "chooser": {
+      "role": "decision",
+      "family": "d1",
+      "model_ref": "d1:2b",
+      "contract": "lab.d1-packet/v1"
+    },
+    "designer": {
+      "role": "writer",
+      "family": "llm",
+      "model_ref": "local-view-writer",
+      "contract": "lab.draft/v1"
+    },
+    "author": {
+      "role": "writer",
+      "family": "slm",
+      "model_ref": "local-dsl-writer",
+      "contract": "lab.draft/v1"
+    },
+    "checker": {
+      "role": "critic",
+      "family": "rules",
+      "model_ref": "independent-review",
+      "contract": "lab.review/v1"
+    },
+    "ears": {
+      "role": "stt",
+      "family": "stt",
+      "model_ref": "local-stt",
+      "contract": "lab.intent/v1"
+    },
+    "voice": {
+      "role": "tts",
+      "family": "tts",
+      "model_ref": "local-tts",
+      "contract": "lab.speech/v1"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version": "registry.duplex/1",
+  "project": "wellmanifest/registry",
+  "registry_id": "VIEWS_V1",
+  "registry_revision": "sha256:821dadb9080762d5bbb5542c63d6c30a08a2f1ff52241ddae1c8778aee423c2a",
+  "conversation_id": "atlas-view",
+  "message_id": "view-1",
+  "actor_id": "reviewer",
+  "kind": "ask",
+  "model": "registry-lookup",
+  "document": {
+    "schema": "lab.registry-lookup/v1",
+    "case_id": "atlas",
+    "entry_id": "invoices-8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af"
+  }
+}

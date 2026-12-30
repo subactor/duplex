@@ -1,0 +1,70 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "lab.registry-lookup/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "tokens": {
+      "items": {
+        "pattern": "^[\\w.-]{1,48}$",
+        "type": "string"
+      },
+      "maxItems": 24,
+      "title": "Tokens",
+      "type": "array"
+    },
+    "entry_id": {
+      "anyOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Entry Id"
+    },
+    "system": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "System"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Kind"
+    }
+  },
+  "required": [
+    "schema",
+    "case_id"
+  ],
+  "title": "Lookup",
+  "type": "object"
+}

@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "lab.intent/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "conversation_id": {
+      "pattern": "^[a-z][a-z0-9-]{0,47}$",
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "case_id": {
+      "pattern": "^[a-z][a-z0-9-]{0,47}$",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "intent": {
+      "pattern": "^[a-z][a-z0-9-]{0,47}$",
+      "title": "Intent",
+      "type": "string"
+    },
+    "locale": {
+      "const": "pl-PL",
+      "title": "Locale",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "provider": {
+      "pattern": "^[a-z][a-z0-9-]{0,47}$",
+      "title": "Provider",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "conversation_id",
+    "case_id",
+    "intent",
+    "locale",
+    "source_sha256",
+    "confidence",
+    "provider"
+  ],
+  "title": "Intent",
+  "type": "object"
+}

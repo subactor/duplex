@@ -1,0 +1,19 @@
+{
+  "scope": "offline check on the three reference files, candidate pin only",
+  "pin": "sha256:f30406bf7d1efd52e17cd3a14d3ee2ed6716868c6e1fe83b597c82e335688a31",
+  "projection": "POA_MENU_V1",
+  "revision": "sha256:b4145b27ae09371185921b28fde1c5da3f4d61fd14c3f17d60f1d719d8b80928",
+  "result": {
+    "schema": "lab.registry-match/v1",
+    "case_id": "poa-lookup",
+    "classification": "CANDIDATE",
+    "matches": [
+      {
+        "entry_id": "poa:paxlet-verify",
+        "score": 2.0
+      }
+    ],
+    "total": 1,
+    "execution_authority": false
+  }
+}

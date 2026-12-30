@@ -1,0 +1,560 @@
+{
+  "sha256": "c9c70d2f1f4d14989c5e11832f3fda260562523b3613fb47c0c3d844caef1fc9",
+  "kind": "full",
+  "verified_pairs": 116,
+  "projects": [
+    {
+      "repo": "anonflow-com/anonflow-handoff",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "cotutorial/cotutorial",
+      "dsl_candidates": [
+        {
+          "path": "development/github.com/cotutorial/cotutorial/docs/research/markdown-oql-handoff/examples/atlas/Atlas-Qualification-CoTutorial.oql",
+          "sha256": "3f88cb5eb231518f244760cb00f708c19dd1a9ee8c86aec7f3bf3a98e63c029b"
+        }
+      ]
+    },
+    {
+      "repo": "cotutorial/docs",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/artifact2dsl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twin",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twin-projects",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twinapi",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twinpart",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "digitaltwin-run/twinstudio",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "dockuri/uripack",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "heyasa/ecosystem-hi",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "heyasa/pagevm-wasm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "moditok/moditok",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "onitok/onitok",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "onmykey/atlas-audio-bridge",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "onmykey/atlas-pi-audio",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "onmykey/hid",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqllm/oqllm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/dsllm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/dsllm-browser",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/oql-scenario",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/oqlos",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/oqlos-com",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/org-metadata",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/pay",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/pay-oqlos-com",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/pilcd",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/usb-adc-dfr1184",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/usb-adc-mcp2221",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "oqlos/user",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "personauth/docs",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "personauth/php",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/artifact-resolver",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/atlas",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/atlas-agent",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/fabless",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/interaction-form",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/offer-studio",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/paxlet",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/pay-szybkawycena-pl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/serwis-maszynowy",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/szybkawycena",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "prototypowanie/uripot",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/agent-telemetry",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/apifit",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/complementarity",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/fixmem",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/fixos",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/fixswap",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/flowguard",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/gitev",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/koru",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/nxdo",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "semcod/planfile",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/coding-agent",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/hostguard",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/twin-bench",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/twin-graph",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "subactor/twin-owner",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "taskinity/api",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "taskinity/docs",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "taskinity/python",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "taskinity/www",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/uri2flow",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/uricontrol",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/uriresolver",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/urisys",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/urisys-automation-lab",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tellmesh/uritransport",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "tom-sapletta-com/onlydsl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "uritime/uribus",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "uritime/uribus-mqtt",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "uritime/urireactor",
+      "dsl_candidates": [
+        {
+          "path": "development/github.com/uritime/urireactor/docs/bench/poa-research/hypothesis.schema.json",
+          "sha256": "377515039b3f591e3aa4350f22b0e6bf4fcf766702e16e90a91f700ef1a2f037"
+        },
+        {
+          "path": "development/github.com/uritime/urireactor/docs/evidence/native-adoption.schema.json",
+          "sha256": "c1aa529f4bca71322253754ecd9f0e4db42163ce8d94cd1385bd3e5057153309"
+        },
+        {
+          "path": "development/github.com/uritime/urireactor/docs/evidence/native-propagation-request.schema.json",
+          "sha256": "25b189eb11402137afc67d5a53c426a6b91e083dfa0ca03e720b0bbeebe33beb"
+        }
+      ]
+    },
+    {
+      "repo": "uritime/urtlog",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/atlas-agent",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/auth-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/autonomy",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/code-dsl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/complementarity",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/conversation-atlas",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/conversation-protocol",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/deployment",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/docs",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/dsl",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/gesture-control",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/hostguard",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/legal-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/llm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/new-project",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/nl-dsl-llm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/nohardcode",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/offer",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/opportunity-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/oql",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/pcb",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/policy-dsl",
+      "dsl_candidates": [
+        {
+          "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/profiles/device/device.policy",
+          "sha256": "4d1557821e5e23a87c9ebc114eb54c8b0e3e33345539183fc77d139e13e44691"
+        },
+        {
+          "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/profiles/sales/subactor-sales.policy",
+          "sha256": "93f0ac1f9c0ebacd539d2f5cddcec16e090426aa2510260cf7669ae22f2dbe67"
+        },
+        {
+          "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/device-decision.schema.json",
+          "sha256": "a1951c5d4ef6ab94a4fb19a842fc35dc87c8ebb0f3fb3e0184f53a1d36639ed0"
+        },
+        {
+          "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/device-request.schema.json",
+          "sha256": "4a5b60d74ea3757a0b51446f75604eddf0ec534f939b4a2e18c1e1028bf4cf11"
+        },
+        {
+          "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/policy-ir.schema.json",
+          "sha256": "5aa8d5432833c5a027d23948a4fe6217b7e99350503d73dc3ba428c4390750ed"
+        },
+        {
+          "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/sales-decision.schema.json",
+          "sha256": "8878187cff80e371be04a4dda0827c0de359e1e25880b1895aa181b747db83a0"
+        },
+        {
+          "path": "development/github.com/wellmanifest/policy-dsl/docs/bench/policy-device-sec006/native/schemas/sales-request.schema.json",
+          "sha256": "f55087d714dc9812bee7bf0d234b29ca27bc04a818fe45635cba6958e513a929"
+        }
+      ]
+    },
+    {
+      "repo": "wellmanifest/portal",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/project-evidence",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/project-ssot",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/registry",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/saas-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/sch",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/scope",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/secrets",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/semver",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/ssot",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/taskand",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/twin-lifecycle",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/urg",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/uribench",
+      "dsl_candidates": [
+        {
+          "path": "development/github.com/wellmanifest/uribench/docs/evidence/native/models/uribench-execution-record.schema.json",
+          "sha256": "01cfc72034ff522126b5deb9d3b4462fdb3df36c2c93c0e228906430b9ba776b"
+        },
+        {
+          "path": "development/github.com/wellmanifest/uribench/docs/evidence/native/models/uribench-policy.schema.json",
+          "sha256": "dce5522f7cd5f7a664ce941661f31b13136496827acca3398f0acd19583e171c"
+        }
+      ]
+    },
+    {
+      "repo": "wellmanifest/uriprocess",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/validation-attestation",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/wellm",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/wellman",
+      "dsl_candidates": []
+    },
+    {
+      "repo": "wellmanifest/www",
+      "dsl_candidates": [
+        {
+          "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/legal-lifecycle/standard/legal-lifecycle.schema.json",
+          "sha256": "b42fdb1571f159806e5de3ecda6a442e515ec1f06837c6094230d1874e71fa13"
+        },
+        {
+          "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/llm/models/llm-profile.schema.json",
+          "sha256": "bbe753e314079557ecc75621bc2c7126fe6c080049c957268e47d64f112f06e4"
+        },
+        {
+          "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/llm/models/request.schema.json",
+          "sha256": "1ece37fecc5593e7fac2a88dbbff5cd2165db74bcca24ebeb92649cde4bb25d9"
+        },
+        {
+          "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/llm/models/response.schema.json",
+          "sha256": "3141f8c26e079348822e6c28c7784bf368e08c057d2f7d80be010414b7ae8106"
+        },
+        {
+          "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/product-lifecycle/standard/product-lifecycle.schema.json",
+          "sha256": "16919f7e071cae968cc0dfc87aae154ee7e2a29dee943c9901217c72c0208752"
+        },
+        {
+          "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/sorust/docs/schemas/sorust.php-component.v1.schema.json",
+          "sha256": "146cd375ea76ced3bb581bbfad52f71e8fbc885d6e38743e595b57dcdce3479f"
+        },
+        {
+          "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/ticket-lifecycle/standard/split-plan.schema.json",
+          "sha256": "55fab2cfde52c2e21d1aa76769213d3981e15b4c7026760bba7380cca02a5bb6"
+        },
+        {
+          "path": "development/github.com/wellmanifest/www/docs/evidence/schema-host-migration/sources/wellmanifest/ticket-lifecycle/standard/ticket-execution-lease.schema.json",
+          "sha256": "b9f9e616942ea31b318e4a5f83ae365a298239c5c2be9967f09a0605ffb2e662"
+        }
+      ]
+    }
+  ]
+}

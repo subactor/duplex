@@ -1,0 +1,42 @@
+{
+  "tg": {
+    "url": "https://github.com/subactor/twin-graph/blob/main/twin_graph/__main__.py",
+    "blob": "9d72de798b2f179be0cabab3ba435b819da5b1ff"
+  },
+  "tgp": {
+    "url": "https://github.com/subactor/twin-graph/blob/main/pyproject.toml",
+    "blob": "cdfea956cbdb93f911b7b4fcc833d78681bd8b18"
+  },
+  "tgl": {
+    "url": "https://github.com/subactor/twin-graph/blob/main/LICENSE",
+    "blob": "dd045912e098b6fe595f528ccfd4492a53d84570"
+  },
+  "j2": {
+    "url": "https://github.com/dockuri/uripack/blob/main/src/uripack_refactor/journal.py",
+    "blob": "cbbbbaf9969c602d1dadf7689792bb2366c28cfa"
+  },
+  "upc": {
+    "url": "https://github.com/dockuri/uripack/blob/main/src/uripack_refactor/common.py",
+    "blob": "9e5814e1c57bdde2cbefd04827cf06f0b07fa61a"
+  },
+  "uppr": {
+    "url": "https://github.com/dockuri/uripack/blob/main/pyproject.toml",
+    "blob": "01b2370af1633e1ee5a41785f1f25eec60a1bd30"
+  },
+  "upl": {
+    "url": "https://github.com/dockuri/uripack/blob/main/LICENSE",
+    "blob": "94a4ed58a84454e1ff1a7b821e12a2ded9bc71bf"
+  },
+  "up": {
+    "url": "https://github.com/dockuri/uripack/blob/main/README.md",
+    "blob": "c71b82e0727ce1a128f4121b558d7e1edbb36a4a"
+  },
+  "art": {
+    "url": "https://github.com/digitaltwin-run/artifact2dsl/blob/main/README.md",
+    "blob": "48c6b99d54f17486f57c7b289db01ab44612f755"
+  },
+  "dc5": {
+    "url": "https://github.com/dockuri/urirun-flow/blob/main/urirun_flow/env_selection.py",
+    "blob": "23afe9a199c9b3be22c363d2d42db1c4b0303abc"
+  }
+}

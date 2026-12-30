@@ -1,0 +1,358 @@
+{
+  "$defs": {
+    "Document": {
+      "additionalProperties": false,
+      "properties": {
+        "header": {
+          "$ref": "#/$defs/Header"
+        },
+        "records": {
+          "items": {
+            "$ref": "#/$defs/Record"
+          },
+          "maxItems": 1024,
+          "title": "Records",
+          "type": "array"
+        }
+      },
+      "required": [
+        "header",
+        "records"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "Header": {
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "lab.registry-case/v0.1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "profile": {
+          "const": "evidence-review/v1",
+          "title": "Profile",
+          "type": "string"
+        },
+        "asset": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Asset",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "question": {
+          "const": "FIND_NATIVE_BINDING",
+          "title": "Question",
+          "type": "string"
+        },
+        "execution_authority": {
+          "const": false,
+          "title": "Execution Authority",
+          "type": "boolean"
+        },
+        "stream": {
+          "const": "registry.jsonl",
+          "title": "Stream",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema",
+        "case_id",
+        "profile",
+        "asset",
+        "revision",
+        "question",
+        "execution_authority",
+        "stream"
+      ],
+      "title": "Header",
+      "type": "object"
+    },
+    "Lookup": {
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "lab.registry-lookup/v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "tokens": {
+          "items": {
+            "pattern": "^[\\w.-]{1,48}$",
+            "type": "string"
+          },
+          "maxItems": 24,
+          "title": "Tokens",
+          "type": "array"
+        },
+        "entry_id": {
+          "anyOf": [
+            {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry Id"
+        },
+        "system": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "System"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        }
+      },
+      "required": [
+        "schema",
+        "case_id"
+      ],
+      "title": "Lookup",
+      "type": "object"
+    },
+    "Record": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "asset": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "title": "Asset",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "REPORT",
+          "title": "Kind",
+          "type": "string"
+        },
+        "topic": {
+          "enum": [
+            "SOURCE",
+            "BINDING",
+            "REVIEW",
+            "INVENTORY",
+            "FLOW",
+            "ADAPTER_TEST",
+            "NATIVE_LINK"
+          ],
+          "title": "Topic",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "UNKNOWN",
+            "PASS",
+            "FAIL",
+            "HOLD"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "maxLength": 512,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "digest": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Digest"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin"
+        }
+      },
+      "required": [
+        "id",
+        "asset",
+        "revision",
+        "kind",
+        "topic",
+        "state"
+      ],
+      "title": "Record",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "registry.duplex/1",
+      "title": "Version",
+      "type": "string"
+    },
+    "project": {
+      "title": "Project",
+      "type": "string"
+    },
+    "registry_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Registry Id",
+      "type": "string"
+    },
+    "registry_revision": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Registry Revision",
+      "type": "string"
+    },
+    "conversation_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "message_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Message Id",
+      "type": "string"
+    },
+    "actor_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+      "title": "Actor Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "ask",
+        "reply"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "reply_to": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reply To"
+    },
+    "model": {
+      "default": "registry-auto",
+      "enum": [
+        "registry-auto",
+        "registry-rules",
+        "registry-lookup"
+      ],
+      "title": "Model",
+      "type": "string"
+    },
+    "document": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Document"
+        },
+        {
+          "$ref": "#/$defs/Lookup"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Document"
+    }
+  },
+  "required": [
+    "version",
+    "project",
+    "registry_id",
+    "registry_revision",
+    "conversation_id",
+    "message_id",
+    "actor_id",
+    "kind",
+    "document"
+  ],
+  "title": "Frame",
+  "type": "object"
+}

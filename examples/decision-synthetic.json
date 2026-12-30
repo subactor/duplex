@@ -1,0 +1,14 @@
+{
+  "schema": "lab.d1-answer/v1",
+  "model": "d1:2b",
+  "request_sha256": "02800d5d378495e1bb80888f74eea3f3901ae68f7cde2b2453014646e318e2ba",
+  "choice": "E02",
+  "probabilities": {
+    "E01": 0.2,
+    "E02": 0.74,
+    "NO_MATCH": 0.02,
+    "CLARIFY": 0.02,
+    "DEFER_TO_OWNER": 0.02
+  },
+  "confidence": 0.74
+}

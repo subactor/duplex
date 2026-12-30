@@ -1,0 +1,11 @@
+{
+  "conversations": 1,
+  "events": 2,
+  "legacy_sha256": "62ca8cc08a0f73739c115e4eefc4a8b75051ed794a6c4ce9f9ae6dcc97e129ba",
+  "verified": false,
+  "source_version": "0.2.0",
+  "scope": "synthetic unbound examples/request.json, original v0.2.0 writer",
+  "source_unchanged": true,
+  "original_fields_identical": true,
+  "replayed_as_duplicate": true
+}

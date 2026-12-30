@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "c9c70d2f1f4d14989c5e11832f3fda260562523b3613fb47c0c3d844caef1fc9",
+  "member_root": "development/walidacja/r645/adoption/FakturApp2/source/",
+  "checked_base_files": 36,
+  "explicit_false": 17,
+  "projection_pin": "sha256:3ea2f6b0735a1057a609eac34fee42c5ab5809290db18f714331fbf30df2c2b5",
+  "projection_id": "VIEWS_V1",
+  "verified_extras": 3,
+  "views": [
+    {
+      "urn": "urn:example:dockuri:view:invoices:v1",
+      "revision": "8dc1587df2d42f02211328ecbfa0afc0db1c12e9c8287771aebcbd2f1ed6f3af",
+      "base_svg": "b7b937174f641573a6bb73824a0c6004117233531fc54ce2b8cc74d0fa6c1586",
+      "resolved_svg": "8e7c826b09c9c95d63681cc754dbba4484fc3c2ca724141f7656b1ed6e669639",
+      "representations": 3
+    },
+    {
+      "urn": "urn:example:dockuri:view:products:v1",
+      "revision": "a9efbb8bf584359ef8a2afdc39ff1f78653c494c758bee33d72a3e50632fc277",
+      "base_svg": "c9cde97e27617678ec09fb9f3655d2bcf7decd539104cb35bf163901265b75f7",
+      "resolved_svg": "b28ad016585402466903fae5782d6123221fafcbc24074b8c118872644a8c6ed",
+      "representations": 3
+    }
+  ],
+  "source_application_executed": false,
+  "execution_authority": false
+}

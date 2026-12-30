@@ -1,0 +1,41 @@
+{
+  "version": "registry.duplex/1",
+  "project": "oqlos/dsllm",
+  "conversation_id": "c-01",
+  "registry_id": "lab:review",
+  "registry_revision": "r7",
+  "message_id": "m1",
+  "actor_id": "analyst",
+  "kind": "ask",
+  "model": "registry-auto",
+  "document": {
+    "header": {
+      "schema": "lab.registry-case/v0.1",
+      "case_id": "review-01",
+      "profile": "evidence-review/v1",
+      "asset": "R99",
+      "revision": 7,
+      "question": "FIND_NATIVE_BINDING",
+      "execution_authority": false,
+      "stream": "registry.jsonl"
+    },
+    "records": [
+      {
+        "id": "AA",
+        "asset": "R99",
+        "revision": 7,
+        "kind": "REPORT",
+        "topic": "BINDING",
+        "state": "PASS"
+      },
+      {
+        "id": "BB",
+        "asset": "R99",
+        "revision": 7,
+        "kind": "REPORT",
+        "topic": "REVIEW",
+        "state": "PASS"
+      }
+    ]
+  }
+}

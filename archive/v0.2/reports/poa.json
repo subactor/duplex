@@ -1,0 +1,18 @@
+{
+  "scope": "offline static digest check only, no execution",
+  "projection": "POA_MENU_V1",
+  "revision": "sha256:b4145b27ae09371185921b28fde1c5da3f4d61fd14c3f17d60f1d719d8b80928",
+  "result": {
+    "schema": "lab.registry-match/v1",
+    "case_id": "poa-lookup",
+    "classification": "CANDIDATE",
+    "matches": [
+      {
+        "entry_id": "poa:paxlet-verify",
+        "score": 2.0
+      }
+    ],
+    "total": 1,
+    "execution_authority": false
+  }
+}

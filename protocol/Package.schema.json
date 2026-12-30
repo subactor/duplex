@@ -1,0 +1,382 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "enum": [
+            "svg",
+            "html",
+            "js",
+            "py",
+            "dsl"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "file": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}\\.txt$",
+          "title": "File",
+          "type": "string"
+        },
+        "max_bytes": {
+          "maximum": 16384,
+          "minimum": 128,
+          "title": "Max Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "format",
+        "file",
+        "max_bytes"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Design": {
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "lab.package/v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "execution_authority": {
+          "const": false,
+          "title": "Execution Authority",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "design",
+          "title": "Kind",
+          "type": "string"
+        },
+        "templates": {
+          "maxProperties": 32,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-z][a-z0-9-]{0,47}$": {
+              "$ref": "#/$defs/Asset"
+            }
+          },
+          "title": "Templates",
+          "type": "object"
+        },
+        "accents": {
+          "maxProperties": 12,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-z][a-z0-9-]{0,47}$": {
+              "pattern": "^#[0-9a-f]{6}$",
+              "type": "string"
+            }
+          },
+          "title": "Accents",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "version",
+        "execution_authority",
+        "kind",
+        "templates",
+        "accents"
+      ],
+      "title": "Design",
+      "type": "object"
+    },
+    "Flow": {
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "lab.package/v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "execution_authority": {
+          "const": false,
+          "title": "Execution Authority",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "flow",
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Label",
+          "type": "string"
+        },
+        "purpose": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "accent": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Accent",
+          "type": "string"
+        },
+        "design": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Design",
+          "type": "string"
+        },
+        "models": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Models",
+          "type": "string"
+        },
+        "decision": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Decision",
+          "type": "string"
+        },
+        "reviewer": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "retrieval": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Retrieval",
+          "type": "string"
+        },
+        "stt": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Stt",
+          "type": "string"
+        },
+        "tts": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Tts",
+          "type": "string"
+        },
+        "reference": {
+          "pattern": "^urn:example:dockuri:view:[a-z0-9._-]+:v[0-9]+$",
+          "title": "Reference",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/Node"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "title": "Nodes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "version",
+        "execution_authority",
+        "kind",
+        "label",
+        "purpose",
+        "accent",
+        "design",
+        "models",
+        "decision",
+        "reviewer",
+        "retrieval",
+        "stt",
+        "tts",
+        "reference",
+        "nodes"
+      ],
+      "title": "Flow",
+      "type": "object"
+    },
+    "Models": {
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "lab.package/v1",
+          "title": "Schema",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "title": "Version",
+          "type": "string"
+        },
+        "execution_authority": {
+          "const": false,
+          "title": "Execution Authority",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "models",
+          "title": "Kind",
+          "type": "string"
+        },
+        "ports": {
+          "maxProperties": 32,
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-z][a-z0-9-]{0,47}$": {
+              "$ref": "#/$defs/Role"
+            }
+          },
+          "title": "Ports",
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "version",
+        "execution_authority",
+        "kind",
+        "ports"
+      ],
+      "title": "Models",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "template": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Template",
+          "type": "string"
+        },
+        "author": {
+          "pattern": "^[a-z][a-z0-9-]{0,47}$",
+          "title": "Author",
+          "type": "string"
+        },
+        "needs": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9-]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Needs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "template",
+        "author",
+        "needs"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "Role": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "decision",
+            "writer",
+            "stt",
+            "tts",
+            "critic",
+            "retrieval"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "d1",
+            "llm",
+            "slm",
+            "stt",
+            "tts",
+            "rules"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "contract": {
+          "enum": [
+            "lab.d1-packet/v1",
+            "lab.draft/v1",
+            "lab.intent/v1",
+            "lab.speech/v1",
+            "lab.review/v1",
+            "lab.retrieval/v1"
+          ],
+          "title": "Contract",
+          "type": "string"
+        },
+        "model_ref": {
+          "maxLength": 96,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f\\x7f]+$",
+          "title": "Model Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "family",
+        "contract",
+        "model_ref"
+      ],
+      "title": "Role",
+      "type": "object"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "design": "#/$defs/Design",
+      "flow": "#/$defs/Flow",
+      "models": "#/$defs/Models"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Models"
+    },
+    {
+      "$ref": "#/$defs/Design"
+    },
+    {
+      "$ref": "#/$defs/Flow"
+    }
+  ]
+}

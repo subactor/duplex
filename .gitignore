@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.sqlite3*
+*.egg-info/
+dist/
+build/
+local-inventory.json
+.studio-state/
+*.db
+*.db-shm
+*.db-wal
+pc-audit.json

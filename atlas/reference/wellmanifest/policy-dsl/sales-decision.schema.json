@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wellmanifest.dev/schemas/sales/subactor-sales-decision.v2.schema.json",
+  "title": "Subactor Sales Decision v2",
+  "description": "Closed, inert sales decision bound to the locked HOME offer. It never applies a promotion, performs payment, or grants checkout authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "input",
+    "offer",
+    "promotion",
+    "payment",
+    "metering",
+    "home",
+    "policy"
+  ],
+  "properties": {
+    "schema": {
+      "const": "subactor.sales/decision/v2"
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan_id",
+        "promo_code"
+      ],
+      "properties": {
+        "plan_id": {
+          "enum": [
+            "saas-start",
+            "saas-business",
+            "prepaid-actions",
+            "on-premise",
+            "basic",
+            "pro",
+            "max",
+            "operations-plus",
+            "twin-plus"
+          ]
+        },
+        "promo_code": {
+          "type": "string",
+          "maxLength": 128
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plan_id",
+        "public_code",
+        "display_name",
+        "commercial_type"
+      ],
+      "properties": {
+        "plan_id": {
+          "enum": [
+            "saas-start",
+            "saas-business",
+            "prepaid-actions",
+            "on-premise"
+          ]
+        },
+        "public_code": {
+          "enum": [
+            "basic",
+            "pro",
+            "max",
+            "on-premise"
+          ]
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "commercial_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normalized_code",
+        "eligibility",
+        "presentation",
+        "reason"
+      ],
+      "properties": {
+        "normalized_code": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "eligibility": {
+          "enum": [
+            "NONE",
+            "ELIGIBLE",
+            "INELIGIBLE",
+            "UNKNOWN"
+          ]
+        },
+        "presentation": {
+          "enum": [
+            "VISIBLE",
+            "HIDDEN"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "NO_PROMO",
+            "ELIGIBLE_BASIC",
+            "PLAN_NOT_ELIGIBLE",
+            "UNKNOWN_PROMO_CODE",
+            "INVALID_PROMO_FORMAT"
+          ]
+        }
+      }
+    },
+    "payment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "card_required"
+      ],
+      "properties": {
+        "card_required": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "metering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "included",
+        "period"
+      ],
+      "properties": {
+        "unit": {
+          "const": "AGENT_OPERATION"
+        },
+        "included": {
+          "$ref": "#/$defs/nullableNonNegativeInteger"
+        },
+        "period": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "home": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offer_ref",
+        "digest"
+      ],
+      "properties": {
+        "offer_ref": {
+          "type": "string",
+          "pattern": "^offer://subactor/offer/[a-z0-9-]+/v[1-9][0-9]*$"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document",
+        "version",
+        "matched_rules",
+        "allowed",
+        "required",
+        "reports",
+        "forbidden"
+      ],
+      "properties": {
+        "document": {
+          "const": "SUBACTOR_SALES"
+        },
+        "version": {
+          "const": 2
+        },
+        "matched_rules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_-]*$",
+            "maxLength": 160
+          }
+        },
+        "allowed": {
+          "type": "array",
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "const": "APPLY_PROMOTION"
+          }
+        },
+        "required": {
+          "type": "array",
+          "maxItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "const": "PROMOTION_SANITIZED"
+          }
+        },
+        "reports": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "forbidden": {
+          "type": "array",
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/forbiddenDirective"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nullableNonNegativeInteger": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "forbiddenDirective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "opcode",
+        "payload"
+      ],
+      "description": "Inert policy directive; not an execution command or checkout denial by itself.",
+      "properties": {
+        "opcode": {
+          "enum": [
+            "APPLY_PROMOTION",
+            "DISPLAY_PROMOTION"
+          ]
+        },
+        "payload": {
+          "type": "string",
+          "maxLength": 128
+        }
+      }
+    }
+  }
+}

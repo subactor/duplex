@@ -1,0 +1,21 @@
+{
+  "schema": "wellmanifest.llm-response/v1",
+  "requestId": "req-lab06-0001",
+  "operation": "artifact.resolve",
+  "status": "ok",
+  "results": [
+    {
+      "ref": "artifact://subactor/lab06/pl-40000/r7",
+      "mediaType": "application/json",
+      "digest": "sha256:09d17921bc039026adb50a0d355695dee26aea98074c8ed33c38665976e3be1d"
+    }
+  ],
+  "receipt": {
+    "redacted": true,
+    "transport": "file",
+    "route": "lab06.simulated",
+    "model": null,
+    "startedAt": "2026-12-30T12:00:00Z",
+    "finishedAt": "2026-12-30T12:00:00Z"
+  }
+}

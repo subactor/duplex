@@ -1,0 +1,20 @@
+{
+  "version": "registry.duplex/1",
+  "project": "wellmanifest/registry",
+  "registry_id": "POA_MENU_V1",
+  "registry_revision": "sha256:b4145b27ae09371185921b28fde1c5da3f4d61fd14c3f17d60f1d719d8b80928",
+  "conversation_id": "lookup-01",
+  "message_id": "l1",
+  "actor_id": "reviewer",
+  "kind": "ask",
+  "model": "registry-lookup",
+  "document": {
+    "schema": "lab.registry-lookup/v1",
+    "case_id": "poa-lookup",
+    "tokens": [
+      "paxlet",
+      "verify"
+    ],
+    "kind": "query"
+  }
+}

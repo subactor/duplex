@@ -1,0 +1,48 @@
+{
+  "schema": "subactor.duplex/budget/v1",
+  "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+  "case": "synthetic-8",
+  "age_ms": 45,
+  "ttl_ms": 900,
+  "role": "draft",
+  "ram_mib": 2000,
+  "vram_mib": 0,
+  "budget_micro": 5,
+  "remote_permitted": false,
+  "public_slice": false,
+  "candidates": [
+    {
+      "id": "full",
+      "location": "local",
+      "ram_mib": 5000,
+      "p95_ms": 710,
+      "cost_micro": 0,
+      "role": "draft",
+      "vram_mib": 0,
+      "evaluated": true,
+      "available": true
+    },
+    {
+      "id": "lean",
+      "location": "local",
+      "ram_mib": 1500,
+      "p95_ms": 360,
+      "cost_micro": 0,
+      "role": "draft",
+      "vram_mib": 0,
+      "evaluated": true,
+      "available": true
+    },
+    {
+      "id": "remote",
+      "location": "api.oqllm.com",
+      "ram_mib": 300,
+      "p95_ms": 420,
+      "cost_micro": 4,
+      "role": "draft",
+      "vram_mib": 0,
+      "evaluated": true,
+      "available": true
+    }
+  ]
+}

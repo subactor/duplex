@@ -1,0 +1,56 @@
+{
+  "schema": "lab.d1-packet/v1",
+  "model": "d1:2b",
+  "state": {
+    "project": "oqlos/dsllm",
+    "registry_id": "lab:review",
+    "registry_revision": "r7",
+    "conversation_id": "c-01",
+    "message_id": "m1",
+    "event_hash": "7dd6d71cfd809b9651f218a7738239a878a147ca55d7c93e6102f77721905de9",
+    "header": {
+      "schema": "lab.registry-case/v0.1",
+      "case_id": "review-01",
+      "profile": "evidence-review/v1",
+      "asset": "R99",
+      "revision": 7,
+      "question": "FIND_NATIVE_BINDING",
+      "execution_authority": false,
+      "stream": "registry.jsonl"
+    },
+    "source_sha256": "c11ed6793621e73bc43dcee652118c4d18757c655b049b0eb1bddcd6edd65459",
+    "pin": null,
+    "options": {
+      "E01": {
+        "id": "AA",
+        "asset": "R99",
+        "revision": 7,
+        "kind": "REPORT",
+        "topic": "BINDING",
+        "state": "PASS"
+      },
+      "E02": {
+        "id": "BB",
+        "asset": "R99",
+        "revision": 7,
+        "kind": "REPORT",
+        "topic": "REVIEW",
+        "state": "PASS"
+      }
+    }
+  },
+  "questions": {
+    "review": {
+      "type": "choice",
+      "criteria": {
+        "E01": "AA",
+        "E02": "BB",
+        "NO_MATCH": "NO_MATCH",
+        "CLARIFY": "CLARIFY",
+        "DEFER_TO_OWNER": "DEFER_TO_OWNER"
+      }
+    }
+  },
+  "execution_authority": false,
+  "request_sha256": "e84c56bb7cc7131b4513dfc2041e4abdc794311e88cb82522af93795c611c68c"
+}

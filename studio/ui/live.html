@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subactor Duplex • laboratorium mediów</title>
+<link rel="stylesheet" href="/studio/live.css">
+<main>
+<header><a href="/">← Registry Studio</a><span>SUBACTOR DUPLEX &nbsp; / &nbsp; 0.9</span></header>
+<h1>Obraz i dźwięk na żywo</h1>
+<p class="intro">Dwa końce WebRTC w jednej karcie. Tylko wzorce testowe. Kamera i mikrofon są wyłączone.</p>
+<div class="actions">
+<button id="start">Połącz</button><button id="restart" disabled>Przerwij i wznów</button>
+<button id="stop" disabled>Zakończ</button>
+<label>Scena <select id="scene"><option value="A">A · dokument</option><option value="B">B · zmiana</option><option value="X">X · zasłonięty</option></select></label>
+</div>
+<section class="layout"><div>
+<video id="video" muted autoplay playsinline></video>
+<canvas id="source" hidden width="800" height="400"></canvas>
+<canvas id="probe" hidden width="800" height="400"></canvas>
+<div class="status"><span id="link">Rozłączono</span><span id="frames">0 klatek</span></div>
+</div>
+<aside>
+<h2>Odczyt po transmisji</h2>
+<dl>
+<dt>Numer dokumentu</dt><dd id="code">—</dd>
+<dt>Sylwetki testowe</dt><dd id="people">—</dd>
+<dt>Próbka koloru</dt><dd id="color">—</dd>
+<dt>Audio A → B</dt><dd id="a">—</dd>
+<dt>Audio B → A</dt><dd id="b">—</dd>
+</dl>
+<output id="result" aria-live="polite">Czekam na dane</output>
+</aside></section>
+<section class="journal">
+<div class="status"><h2>Dziennik Registry</h2><strong id="height">—</strong></div>
+<div class="actions">
+<button id="record" disabled>Zapisz odczyt</button><button id="sync">Odczytaj historię</button>
+<button id="retry" disabled>Ponów zapis</button><label><input id="drop" type="checkbox"> Pomiń ACK</label>
+</div>
+<p id="message" aria-live="polite">Zapis obejmuje wyłącznie mały dokument DSL, bez klatek i próbek audio.</p>
+<details><summary>Dowód i kursor</summary><pre id="proof">—</pre></details>
+</section>
+<p>Tor audio mierzy dwie częstotliwości. noVNC przenosi obraz pulpitu i sterowanie. Sygnały nie są odtwarzane na głośnikach. <a href="/studio/rtc">Próba 0.8</a></p>
+</main><script src="/studio/rtc-policy.js"></script><script src="/studio/pixels.js"></script><script src="/studio/live.js"></script></html>

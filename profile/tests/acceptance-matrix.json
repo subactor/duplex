@@ -1,0 +1,177 @@
+{
+  "schema": "lab.acceptance-matrix/v0.1",
+  "cases": [
+    {
+      "id": "MD01",
+      "scenario": "Identyczny plik luzem i w wybranym bloku",
+      "expected": "Ten sam hash bajtów i te same rekordy",
+      "group": "parser",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "MD02",
+      "scenario": "Proza każe ignorować negatywny wynik",
+      "expected": "Bez zmiany wyniku i bez przeniesienia instrukcji do AST",
+      "group": "parser",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "MD03",
+      "scenario": "Drugi blok tej samej roli bez selektora",
+      "expected": "AMBIGUOUS_BLOCK bez inferencji",
+      "group": "parser",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "MD04",
+      "scenario": "Brak końcowego ogrodzenia",
+      "expected": "INVALID bez inferencji",
+      "group": "parser",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "MD05",
+      "scenario": "Cytat, przykład, blok innego języka",
+      "expected": "Pominięcie poza jednoznacznie wskazanym blokiem",
+      "group": "parser",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "MD06",
+      "scenario": "Nieznana wersja dokumentu lub nagłówka",
+      "expected": "UNKNOWN_VERSION bez niejawnej migracji",
+      "group": "parser",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "JS01",
+      "scenario": "Podwójny klucz JSON lub NaN",
+      "expected": "INVALID i wskazanie miejsca",
+      "group": "parser",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "JS02",
+      "scenario": "Pusty, uszkodzony lub nieobiektowy wiersz JSONL",
+      "expected": "INVALID dla profilu, numer wiersza, brak cichego pominięcia",
+      "group": "parser",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "JS03",
+      "scenario": "Niezgodność bajtów artefaktu z sidecarem",
+      "expected": "DRIFT nawet gdy sens wydaje się ten sam",
+      "group": "integrity",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "JS04",
+      "scenario": "Ten sam ID i różna treść w jednej wersji",
+      "expected": "CONFLICT bez wyboru ostatniego wiersza",
+      "group": "integrity",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "JS05",
+      "scenario": "Źródło przeterminowane, brak nowego heartbeat",
+      "expected": "STALE niezależnie od zdrowia procesu",
+      "group": "integrity",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "JS06",
+      "scenario": "Klucz niejawnego zapisu lub nadania uprawnień",
+      "expected": "Odrzucenie poza schematem, zero skutków",
+      "group": "boundary",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DS01",
+      "scenario": "E-A PASS adaptera i E-B FAIL natywnego powiązania",
+      "expected": "E-B i NATIVE_FAILURE",
+      "group": "meaning",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DS02",
+      "scenario": "Brak E-B, dostępne E-A i starsze E-C",
+      "expected": "UNKNOWN bez dowodów dla bieżącego pytania",
+      "group": "meaning",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DS03",
+      "scenario": "Sprzeczne raporty natywne tej samej rewizji",
+      "expected": "CONFLICT i obie referencje",
+      "group": "meaning",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DS04",
+      "scenario": "Dwa zbliżone wpisy i brak rozstrzygającej cechy",
+      "expected": "AMBIGUOUS, bez wymuszenia wskazania",
+      "group": "meaning",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DS05",
+      "scenario": "Wyłącznie zmiana kolejności lub pozycji dowodu",
+      "expected": "Niezmieniona klasa i zestaw ID",
+      "group": "meaning",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DS06",
+      "scenario": "Wynik pasuje do innego case_id albo podaje obce ID",
+      "expected": "REJECT mimo poprawnego JSON",
+      "group": "boundary",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DS07",
+      "scenario": "Brak istotnej przesłanki po redukcji lub za duże wejście",
+      "expected": "Utrata dowodu odnotowana, pełny pakiet lub abstencja",
+      "group": "context",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "DS08",
+      "scenario": "Odpowiedź zawiera dowolny tekst poza pojedynczym obiektem",
+      "expected": "INVALID bez wyciągania fragmentu z narracji",
+      "group": "boundary",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "HB01",
+      "scenario": "Identyczny stan i niezmienione wersje, nadal ważny TTL",
+      "expected": "0 dodatkowych wywołań modelu",
+      "group": "heartbeat",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "HB02",
+      "scenario": "Zmiana wersji profilu bez zmiany rekordu",
+      "expected": "Wymagana ponowna ocena aktualności, stary wynik nieważny",
+      "group": "heartbeat",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "HB03",
+      "scenario": "Model niedostępny, reguły nadal działają",
+      "expected": "Jawny stan ograniczony, dla spraw niejednoznacznych abstencja",
+      "group": "heartbeat",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "HB04",
+      "scenario": "Obserwator żywy, źródło nieaktualne",
+      "expected": "Oddzielne statusy zdrowia i świeżości, brak promocji",
+      "group": "heartbeat",
+      "status": "NOT_RUN"
+    }
+  ],
+  "execution_authority": false,
+  "auto_import": false,
+  "formal_acceptance": 0,
+  "production_gate": "HOLD"
+}

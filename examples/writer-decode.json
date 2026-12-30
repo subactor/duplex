@@ -1,0 +1,31 @@
+{
+  "preview": {
+    "schema": "lab.preview/v1",
+    "flow": "portal",
+    "brief": {
+      "schema": "lab.brief/v1",
+      "case_id": "atlas-42",
+      "project": "wellmanifest/registry",
+      "conversation_id": "review-42",
+      "intent": "review-invoices",
+      "title": "Przegląd widoku faktur",
+      "summary": "Sprawdź pochodzenie widoku przed niezależnym odbiorem.",
+      "locale": "pl-PL"
+    },
+    "registry_revision": "d9807e840ed9372aaad093cb8ad7b9e2ee12542f416b2161d62c25e1fac466ea",
+    "drafts": []
+  },
+  "completion": {
+    "model": "local-view-writer",
+    "choices": [
+      {
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"schema\": \"lab.draft/v1\",\n  \"author\": \"designer\",\n  \"node\": \"web\",\n  \"request_sha256\": \"9bcaaf3e31c2d9efb79523761b8fffbdc625a8b622a71f01711ce63e9a872467\",\n  \"title\": \"Widok do oceny\",\n  \"summary\": \"Zweryfikuj źródło dokumentu w rejestrze.\"\n}\n"
+        }
+      }
+    ]
+  }
+}

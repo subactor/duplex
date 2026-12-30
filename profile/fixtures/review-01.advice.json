@@ -1,0 +1,10 @@
+{
+  "schema": "lab.registry-advice/v0.1",
+  "case_id": "review-01",
+  "classification": "EVIDENCE_FOUND",
+  "evidence_ids": [
+    "E-B"
+  ],
+  "reason": "NATIVE_FAILURE",
+  "execution_authority": false
+}
