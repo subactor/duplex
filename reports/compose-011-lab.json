@@ -1,0 +1,42 @@
+{
+  "version": "0.11.0",
+  "project": "duplex011-check-6be3d1fc",
+  "result": "PASS_LAB",
+  "compose_config": "PASS",
+  "offline_tests": "PASS",
+  "build": "PASS",
+  "synthetic_pl": {
+    "reference_words": 9,
+    "observed_words": 8,
+    "edits": 3,
+    "wer": 0.3333,
+    "windows": 32,
+    "nonempty_partials": 29,
+    "recognition_p50_ms": 26.25,
+    "recognition_p95_ms": 106.2,
+    "final_ms": 20.1,
+    "verified": false,
+    "execution_authority": false,
+    "test": "duplex011-asr",
+    "model_init_ms": 1347,
+    "source": "synthetic-pl"
+  },
+  "noVNC_WebRTC": "PASS",
+  "browser": {
+    "stt": {
+      "n": 65,
+      "p50": 21,
+      "p95": 56
+    },
+    "ocr": {
+      "n": 3,
+      "p50": 366,
+      "p95": 436
+    },
+    "acks": 65
+  },
+  "volume_readback": "PASS",
+  "physical_devices": "NOT_RUN",
+  "verified": false,
+  "execution_authority": false
+}
