@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="pl"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subactor Duplex • lokalny odczyt</title>
+<title>Subactor Duplex • odczyt dokumentów i mowy</title>
 <link rel="icon" type="image/svg+xml" href="/studio/icon.svg">
 <link rel="stylesheet" href="/studio/media.css">
 <main>
 <header><a href="/studio/live">← Test WebRTC</a><span>SUBACTOR DUPLEX &nbsp; / &nbsp; 0.11</span></header>
 <h1>Dokument, obraz i mowa</h1>
-<p>Analiza na lokalnym serwerze. Bez zapisu do Registry i bez usług zewnętrznych. Urządzenia są wyłączone do chwili wyboru.</p>
+<p id="processingNotice">Analiza na skonfigurowanym serwerze Duplex (bieżący adres hosta). Bez usług zewnętrznych i bez zapisu surowych klatek, dźwięku ani dokumentów do Registry lub na dysk. Urządzenia są wyłączone do chwili wyboru.</p>
 <section class="layout">
 <article>
 <h2>Rozmowa na żywo</h2>
@@ -41,7 +41,7 @@
 </select>
 </label>
 </div>
-<small>Włączaj urządzenia tylko przy zgodzie osób w zasięgu. Sesja ma limit pięciu minut. Odczyt dociera do lokalnego kontenera przez 127.0.0.1.</small>
+<small id="consentNotice">Włączaj kamerę i mikrofon wyłącznie za wyraźną zgodą wszystkich osób w zasięgu nagrywania. Dane obrazu i mowy trafiają do serwera pod adresem <span id="targetHost">bieżący host</span> wyłącznie w pamięci RAM na czas analizy; nie trafiają do dziennika SQLite ani logów HTTP (access_log wyłączony). Domyślny limit sesji: 5 minut (konfigurowalny). <a href="/studio/privacy">Prywatność, retencja i zgody</a>.</small>
 <div class="buttons"><button id="real">Włącz wybrane</button><button id="resume" hidden>Wznów sesję</button><button id="lab">Uruchom próbkę</button><button id="pause" hidden>Wstrzymaj obraz próbki</button><button id="stop" disabled>Zatrzymaj</button></div>
 <p id="status" role="status">Próbka działa bez urządzeń. W noVNC kamera i mikrofon komputera pozostają poza pulpitem.</p>
 </article>
@@ -62,7 +62,7 @@
 </section>
 <article>
 <h2>Odczyt jednej strony dokumentu</h2>
-<p>PDF, PNG lub JPEG do 6 MiB. Kontener otrzyma cały wskazany plik. Dla PDF odczyta jedną stronę. Użyj plików, do których masz prawo.</p>
+<p>PDF, PNG lub JPEG do 6 MiB. Wskazany plik trafia do serwera pod bieżącym adresem wyłącznie w pamięci RAM na czas odczytu (bez zapisu pliku na dysk). Dla PDF odczytywana jest jedna strona. Użyj plików, do których masz prawo.</p>
 <div class="buttons"><label for="file">Plik <input id="file" type="file" accept="image/png,image/jpeg,application/pdf"></label><label for="page">Strona <input id="page" type="number" min="1" max="30" value="1"></label>
 <button id="analyze">Prześlij i odczytaj</button><button id="pdf">Test PDF</button></div>
 <p id="docstate" role="status">Wynik wymaga sprawdzenia.</p>

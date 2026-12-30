@@ -12,6 +12,34 @@ from duplex.origin import OriginPolicy
 
 from .flow import Brief, Build, Intent, compare, interpret, preview, propose
 
+PRIVACY_POLICY = {
+    "schema": "subactor.duplex/privacy-policy/v1",
+    "external_services": False,
+    "access_log": False,
+    "media_persistence": "ram_only",
+    "registry_writes_from_media": False,
+    "sqlite_stores": {
+        "history_db": "explicit_registry_and_live_actions_only",
+        "studio_db": "explicit_studio_archive_actions_only",
+        "live_event_limit": 4096,
+    },
+    "speech_session_seconds": {
+        "default": 300,
+        "min": 30,
+        "max": 3600,
+        "env": "DUPLEX_SESSION_MAX_SECONDS",
+    },
+    "streams": {
+        "camera_frame": {"media_type": "image/jpeg", "max_bytes": 1048576, "retention": "request_ram_only"},
+        "microphone_audio": {"media_type": "audio/pcm;s16le;rate=16000", "retention": "session_ram_only"},
+        "document_upload": {"media_types": ["application/pdf", "image/png", "image/jpeg"], "max_bytes": 6291456, "retention": "request_ram_only"},
+        "transcript": {"retention": "browser_tab_memory_only"},
+    },
+    "third_party_consent_owner_review": "PENDING_OWNER_REVIEW",
+    "verified": False,
+    "execution_authority": False,
+}
+
 
 def app_for(reg, archive, hub, origin_policy=None):
     policy = origin_policy or OriginPolicy.from_env()
@@ -70,6 +98,14 @@ def app_for(reg, archive, hub, origin_policy=None):
     @app.get("/studio/index")
     async def index():
         return dict(reg.index(), history=archive.recent(reg))
+
+    @app.get("/studio/privacy")
+    async def privacy_page():
+        return static("privacy.html", "text/html")
+
+    @app.get("/studio/privacy.json")
+    async def privacy_json():
+        return PRIVACY_POLICY
 
     @app.get("/studio/graphs/{name}")
     async def graph(name: str):
