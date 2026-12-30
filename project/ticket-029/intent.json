@@ -19,7 +19,6 @@
     ".github/workflows/new-project-governance.yml",
     ".gitignore",
     ".governance/**",
-    ".planfile/duplex.planfile.yaml",
     ".subactor/.gitignore",
     ".subactor/manifest.json",
     "AGENTS.md",
@@ -52,7 +51,7 @@
     "targetBranch": "main",
     "complexity": "L",
     "estimatedMinutes": 60,
-    "outcome": "Adopt published wellmanifest/new-project 0.20.189 governance, wellmanifest/docs 0.7.0 pin, Planfile GitHub sync config, and repository workstream ownership in subactor/duplex.",
+    "outcome": "Adopt published wellmanifest/new-project 0.20.189 governance, wellmanifest/docs 0.7.0 pin, and repository workstream ownership in subactor/duplex.",
     "nonGoals": [
       "Change Duplex media, STT, OCR, or Studio runtime behavior"
     ],
@@ -73,7 +72,7 @@
       "responsibilityChanges": false,
       "dataChanges": [],
       "interfaceChanges": [],
-      "decision": "Install the pinned wellmanifest/new-project 0.20.189 standard, pin wellmanifest/docs 0.7.0, map subactor/duplex directories to workstreams, bind Planfile GitHub sync, and pin root Dockerfile/compose.yaml/Dockerfile.tests images.",
+      "decision": "Install the pinned wellmanifest/new-project 0.20.189 standard, pin wellmanifest/docs 0.7.0, map subactor/duplex directories to workstreams, and pin root Dockerfile/compose.yaml/Dockerfile.tests images. Planfile GitHub Issue sync (DUPLEX-038) is deferred pending owner decision DUPLEX-044.",
       "rollback": "Revert the adoption commit; no Duplex product runtime code depends on governance metadata.",
       "ui": {
         "impact": "none",
@@ -87,7 +86,6 @@
             ".governance/**",
             ".gitignore",
             ".cache",
-            ".planfile/duplex.planfile.yaml",
             "project.sh",
             "project.bat",
             "project/**",

@@ -8,9 +8,9 @@
 
 ## Goal and scope
 
-Planfile: `DUPLEX-003`, `DUPLEX-038`.
+Planfile: `DUPLEX-003` (`DUPLEX-038` deferred pending owner decision `DUPLEX-044`).
 
-Install the published `wellmanifest/new-project` `0.20.189` (`7538c11771d58356fddf5bcf8d4d2dfa829d3872`) governance, pin `wellmanifest/docs` `0.7.0` (`3c44d73f5c8c80d4db7c46777b9fc82439343d3f`) in `.governance/docs.json`, bind Planfile GitHub sync (`DUPLEX-038`) in `.planfile/duplex.planfile.yaml`, map `subactor/duplex` directories to workstreams in `.governance/manifest.json`, add `[tool.wellmanifest]` and pytest gate hook in `pyproject.toml`, and pin container base images (`Dockerfile`, `Dockerfile.tests`, `compose.yaml`).
+Install the published `wellmanifest/new-project` `0.20.189` (`7538c11771d58356fddf5bcf8d4d2dfa829d3872`) governance, pin `wellmanifest/docs` `0.7.0` (`3c44d73f5c8c80d4db7c46777b9fc82439343d3f`) in `.governance/docs.json`, map `subactor/duplex` directories to workstreams in `.governance/manifest.json`, add `[tool.wellmanifest]` and pytest gate hook in `pyproject.toml`, and pin container base images (`Dockerfile`, `Dockerfile.tests`, `compose.yaml`).
 
 No Duplex media, STT, OCR, or Studio runtime behavior changes.
 
