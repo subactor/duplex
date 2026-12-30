@@ -1,0 +1,23 @@
+{
+  "repository": "subactor/duplex",
+  "requiredChecks": [
+    {
+      "name": "governance / remote lifecycle",
+      "workflowFile": ".github/workflows/new-project-governance.yml"
+    },
+    {
+      "name": "governance / enforce",
+      "workflowFile": ".github/workflows/new-project-governance.yml"
+    },
+    {
+      "name": "manifest",
+      "workflowFile": ".github/workflows/tests.yml"
+    },
+    {
+      "name": "tests",
+      "workflowFile": ".github/workflows/tests.yml"
+    }
+  ],
+  "schema": "new-project.required-checks/v1",
+  "version": 1
+}

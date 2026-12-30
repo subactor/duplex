@@ -29,9 +29,15 @@ studio=["*.schema.json","pl-40000.md","live-profile.json"]
 duplex=["projects.json","logs-event.schema.v1.json"]
 "duplex.licenses"=["*.txt"]
 [tool.pytest.ini_options]
+addopts = "-p wellmanifest_governance"
 asyncio_default_fixture_loop_scope = "function"
 asyncio_mode = "auto"
 testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.wellmanifest]
+standard = "0.20.189"
+revision = "7538c11771d58356fddf5bcf8d4d2dfa829d3872"
+gate = "project/governance-check.sh"

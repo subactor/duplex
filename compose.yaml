@@ -5,6 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile
     image: subactor-duplex:0.11.0
+    pull_policy: never
     init: true
     user: "10001:10001"
     command: ["serve", "--container", "--state", "/state", "--port", "8045"]

@@ -1,0 +1,125 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-029",
+  "summary": "Adopt new-project governance and docs pin",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-029/**",
+    ".aider.conf.yml",
+    ".cache",
+    ".cursor/rules/**",
+    ".githooks/**",
+    ".github/copilot-instructions.md",
+    ".github/workflows/new-project-branch-hygiene.yml",
+    ".github/workflows/new-project-governance.yml",
+    ".gitignore",
+    ".governance/**",
+    ".subactor/.gitignore",
+    ".subactor/manifest.json",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "Dockerfile",
+    "Dockerfile.tests",
+    "MANIFEST.json",
+    "TODO.md",
+    "VERSION",
+    "compose.yaml",
+    "project.bat",
+    "project.sh",
+    "project/**",
+    "pyproject.toml",
+    "scripts/install-agent-hosts.sh",
+    "scripts/runtime.sh",
+    "wellmanifest_governance.py",
+    "worktree-guard.yaml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "c1a3220bc80805b07d33c297583ec2f3cfee06fe",
+    "targetBranch": "main",
+    "complexity": "L",
+    "estimatedMinutes": 60,
+    "outcome": "Adopt published wellmanifest/new-project 0.20.189 governance, wellmanifest/docs 0.7.0 pin, and repository workstream ownership in subactor/duplex.",
+    "nonGoals": [
+      "Change Duplex media, STT, OCR, or Studio runtime behavior"
+    ],
+    "runtimeDependencies": [],
+    "budgets": {
+      "maxImplementationFiles": 15,
+      "maxAffectedComponents": 3,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "standardAdoption": {
+      "fromRevision": null,
+      "sourceRepository": "wellmanifest/new-project",
+      "toRevision": "7538c11771d58356fddf5bcf8d4d2dfa829d3872"
+    },
+    "architecture": {
+      "status": "accepted",
+      "responsibilityChanges": false,
+      "dataChanges": [],
+      "interfaceChanges": [],
+      "decision": "Install the pinned wellmanifest/new-project 0.20.189 standard, pin wellmanifest/docs 0.7.0, map subactor/duplex directories to workstreams, and pin root Dockerfile/compose.yaml/Dockerfile.tests images. Planfile GitHub Issue sync (DUPLEX-038) is deferred pending owner decision DUPLEX-044.",
+      "rollback": "Revert the adoption commit; no Duplex product runtime code depends on governance metadata.",
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "components": [
+        {
+          "name": "governance-package",
+          "paths": [
+            ".governance/**",
+            ".gitignore",
+            ".cache",
+            "project.sh",
+            "project.bat",
+            "project/**",
+            "TODO.md",
+            "MANIFEST.json"
+          ]
+        },
+        {
+          "name": "package-metadata",
+          "paths": [
+            "pyproject.toml",
+            "VERSION"
+          ]
+        },
+        {
+          "name": "container-pins",
+          "paths": [
+            "Dockerfile",
+            "Dockerfile.tests",
+            "compose.yaml"
+          ]
+        }
+      ]
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh",
+          "python3 -m tools.verify011",
+          "docker compose -f compose.tests.yaml run --rm --build tests"
+        ],
+        "evidence": "Local governance gate passes with 0 errors, manifest verifies 374 entries, and offline container test suite passes."
+      }
+    ]
+  }
+}
