@@ -106,10 +106,11 @@ def install(app,static,policy=None):
             if len(data)>512:
                 raise Fault("START_SIZE")
             epoch=speech.begin(data)
+            limit=speech.max_seconds()
             rec=await asyncio.to_thread(speech.offline)
-            stream=speech.Stream(epoch,rec)
+            stream=speech.Stream(epoch,rec,max_seconds=limit)
             await ws.send_json(stream.reply("ready"))
-            while time.monotonic()-stream.start<speech.MAX_SECONDS:
+            while time.monotonic()-stream.start<limit:
                 msg=await asyncio.wait_for(ws.receive(),12)
                 if msg["type"]=="websocket.disconnect":
                     return
@@ -123,7 +124,9 @@ def install(app,static,policy=None):
                     return
                 answer=await asyncio.to_thread(stream.push,msg.get("bytes") or b"")
                 await asyncio.wait_for(ws.send_json(answer),4)
-            await ws.close(code=1000)
+            answer=await asyncio.to_thread(stream.finish)
+            await ws.send_json(answer)
+            await ws.close(code=1000,reason="SESSION_LIMIT")
         except WebSocketDisconnect:
             pass
         except (Fault,ValueError,TypeError,KeyError,asyncio.TimeoutError):

@@ -10,9 +10,25 @@ RATE=16000
 SAMPLES=3200
 WORD_BYTES=2
 CHUNK=SAMPLES*WORD_BYTES
+MIN_SECONDS=30
 MAX_SECONDS=300
+MAX_CONFIGURED_SECONDS=3600
 LOCK=threading.Lock()
 _MODEL=None
+
+
+def max_seconds(env=None):
+    source = os.environ if env is None else env
+    raw = source.get("DUPLEX_SESSION_MAX_SECONDS")
+    if raw is None or not str(raw).strip():
+        return MAX_SECONDS
+    text = str(raw).strip()
+    if not text.isdecimal():
+        raise ValueError("INVALID_SESSION_LIMIT")
+    value = int(text)
+    if not MIN_SECONDS <= value <= MAX_CONFIGURED_SECONDS:
+        raise ValueError("INVALID_SESSION_LIMIT")
+    return value
 
 
 def load_model():
@@ -42,11 +58,12 @@ def begin(raw):
 
 
 class Stream:
-    def __init__(self,epoch,recognizer):
+    def __init__(self,epoch,recognizer,max_seconds=None):
         self.epoch=epoch
         self.rec=recognizer
         self.seq=0
         self.closed=False
+        self.max_seconds=MAX_SECONDS if max_seconds is None else int(max_seconds)
         self.start=time.monotonic()
 
     def reply(self,kind,text=""):
@@ -70,7 +87,7 @@ class Stream:
             raise Fault("STT_LENGTH")
         if int.from_bytes(packet[:4],"big")!=self.seq+1:
             raise Fault("STT_SEQUENCE")
-        if self.seq>=MAX_SECONDS*5 or self.seq>5*(time.monotonic()-self.start)+15:
+        if self.seq>=self.max_seconds*5 or self.seq>5*(time.monotonic()-self.start)+15:
             raise Fault("STT_LIMIT")
         self.seq+=1
         if self.rec.AcceptWaveform(packet[4:]):

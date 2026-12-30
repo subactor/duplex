@@ -29,6 +29,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto;b
 #timing,#meter,#score,#focus{font-size:13px;font-variant-numeric:tabular-nums}
 #score{display:block;color:#264648}
 #transcript{min-height:64px;max-height:128px}
+#transcript[data-gap="1"]{border-left:4px solid #c7771a}
 @media(max-width:850px),(pointer:coarse){
 main{width:calc(100% - 20px);margin:12px auto}
 article{padding:14px}
