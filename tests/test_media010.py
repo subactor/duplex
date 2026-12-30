@@ -144,6 +144,11 @@ def test_speech_ws(monkeypatch):
                 assert not reply["execution_authority"] and not reply["verified"]
             ws.send_json({"schema":"subactor.duplex/stt-close/v1","epoch":17})
             assert ws.receive_json()["kind"]=="final"
+        with speech.LOCK:
+            with connect() as ws:
+                with pytest.raises(WebSocketDisconnect) as exc:
+                    ws.receive_json()
+                assert exc.value.code==1013
         with connect() as ws:
             ws.send_json(START)
             assert ws.receive_json()["kind"]=="ready"
@@ -158,7 +163,9 @@ def test_compose_profile():
 
 
 def check_profile(read):
+    from media.model import CATALOG_SHA256
     cfg=yaml.safe_load(read("compose.media.yaml"))
     jsonschema.Draft202012Validator(json.loads(read("verification/compose-spec.json"))).validate(cfg)
     assert cfg["services"]["studio"]["build"]["dockerfile"]=="Dockerfile.media"
+    assert cfg["services"]["studio"]["build"]["args"]["DUPLEX_VOSK_SHA256"]==f"${{DUPLEX_VOSK_SHA256:-{CATALOG_SHA256}}}"
     assert all(not x.get("devices") and not x.get("privileged") for x in cfg["services"].values())

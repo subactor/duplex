@@ -111,11 +111,11 @@ function speech(c){
         if(r.kind==="final")c.final=true
       }catch{stop("Niezgodna odpowiedź STT")}
     }
-    ws.onclose=()=>{
+    ws.onclose=e=>{
       clearTimeout(timer)
       if(!here(c)){no(Error("Zatrzymano"));return}
       if(!c.final&&!c.degraded){
-        no(Error("STT zajęte lub niedostępne"))
+        no(Error(e?.code===1013?"STT zajęte przez inną sesję":"STT zajęte lub niedostępne"))
         if(c.ready)audioFailure(c,"Połączenie z STT zakończone")
       }
     }
@@ -397,7 +397,8 @@ el("finish").onclick=finish
 el("stop").onclick=()=>stop()
 function clear(){
   stop();docToken++;docAbort?.abort()
-  for(const k of ["document","fields","readout","transcript","vision"])show(k,"—")
+  el("health").setAttribute?.("data-warning","0")
+  for(const k of ["document","fields","readout","transcript","vision","regions","stable","score","meter","timing","health","focus"])show(k,"—")
   el("file").value="";show("docstate","Wyczyszczono")
 }
 el("clear").onclick=clear

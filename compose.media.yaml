@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: Dockerfile.media
       args:
-        DUPLEX_VOSK_SHA256: "${DUPLEX_VOSK_SHA256:-}"
+        DUPLEX_VOSK_SHA256: "${DUPLEX_VOSK_SHA256:-c4cd16498ea544f446f9e9a55cbd602b71cfe5a2b6f2b0834d81e1b6fce15f0d}"
     environment:
       DUPLEX_MEDIA: "1"
     mem_limit: 2g

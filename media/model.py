@@ -9,9 +9,10 @@ import zipfile
 
 MODEL="vosk-model-small-pl-0.22"
 URL="https://alphacephei.com/vosk/models/"+MODEL+".zip"
-# Size and legacy transfer checksum from the upstream catalogue.
+# Size and checksums pinned from the upstream catalogue and verified local build.
 SIZE=52979372
 CATALOG_MD5="91cbbd6231320467da672be31827b6ac"
+CATALOG_SHA256="c4cd16498ea544f446f9e9a55cbd602b71cfe5a2b6f2b0834d81e1b6fce15f0d"
 
 
 def install():
@@ -23,7 +24,8 @@ def install():
         raise ValueError("Model archive differs from catalogue")
     pin=os.environ.get("DUPLEX_VOSK_SHA256","")
     tag=sha256(raw).hexdigest()
-    if pin and pin!=tag:
+    expected=pin or CATALOG_SHA256
+    if tag!=expected:
         raise ValueError("Model SHA-256 mismatch")
     root=Path("/opt/vosk/pl")
     root.mkdir(parents=True,exist_ok=False)

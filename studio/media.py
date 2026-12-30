@@ -92,7 +92,8 @@ def install(app,static):
             await ws.close(code=1008)
             return
         if not speech.LOCK.acquire(blocking=False):
-            await ws.close(code=1013)
+            await ws.accept(subprotocol="duplex.audio.v1")
+            await ws.close(code=1013,reason="STT_BUSY")
             return
         try:
             await ws.accept(subprotocol="duplex.audio.v1")
