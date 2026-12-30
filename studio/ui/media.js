@@ -75,7 +75,8 @@ function stop(message="Sesja zatrzymana"){
 }
 function speech(c){
   return new Promise((ok,no)=>{
-    const ws=c.socket=new WebSocket("ws://"+location.host+base+"speech","duplex.audio.v1")
+    const wsProto=location.protocol==="https:"?"wss://":"ws://"
+    const ws=c.socket=new WebSocket(wsProto+location.host+base+"speech","duplex.audio.v1")
     const timer=c.asrDeadline=setTimeout(()=>no(Error("Nie udało się otworzyć STT")),15000)
     ws.onopen=()=>ws.send(JSON.stringify({schema:"subactor.duplex/stt-open/v1",rate:16000,
         format:"s16le-mono",consent:true,epoch:c.id}))

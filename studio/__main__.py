@@ -111,25 +111,29 @@ def main():
         import uvicorn
 
         from duplex.core import Hub
+        from duplex.origin import OriginPolicy
 
         from .server import app_for
 
+        policy = OriginPolicy.from_env()
         root = Path(a.state)
         root.mkdir(exist_ok=True, parents=True)
         if root.resolve() != root.absolute():
             raise Fault("STATE_PATH")
+        uvicorn_kwargs = dict(
+            host="0.0.0.0" if a.container else "127.0.0.1",
+            port=a.port,
+            access_log=False,
+            proxy_headers=policy.proxy_headers,
+            ws_max_size=262144,
+        )
+        if policy.forwarded_allow_ips is not None:
+            uvicorn_kwargs["forwarded_allow_ips"] = policy.forwarded_allow_ips
         with (
             contextlib.closing(Hub(root / "history.db")) as h,
             contextlib.closing(Archive(root / "studio.db")) as arc,
         ):
-            uvicorn.run(
-                app_for(reg, arc, h),
-                host="0.0.0.0" if a.container else "127.0.0.1",
-                port=a.port,
-                access_log=False,
-                proxy_headers=False,
-                ws_max_size=262144,
-            )
+            uvicorn.run(app_for(reg, arc, h, origin_policy=policy), **uvicorn_kwargs)
         return
     source = read_doc(a.input)
     if a.cmd == "voice":
