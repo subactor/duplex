@@ -245,7 +245,8 @@
     "project/TICKETS.md",
     "project/ticket-*/**",
     ".governance/standard-adoption.json",
-    "config/artifact-registry.json"
+    "config/artifact-registry.json",
+    "MANIFEST.json"
   ],
   "repository": {
     "componentRoots": [],
