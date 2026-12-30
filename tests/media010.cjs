@@ -3,13 +3,13 @@ const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/st
 const src=k=>fs.readFileSync(__dirname+"/../studio/ui/"+k,"utf8")
 const html=src("media.html")
 const dom=Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(x=>[x[1],{value:"",checked:false,disabled:false,textContent:""}]))
-let stopped=0,devices=0,waiting,oldResponse,signal
+let stopped=0,devices=0,waiting,oldResponse,signal,lastConstraints
 const next=()=>new Promise(r=>setImmediate(r))
 const fakeStream={getTracks:()=>[{stop(){stopped++}}]}
 const window={addEventListener(){}}
 const env={AbortController,performance,window,setTimeout,clearTimeout,clearInterval,
     document:{getElementById:key=>dom[key]},
-    navigator:{mediaDevices:{getUserMedia:()=>new Promise(ok=>{devices++;waiting=ok})}},
+    navigator:{mediaDevices:{getUserMedia:c=>{lastConstraints=c;return new Promise(ok=>{devices++;waiting=ok})}}},
     fetch:async(url,options)=>{
       signal=options.signal
       assert.equal(options.headers["X-Duplex-Consent"],"once")
@@ -24,12 +24,31 @@ vm.runInContext(src("media.js"),env)
   await dom.real.onclick()
   assert.equal(devices,0)
   dom.camera.checked=true
+  dom.facing.value="environment"
   const p=dom.real.onclick()
   assert.equal(devices,1)
+  assert.equal(lastConstraints.video.facingMode.ideal,"environment")
+  assert.equal(lastConstraints.audio,false)
+  assert.equal(dom.facing.disabled,true)
+  assert.equal(dom.cameraDevice.disabled,true)
+  assert.equal(dom.micDevice.disabled,true)
   dom.stop.onclick()
   waiting(fakeStream);await p
   assert.equal(stopped,1)
   assert.equal(dom.camera.checked,false)
+  assert.equal(dom.facing.disabled,false)
+  assert.equal(dom.cameraDevice.disabled,false)
+  assert.equal(dom.micDevice.disabled,false)
+  dom.facing.value="user"
+  assert.equal(vm.runInContext("mediaConstraints(true,true).video.facingMode.ideal",env),"user")
+  assert.equal(vm.runInContext("mediaConstraints(true,true).audio",env),true)
+  dom.cameraDevice.value="cam-2";dom.micDevice.value="mic-2"
+  const explicit=vm.runInContext("mediaConstraints(true,true)",env)
+  assert.equal(explicit.video.deviceId.exact,"cam-2")
+  assert.equal(explicit.video.facingMode,undefined)
+  assert.equal(explicit.audio.deviceId.exact,"mic-2")
+  dom.cameraDevice.value="";dom.micDevice.value="";dom.facing.value=""
+  assert.equal(vm.runInContext("mediaConstraints(true,false).video.facingMode",env),undefined)
   dom.file.files=[{size:1024,type:"application/pdf"}];dom.page.value="1"
   const pending=dom.analyze.onclick()
   await next()
