@@ -50,3 +50,7 @@ docker compose -f compose.lab.yaml -f compose.media.yaml down
 ~~~
 
 [Interfejs i dalsza kwalifikacja](docs/0.11/LIVE.md) · [Raport](reports/RESULTS-011.md) · [Zmiany](CHANGELOG.md). Podstawowy plik compose.yaml uruchamia Studio z wyłączonymi mediami. Wcześniejsze instrukcje w START-010.md oraz docs/0.6–0.10 dokumentują wcześniejsze wersje.
+
+## Licencja
+
+Kod projektu: [Apache-2.0](LICENSE). Komponenty zewnętrzne i modele w obrazach zachowują własne licencje, na przykład Poppler jest na GPL.
