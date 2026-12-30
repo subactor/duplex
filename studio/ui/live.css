@@ -15,3 +15,4 @@ dl{display:grid;grid-template-columns:auto auto;gap:0;margin:13px 0}dt,dd{paddin
 dd{text-align:right;font-weight:650;margin:0;font-variant-numeric:tabular-nums}output{color:#086457;font-weight:600}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}summary{cursor:pointer;color:#166356}
 @media(max-width:840px){.layout{grid-template-columns:1fr}dd,dt{padding:4px 0}}
+@media(max-width:850px),(pointer:coarse){button,select,input{min-height:44px;min-width:44px}input[type=checkbox]{width:44px;height:44px;margin:0 6px 0 0;vertical-align:middle}}

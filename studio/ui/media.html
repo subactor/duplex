@@ -2,6 +2,7 @@
 <html lang="pl"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subactor Duplex • lokalny odczyt</title>
+<link rel="icon" type="image/svg+xml" href="/studio/icon.svg">
 <link rel="stylesheet" href="/studio/media.css">
 <main>
 <header><a href="/studio/live">← Test WebRTC</a><span>SUBACTOR DUPLEX &nbsp; / &nbsp; 0.11</span></header>
@@ -43,7 +44,7 @@
 <article>
 <h2>Odczyt jednej strony dokumentu</h2>
 <p>PDF, PNG lub JPEG do 6 MiB. Kontener otrzyma cały wskazany plik. Dla PDF odczyta jedną stronę. Użyj plików, do których masz prawo.</p>
-<div class="buttons"><input id="file" type="file" accept="image/png,image/jpeg,application/pdf"><label>Strona <input id="page" type="number" min="1" max="30" value="1"></label>
+<div class="buttons"><label>Plik <input id="file" type="file" accept="image/png,image/jpeg,application/pdf"></label><label>Strona <input id="page" type="number" min="1" max="30" value="1"></label>
 <button id="analyze">Prześlij i odczytaj</button><button id="pdf">Test PDF</button></div>
 <p id="docstate" role="status">Wynik wymaga sprawdzenia.</p>
 <pre id="fields">—</pre><details><summary>Odczytany tekst</summary><pre id="document">—</pre></details>

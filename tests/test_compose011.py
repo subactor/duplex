@@ -70,4 +70,6 @@ def test_suite_alt_ports(monkeypatch):
     cli.suite(report,studio_port=18945,vnc_port=16980)
     assert report["volume_readback"]=="PASS"
     assert overrides and "127.0.0.1:18945:8045" in overrides[0] and "127.0.0.1:16980:6080" in overrides[0]
+    assert all("subactor-duplex" not in o for o in overrides), "a check must not retag lab images"
+    assert f"image: {cli.PROJECT}-media:local" in overrides[0] and f"image: {cli.PROJECT}-desktop:local" in overrides[0]
     assert endpoints==["http://127.0.0.1:18945/studio/live/events"]
