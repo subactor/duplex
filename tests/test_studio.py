@@ -256,6 +256,10 @@ async def test_gui_and_api(reg):
             )
             assert "innerHTML" not in (await c.get("/studio/app.js")).text
             assert (await c.get("/studio/style.css")).status_code == 200
+            for path in ("/favicon.ico", "/studio/icon.svg"):
+                icon = await c.get(path)
+                assert icon.status_code == 200 and icon.headers["content-type"].startswith("image/svg+xml")
+            assert 'href="/studio/icon.svg"' in (await c.get("/")).text
             assert len((await c.get("/studio/index")).json()["flows"]) == 2
             assert (await c.get("/studio/graphs/portal")).json()["kind"] == "dependency"
             req = wire(make(reg))

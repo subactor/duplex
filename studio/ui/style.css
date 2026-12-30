@@ -8,3 +8,4 @@ pre{height:310px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;backg
 @media(max-width:770px){.layout{grid-template-columns:1fr}main{margin:22px auto}aside,section{padding:18px}pre{height:255px}.actions button{width:100%}}
 
 .mode a{color:inherit}
+@media(max-width:850px),(pointer:coarse){button,#tabs button,select,input{min-height:44px;min-width:44px}}

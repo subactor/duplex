@@ -24,7 +24,7 @@ registry-duplex = "duplex.__main__:main"
 packages=["duplex","duplex.licenses","studio","studio.ui"]
 [tool.setuptools.package-data]
 studio=["*.schema.json","pl-40000.md","live-profile.json"]
-"studio.ui"=["*.js","*.html","*.css"]
+"studio.ui"=["*.js","*.html","*.css","*.svg"]
 duplex=["projects.json","logs-event.schema.v1.json"]
 "duplex.licenses"=["*.txt"]
 [tool.pytest.ini_options]

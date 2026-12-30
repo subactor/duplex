@@ -62,6 +62,11 @@ def app_for(reg, archive, hub):
     async def style():
         return static("style.css", "text/css")
 
+    @app.get("/favicon.ico", include_in_schema=False)
+    @app.get("/studio/icon.svg", include_in_schema=False)
+    async def icon():
+        return static("icon.svg", "image/svg+xml")
+
     @app.get("/studio/index")
     async def index():
         return dict(reg.index(), history=archive.recent(reg))
