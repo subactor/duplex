@@ -389,6 +389,25 @@ function fillSelect(sel,items,fallbackLabel,defaultLabel){
   sel.replaceChildren(...opts)
   sel.value=items.some(d=>d.deviceId===prev)?prev:""
 }
+function hostSummary(){
+  if(typeof location==="undefined")return {host:"127.0.0.1",loopback:true,proto:"HTTP/WS"}
+  const host=location.host||"127.0.0.1"
+  const name=(location.hostname||"").toLowerCase()
+  const loopback=!name||name==="127.0.0.1"||name==="localhost"||name==="::1"||name==="[::1]"
+  const proto=location.protocol==="https:"?"HTTPS/WSS":"HTTP/WS"
+  return {host,loopback,proto}
+}
+function updatePrivacyNotice(){
+  const info=hostSummary()
+  const target=el("targetHost")
+  if(target)target.textContent=info.host
+  const notice=el("processingNotice")
+  if(notice){
+    notice.textContent=info.loopback
+      ? "Analiza na lokalnym serwerze ("+info.host+"). Bez usług zewnętrznych i bez zapisu surowych klatek, dźwięku ani dokumentów do Registry lub na dysk. Urządzenia są wyłączone do chwili wyboru."
+      : "Analiza na serwerze Duplex ("+info.host+", "+info.proto+"). Bez usług zewnętrznych i bez zapisu surowych klatek, dźwięku ani dokumentów do Registry lub na dysk. Urządzenia są wyłączone do chwili wyboru."
+  }
+}
 async function refreshDevices(){
   if(typeof navigator==="undefined"||!navigator.mediaDevices?.enumerateDevices)return
   const list=await navigator.mediaDevices.enumerateDevices()
@@ -484,7 +503,11 @@ async function start(demo,opts={}){
       if(video)inspect(c).catch(()=>{if(here(c))show("vision","Klatka niedostępna")})
       stats(c).catch(()=>{if(here(c))show("stats","Brak statystyk")})
     },400)
-    if(!c.degraded)setState(demo?"Próbka w pętli • mowa syntetyczna i karta PDF":"Aktywna sesja lokalna • wyniki do ręcznego sprawdzenia")
+    if(!c.degraded){
+      const info=hostSummary()
+      const hostLabel=info.loopback?"lokalna":info.host
+      setState(demo?"Próbka w pętli • mowa syntetyczna i karta PDF":"Aktywna sesja ("+hostLabel+") • wyniki do ręcznego sprawdzenia")
+    }
   }catch(e){if(here(c))stop("Przerwano • "+e.message)}
 }
 el("analyze").onclick=()=>documentInput(false)
@@ -522,5 +545,6 @@ if(typeof window!=="undefined"){
 if(typeof document!=="undefined"){
   document.addEventListener?.("visibilitychange",()=>{if(document.hidden&&active)suspendSession("Karta uśpiona — zwolniono kamerę i mikrofon. Po powrocie kliknij Wznów sesję.",{markGap:active.mic})})
 }
+updatePrivacyNotice()
 refreshDevices().catch(()=>{})
 if(typeof navigator!=="undefined")navigator.mediaDevices?.addEventListener?.("devicechange",()=>refreshDevices().catch(()=>{}))

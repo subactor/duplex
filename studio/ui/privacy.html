@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subactor Duplex • prywatność, retencja i zgody</title>
+<link rel="icon" type="image/svg+xml" href="/studio/icon.svg">
+<link rel="stylesheet" href="/studio/media.css">
+<main>
+<header><a href="/studio/media">← Panel mediów</a><span>SUBACTOR DUPLEX &nbsp; / &nbsp; 0.11</span></header>
+<h1>Prywatność, retencja i zgody</h1>
+<p>Opis odpowiada rzeczywistemu przepływowi danych w kodzie serwera Duplex. Nie zastępuje oceny prawnej administratora wdrożenia.</p>
+
+<section class="layout">
+<article>
+<h2>Co trafia na serwer i jak długo jest trzymane</h2>
+<p><strong>Klatki kamery (<code>image/jpeg</code>):</strong> przesyłane wyłącznie po włączeniu kamery oraz OCR lub detekcji sylwetek; przetwarzane w pamięci RAM na czas jednego żądania <code>POST /studio/media/analyze</code>, bez zapisu na dysk i bez zapisu do Registry.</p>
+<p><strong>Mowa z mikrofonu (PCM S16LE, 16 kHz):</strong> przesyłana przez WebSocket <code>/studio/media/speech</code> do lokalnego modelu Vosk PL działającego w kontenerze; brak zapisu plików audio na dysku. Transkrypcja żyje wyłącznie w pamięci karty przeglądarki do wyczyszczenia lub zamknięcia strony.</p>
+<p><strong>Dokumenty (PDF, PNG, JPEG do 6 MiB):</strong> cały wskazany plik jest wysyłany do <code>POST /studio/media/analyze</code> i odczytywany w pamięci RAM (dla PDF jedna wybrana strona). Plik nie jest archiwizowany na dysku ani w Registry.</p>
+<p><strong>Usługi zewnętrzne:</strong> wyłączone (<code>external_services: false</code>). OCR (Tesseract), Poppler i STT (Vosk PL) działają wewnątrz kontenera serwera Duplex.</p>
+</article>
+
+<article>
+<h2>Logi, bazy SQLite i czas trwania sesji</h2>
+<p><strong>Logi HTTP:</strong> serwer uruchamia się z <code>access_log=False</code> — treść dokumentów, obrazów i transkrypcji nie jest zapisywana w logach dostępu.</p>
+<p><strong>Bazy SQLite (<code>history.db</code>, <code>studio.db</code>):</strong> nie są używane przez panel <code>/studio/media</code>. Służą wyłącznie do jawnych operacji Registry, Studio i Live; bufor obserwacji Live ma twardy limit <code>4096</code> wpisów.</p>
+<p><strong>Limit i zwalnianie urządzeń:</strong> domyślny czas jednej sesji mowy wynosi <code>300 s</code> (konfigurowalny w zakresie <code>30–3600 s</code> przez <code>DUPLEX_SESSION_MAX_SECONDS</code>). Uśpienie karty (<code>visibilitychange</code> / <code>freeze</code>), utrata sieci (<code>offline</code>) i przycisk „Zatrzymaj” natychmiast zwalniają kamerę i mikrofon.</p>
+<p><strong>Wersja maszynowa:</strong> <a href="/studio/privacy.json">/studio/privacy.json</a>.</p>
+</article>
+</section>
+
+<article>
+<h2>Zgody na nagrywanie osób trzecich</h2>
+<p><strong>Status przeglądu właściciela:</strong> <code>PENDING_OWNER_REVIEW</code> — poniższa lista jest szkicem operacyjnym do zatwierdzenia prawnego przez osobę odpowiedzialną za wdrożenie (<code>DUPLEX-014</code>).</p>
+<p>Przed włączeniem kamery lub mikrofonu operator powinien potwierdzić, że:</p>
+<p>1. Wszystkie osoby widoczne w kadrze lub słyszalne w zasięgu mikrofonu zostały poinformowane o adresie serwera Duplex, celu przetwarzania oraz o tym, że obraz i mowa są analizowane wyłącznie w pamięci RAM.</p>
+<p>2. Osoby te wyraziły wyraźną, dobrowolną zgodę na przetwarzanie obrazu lub mowy (i mogą ją w każdej chwili cofnąć przez „Zatrzymaj”).</p>
+<p>3. Przesyłane dokumenty nie naruszają praw osób trzecich, tajemnicy przedsiębiorstwa ani zasad retencji obowiązujących w organizacji.</p>
+</article>
+</main></html>
