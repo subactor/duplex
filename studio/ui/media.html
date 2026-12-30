@@ -22,6 +22,25 @@
 <label><input id="ocr" type="checkbox"> OCR stabilnego obrazu</label>
 <label><input id="hog" type="checkbox"> Szacuj sylwetki</label>
 </div>
+<div class="devices">
+<label for="facing">Kierunek kamery
+<select id="facing" aria-label="Kierunek kamery">
+<option value="environment">Tylna (dokumenty)</option>
+<option value="user">Przednia</option>
+<option value="">Domyślna</option>
+</select>
+</label>
+<label for="cameraDevice">Kamera
+<select id="cameraDevice" aria-label="Wybierz kamerę">
+<option value="">Automatyczna</option>
+</select>
+</label>
+<label for="micDevice">Mikrofon
+<select id="micDevice" aria-label="Wybierz mikrofon">
+<option value="">Automatyczny</option>
+</select>
+</label>
+</div>
 <small>Włączaj urządzenia tylko przy zgodzie osób w zasięgu. Sesja ma limit pięciu minut. Odczyt dociera do lokalnego kontenera przez 127.0.0.1.</small>
 <div class="buttons"><button id="real">Włącz wybrane</button><button id="lab">Uruchom próbkę</button><button id="pause" hidden>Wstrzymaj obraz próbki</button><button id="stop" disabled>Zatrzymaj</button></div>
 <p id="status" role="status">Próbka działa bez urządzeń. W noVNC kamera i mikrofon komputera pozostają poza pulpitem.</p>
@@ -44,7 +63,7 @@
 <article>
 <h2>Odczyt jednej strony dokumentu</h2>
 <p>PDF, PNG lub JPEG do 6 MiB. Kontener otrzyma cały wskazany plik. Dla PDF odczyta jedną stronę. Użyj plików, do których masz prawo.</p>
-<div class="buttons"><label>Plik <input id="file" type="file" accept="image/png,image/jpeg,application/pdf"></label><label>Strona <input id="page" type="number" min="1" max="30" value="1"></label>
+<div class="buttons"><label for="file">Plik <input id="file" type="file" accept="image/png,image/jpeg,application/pdf"></label><label for="page">Strona <input id="page" type="number" min="1" max="30" value="1"></label>
 <button id="analyze">Prześlij i odczytaj</button><button id="pdf">Test PDF</button></div>
 <p id="docstate" role="status">Wynik wymaga sprawdzenia.</p>
 <pre id="fields">—</pre><details><summary>Odczytany tekst</summary><pre id="document">—</pre></details>

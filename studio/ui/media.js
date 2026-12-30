@@ -67,7 +67,7 @@ function stop(message="Sesja zatrzymana"){
   c.audio?.close().catch(()=>{})
   el("screen").srcObject=null;el("screen").hidden=false
   el("real").disabled=el("lab").disabled=false;el("stop").disabled=true
-  for(const k of ["camera","mic","ocr","hog"]){el(k).disabled=false;el(k).checked=false}
+  for(const k of ["camera","mic","ocr","hog","facing","cameraDevice","micDevice"]){const node=el(k);if(node){node.disabled=false;if(["camera","mic","ocr","hog"].includes(k))node.checked=false}}
   show("stats","WebRTC wyłączone")
   show("vision","—");show("regions","—");show("readout","—");show("asr","Zatrzymana")
   show("transcript","—")
@@ -317,6 +317,39 @@ async function stats(c){
     }
   }finally{c.counting=false}
 }
+function mediaConstraints(video,audio){
+  let v=false
+  if(video){
+    const camId=el("cameraDevice")?.value||""
+    const facing=el("facing")?.value||""
+    v={width:{ideal:1280},height:{ideal:720}}
+    if(camId)v.deviceId={exact:camId}
+    else if(facing==="environment"||facing==="user")v.facingMode={ideal:facing}
+  }
+  let a=false
+  if(audio){
+    const micId=el("micDevice")?.value||""
+    a=micId?{deviceId:{exact:micId}}:true
+  }
+  return {video:v,audio:a}
+}
+function fillSelect(sel,items,fallbackLabel,defaultLabel){
+  if(!sel||typeof document.createElement!=="function"||typeof sel.replaceChildren!=="function")return
+  const prev=sel.value||""
+  const opts=[]
+  const add=(value,label)=>{const o=document.createElement("option");o.value=value;o.textContent=label;opts.push(o)}
+  add("",defaultLabel)
+  items.forEach((d,i)=>add(d.deviceId||"",d.label||`${fallbackLabel} ${i+1}`))
+  sel.replaceChildren(...opts)
+  sel.value=items.some(d=>d.deviceId===prev)?prev:""
+}
+async function refreshDevices(){
+  if(typeof navigator==="undefined"||!navigator.mediaDevices?.enumerateDevices)return
+  const list=await navigator.mediaDevices.enumerateDevices()
+  if(!Array.isArray(list))return
+  fillSelect(el("cameraDevice"),list.filter(d=>d.kind==="videoinput"),"Kamera","Automatyczna")
+  fillSelect(el("micDevice"),list.filter(d=>d.kind==="audioinput"),"Mikrofon","Automatyczny")
+}
 async function start(demo){
   if(active)return
   const video=demo||el("camera").checked,audio=demo||el("mic").checked
@@ -325,7 +358,7 @@ async function start(demo){
     mic:audio,pcmAt:performance.now(),frame:0,good:0,stale:false,
     sttSeries:[],ocrSeries:[],sent:new Map(),peers:[],text:"",seq:0,ack:0,view:0,nextOCR:0,lastFrame:performance.now(),ocrAt:0,hogAt:0}
   el("real").disabled=el("lab").disabled=true;el("stop").disabled=false
-  for(const k of ["camera","mic","ocr","hog"])el(k).disabled=true
+  for(const k of ["camera","mic","ocr","hog","facing","cameraDevice","micDevice"]){const node=el(k);if(node)node.disabled=true}
   el("screen").hidden=!video;el("pause").hidden=!demo
   c.limit=setTimeout(()=>{if(here(c))stop("Minęło pięć minut")},300000)
   setState(demo?"Ładowanie próbki…":"Oczekiwanie na zgodę urządzenia…")
@@ -334,9 +367,10 @@ async function start(demo){
     if(!here(c))return
     if(demo)await fixture(c)
     else{
-      const stream=await navigator.mediaDevices.getUserMedia({video:video?{width:{ideal:1280},height:{ideal:720}}:false,audio})
+      const stream=await navigator.mediaDevices.getUserMedia(mediaConstraints(video,audio))
       if(!here(c)){stream.getTracks().forEach(t=>t.stop());return}
       c.src=stream
+      refreshDevices().catch(()=>{})
       for(const t of stream.getTracks())t.onended=()=>{if(!here(c))return;if(t.kind==="audio"){if(!c.closing&&!c.flushing)audioFailure(c,"Utracono mikrofon")}else stop("Utracono kamerę")}
     }
     if(!here(c))return
@@ -405,3 +439,5 @@ function clear(){
 }
 el("clear").onclick=clear
 window.addEventListener("pagehide",clear)
+refreshDevices().catch(()=>{})
+if(typeof navigator!=="undefined")navigator.mediaDevices?.addEventListener?.("devicechange",()=>refreshDevices().catch(()=>{}))
