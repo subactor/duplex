@@ -4,6 +4,7 @@ import argparse
 
 import uvicorn
 
+from . import format_version
 from .api import create
 from .core import Hub
 from .models import LocalSelector, Review
@@ -13,6 +14,7 @@ from .registry import Catalog
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("-V", "--version", action="version", version=format_version(p.prog))
     p.add_argument("--db", default="registry-v03.sqlite3")
     p.add_argument("--port", type=int, default=8018)
     p.add_argument("--grpc-port", type=int, default=50158)
