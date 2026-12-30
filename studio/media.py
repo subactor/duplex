@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse, Response
 from starlette.requests import ClientDisconnect
 
 from duplex.contract import Fault, parse
+from duplex.origin import OriginPolicy
 from . import documents, speech
 
 
@@ -15,10 +16,9 @@ def denied(code,status):
     return JSONResponse({"code":code,"verified":False,"execution_authority":False},status)
 
 
-def local(headers):
-    host=headers.get("host","")
-    return (host.split(":")[0] in ("localhost","127.0.0.1")
-            and headers.get("origin")=="http://"+host)
+def local(headers, *, scheme="http", client_host=None, policy=None):
+    active = policy or OriginPolicy.from_env()
+    return active.origin_allowed(headers, scheme, client_host, require_origin=True)
 
 
 async def upload(req,limit):
@@ -30,7 +30,7 @@ async def upload(req,limit):
     return bytes(result)
 
 
-def install(app,static):
+def install(app,static,policy=None):
     admission=asyncio.Semaphore(2)
 
     @app.get("/studio/media")
@@ -66,7 +66,8 @@ def install(app,static):
     @app.post("/studio/media/analyze")
     async def analyze(request:Request,page:int=1):
         h=request.headers
-        if not local(h) or h.get("x-duplex-input") not in ("document","camera","silhouettes"):
+        client_host=request.client.host if request.client else None
+        if not local(h,scheme=request.url.scheme,client_host=client_host,policy=policy) or h.get("x-duplex-input") not in ("document","camera","silhouettes"):
             return denied("LOCAL_INPUT_REQUIRED",403)
         if h.get("x-duplex-consent")!="once":
             return denied("NO_CONSENT",403)
@@ -91,7 +92,8 @@ def install(app,static):
 
     @app.websocket("/studio/media/speech")
     async def speech_ws(ws:WebSocket):
-        if not local(ws.headers) or ws.headers.get("sec-websocket-protocol")!="duplex.audio.v1":
+        client_host=ws.client.host if ws.client else None
+        if not local(ws.headers,scheme=ws.url.scheme,client_host=client_host,policy=policy) or ws.headers.get("sec-websocket-protocol")!="duplex.audio.v1":
             await ws.close(code=1008)
             return
         if not speech.LOCK.acquire(blocking=False):

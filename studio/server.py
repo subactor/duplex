@@ -1,7 +1,6 @@
 """One local UI/API with an in-process read-only graph compiler. No external connectors."""
 
 import os
-import re
 from importlib.resources import files
 
 from fastapi import Request
@@ -9,12 +8,14 @@ from fastapi.responses import JSONResponse, Response
 
 from duplex.api import create, read
 from duplex.contract import Fault
+from duplex.origin import OriginPolicy
 
 from .flow import Brief, Build, Intent, compare, interpret, preview, propose
 
 
-def app_for(reg, archive, hub):
-    app = create(hub)
+def app_for(reg, archive, hub, origin_policy=None):
+    policy = origin_policy or OriginPolicy.from_env()
+    app = create(hub, origin_policy=policy)
     media = os.environ.get("DUPLEX_MEDIA")=="1"
 
     @app.middleware("http")
@@ -34,12 +35,11 @@ def app_for(reg, archive, hub):
                 "default-src 'self'; connect-src 'self'; form-action 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'"
             )
             if media and request.url.path=="/studio/media":
-                host = request.headers.get("host", "")
-                match = re.fullmatch(r"(?:127\.0\.0\.1|localhost)(?::([1-9][0-9]{0,4}))?", host)
-                port = match.group(1) if match and match.group(1) and int(match.group(1)) <= 65535 else "8045"
-                ws_origins = f"ws://127.0.0.1:{port} ws://localhost:{port}"
+                client_host = request.client.host if request.client else None
+                ws_origins = policy.ws_connect_sources(request.headers, request.url.scheme, client_host)
+                connect_src = f"connect-src 'self' {ws_origins}" if ws_origins else "connect-src 'self'"
                 resp.headers["Content-Security-Policy"] = (
-                    resp.headers["Content-Security-Policy"].replace("connect-src 'self'", f"connect-src 'self' {ws_origins}")
+                    resp.headers["Content-Security-Policy"].replace("connect-src 'self'", connect_src)
                     + "; media-src 'self' blob:; worker-src 'self'"
                 )
         return resp
@@ -143,5 +143,5 @@ def app_for(reg, archive, hub):
     install_live(app, reg, hub, static)
     if media:
         from .media import install as install_media
-        install_media(app, static)
+        install_media(app, static, policy=policy)
     return app

@@ -10,6 +10,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import rpc
 from .contract import LIMIT, Fault, digest, encode, parse
 from .core import problem, stream
+from .origin import OriginPolicy
 
 
 def make_mcp(hub):
@@ -45,7 +46,8 @@ async def read(req):
     return parse(bytes(buf))
 
 
-def create(hub, rpc_port=None, bridge=None, vault=None):
+def create(hub, rpc_port=None, bridge=None, vault=None, origin_policy=None):
+    policy = origin_policy or OriginPolicy.from_env()
     mcp = make_mcp(hub)
     sub = mcp.streamable_http_app()
 
@@ -62,13 +64,14 @@ def create(hub, rpc_port=None, bridge=None, vault=None):
             yield
 
     app = FastAPI(title="Registry Duplex • local lab", version="0.11.0", lifespan=lifetime)
-    app.add_middleware(
-        TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
-    )
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(policy.trusted_hosts))
 
     @app.middleware("http")
     async def local_only(req, call_next):
-        if req.headers.get("origin") and req.headers["origin"] != "http://" + req.headers["host"]:
+        client_host = req.client.host if req.client else None
+        if req.headers.get("origin") and not policy.origin_allowed(
+            req.headers, req.url.scheme, client_host
+        ):
             return JSONResponse({"code": "ORIGIN_DENIED"}, status_code=403)
         return await call_next(req)
 
@@ -191,9 +194,9 @@ def create(hub, rpc_port=None, bridge=None, vault=None):
 
     @app.websocket("/v1/ws")
     async def ws(socket: WebSocket):
-        if (
-            socket.headers.get("origin")
-            and socket.headers["origin"] != "http://" + socket.headers["host"]
+        client_host = socket.client.host if socket.client else None
+        if socket.headers.get("origin") and not policy.origin_allowed(
+            socket.headers, socket.url.scheme, client_host
         ):
             await socket.close(code=1008)
             return
