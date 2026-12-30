@@ -5,6 +5,7 @@ from pathlib import Path
 
 from fastapi import Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import JSONResponse, Response
+from starlette.requests import ClientDisconnect
 
 from duplex.contract import Fault, parse
 from . import documents, speech
@@ -83,6 +84,8 @@ def install(app,static):
                 return await asyncio.to_thread(documents.analyze,raw,kind,page,wait=0 if frame else 2)
         except documents.DocumentError as e:
             return denied(str(e),{"BUSY":429,"SIZE":413,"TIMEOUT":504,"ENGINE_UNAVAILABLE":503}.get(str(e),422))
+        except ClientDisconnect:
+            return denied("CLIENT_DISCONNECTED",400)
         except asyncio.TimeoutError:
             return denied("INPUT_TIMEOUT",408)
 

@@ -184,8 +184,9 @@ function finish(){
 }
 function completeSpeech(c){
   closeMic(c)
+  if(!c.socket||c.socket.readyState!==1){audioFailure(c,"Brak połączenia STT");return}
   c.asrDeadline=setTimeout(()=>{if(here(c)&&!c.final)audioFailure(c,"Brak końcowej odpowiedzi STT")},8000)
-  try{if(c.socket.readyState===1)c.socket.send(JSON.stringify({schema:"subactor.duplex/stt-close/v1",epoch:c.id}))}catch{audioFailure(c,"Błąd zamknięcia STT")}
+  try{c.socket.send(JSON.stringify({schema:"subactor.duplex/stt-close/v1",epoch:c.id}))}catch{audioFailure(c,"Błąd zamknięcia STT")}
 }
 async function negotiate(a,b){
   if(a.iceGatheringState!=="complete")await new Promise((ok,no)=>{

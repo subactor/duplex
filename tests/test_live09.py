@@ -9,7 +9,7 @@ from duplex.contract import Fault, encode, digest
 from duplex.core import Hub
 from studio.archive import Archive
 from studio.registry import Registry
-from studio.live import Journal, PIN, ZERO, SHAPE, check, profile
+from studio.live import Journal, PIN, ZERO, SHAPE, profile
 from studio.server import app_for
 
 

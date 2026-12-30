@@ -245,7 +245,7 @@ def create(hub, rpc_port=None, bridge=None, vault=None):
         try:
             result = await hub.wait(ack["conversation_id"], ack["message_id"])
         except TimeoutError:
-            raise HTTPException(504, "Use events cursor; do not change message_id")
+            raise HTTPException(504, "Use events cursor; do not change message_id") from None
         if result["type"] == "error":
             raise HTTPException(503, result["code"])
         meta = {

@@ -1,8 +1,6 @@
-import asyncio
 import contextlib
 import io
 import json
-import os
 from pathlib import Path
 import shutil
 import pytest
@@ -15,7 +13,7 @@ from duplex.core import Hub
 from studio.archive import Archive
 from studio.registry import Registry
 from studio.server import app_for
-from studio import documents, speech, media
+from studio import documents, speech
 
 ROOT=Path(__file__).resolve().parents[1]
 ORIGIN="http://127.0.0.1:8045"
@@ -118,6 +116,19 @@ async def test_media_http(monkeypatch):
                 assert (await c.post(url,headers={**h,key:val},content=b"x")).status_code==code
             monkeypatch.setattr(documents,"MAX_FILE",10)
             assert (await c.post(url,headers=h,content=b"12345678901")).status_code==413
+            monkeypatch.setattr(documents,"MAX_FILE",6*1024*1024)
+            from starlette.requests import ClientDisconnect
+            from studio import media as media_mod
+            async def disconnect(_req,_limit):
+                raise ClientDisconnect()
+            orig_upload=media_mod.upload
+            monkeypatch.setattr(media_mod,"upload",disconnect)
+            res=await c.post(url,headers=h,content=b"x")
+            assert res.status_code==400
+            body=res.json()
+            assert body["code"]=="CLIENT_DISCONNECTED" and body["verified"] is False and body["execution_authority"] is False
+            monkeypatch.setattr(media_mod,"upload",orig_upload)
+            assert (await c.post(url,headers=h,content=b"bad")).status_code==422
             assert hub.depth==0 and arc.recent(reg)==[]
 
 
