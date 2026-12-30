@@ -73,18 +73,22 @@ def suite(report,studio_port=8045,vnc_port=6080):
     alt=(studio_port,vnc_port)!=(8045,6080)
     with contextlib.ExitStack() as stack:
         lab=list(LAB)
+        # Own image names, so a check never retags the images of the running lab.
+        images=[f"{PROJECT}-media:local",f"{PROJECT}-desktop:local"]
+        text=f"services:\n  studio:\n    image: {images[0]}\n"
         if alt:
-            override=stack.enter_context(tempfile.NamedTemporaryFile("w",suffix=".yaml",delete=False,encoding="utf-8"))
-            override.write(
-                "services:\n  studio:\n    ports: !override\n"
+            text+=(
+                "    ports: !override\n"
                 f'      - "127.0.0.1:{studio_port}:8045"\n'
                 f'      - "127.0.0.1:{vnc_port}:6080"\n'
             )
-            override.flush()
-            override.close()
-            override_path=Path(override.name)
-            stack.callback(override_path.unlink,missing_ok=True)
-            lab+=["-f",str(override_path)]
+        text+=f"  desktop:\n    image: {images[1]}\n"
+        override=stack.enter_context(tempfile.NamedTemporaryFile("w",suffix=".yaml",delete=False,encoding="utf-8"))
+        override.write(text)
+        override.close()
+        override_path=Path(override.name)
+        stack.callback(override_path.unlink,missing_ok=True)
+        lab+=["-f",str(override_path)]
         run(DOCKER+["version"])
         run(lab+["config","-q"])
         tests=DOCKER+["-f","compose.tests.yaml"]
@@ -126,6 +130,8 @@ def suite(report,studio_port=8045,vnc_port=6080):
             # The random lab project is unique to this invocation. Keep its audit volume.
             print("Volume retained for inspection:",PROJECT+"_studio_state")
             run(lab+["down"],timeout=120)
+        # Reached only after success. A failed run keeps its images for diagnosis.
+        run(["docker","image","rm",*images,PROJECT+"-tests"],timeout=120)
 
 
 def main():

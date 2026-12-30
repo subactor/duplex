@@ -8,3 +8,4 @@ strong{display:block;color:#154944;font-variant-numeric:tabular-nums;overflow-wr
 button{color:white;background:#115f54;font:inherit;font-weight:600;padding:11px 18px;border:0;border-radius:8px;cursor:pointer}
 button:disabled{background:#d6e1de;color:#425553;cursor:default}.buttons{justify-content:start;margin:12px 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#dfece7;padding:14px;border-radius:10px}input{accent-color:#196655}
+@media(max-width:850px),(pointer:coarse){button,select,input{min-height:44px;min-width:44px}input[type=checkbox]{width:44px;height:44px;margin:0 6px 0 0;vertical-align:middle}}
