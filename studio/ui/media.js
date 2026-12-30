@@ -4,7 +4,28 @@ const show=(id,text)=>{el(id).textContent=text}
 const setState=t=>show("status",t)
 const here=c=>active===c
 const base="/studio/media/"
-let active=null, generation=0, docToken=0, docAbort=null
+const SPEECH_GAP="[przerwa — możliwa utrata fragmentu mowy]"
+let active=null, generation=0, docToken=0, docAbort=null, resumeConfig=null
+function markTranscriptGap(text){
+  const t=(text||"").trim()
+  if(!t)return ""
+  return t.endsWith(SPEECH_GAP)?t:t+"\n"+SPEECH_GAP
+}
+function captureResume(c,{markGap=false}={}){
+  const priorTranscript=markGap?markTranscriptGap(c.text):(c.text||"")
+  resumeConfig={
+    demo:Boolean(c.demo),video:Boolean(c.video),mic:Boolean(c.mic),
+    ocr:Boolean(c.ocr),hog:Boolean(c.hog),
+    facing:el("facing")?.value||"",
+    cameraDevice:el("cameraDevice")?.value||"",
+    micDevice:el("micDevice")?.value||"",
+    priorTranscript,
+    hasGap:Boolean(markGap),
+  }
+  const btn=el("resume")
+  if(btn){btn.hidden=false;btn.disabled=false}
+  return resumeConfig
+}
 async function sample(name,signal){
   const res=await fetch(base+"sample/"+name,{signal,cache:"no-store"})
   if(!res.ok)throw Error("Brak próbki")
@@ -47,7 +68,7 @@ function closeMic(c){
   if(c.voice)try{c.voice.stop()}catch{}
   c.closing=true;el("finish").disabled=true
 }
-function stop(message="Sesja zatrzymana"){
+function stop(message="Sesja zatrzymana",opts={}){
   const c=active
   if(!c)return
   active=null
@@ -70,7 +91,20 @@ function stop(message="Sesja zatrzymana"){
   for(const k of ["camera","mic","ocr","hog","facing","cameraDevice","micDevice"]){const node=el(k);if(node){node.disabled=false;if(["camera","mic","ocr","hog"].includes(k))node.checked=false}}
   show("stats","WebRTC wyłączone")
   show("vision","—");show("regions","—");show("readout","—");show("asr","Zatrzymana")
-  show("transcript","—")
+  if(opts.keepResume){
+    if(opts.preservedTranscript){
+      show("transcript",opts.preservedTranscript)
+      el("transcript")?.setAttribute?.("data-gap",opts.hasGap?"1":"0")
+    }else{
+      show("transcript","—")
+      el("transcript")?.setAttribute?.("data-gap",opts.hasGap?"1":"0")
+    }
+  }else{
+    resumeConfig=null
+    const btn=el("resume");if(btn){btn.hidden=true;btn.disabled=false}
+    show("transcript","—")
+    el("transcript")?.setAttribute?.("data-gap","0")
+  }
   setState(message)
 }
 function speech(c){
@@ -124,16 +158,28 @@ function speech(c){
 }
 function audioFailure(c,message){
   if(!here(c)||c.degraded)return
-  if(!c.video||c.demo){stop(message);return}
+  const saved=captureResume(c,{markGap:true})
+  if(!c.video||c.demo){
+    stop(message,{keepResume:true,preservedTranscript:saved.priorTranscript,hasGap:true})
+    show("asr",message+" · możliwa utrata fragmentu mowy — użyj Wznów sesję")
+    return
+  }
   c.degraded=true
   clearTimeout(c.flushDeadline);clearTimeout(c.drainDeadline);clearTimeout(c.asrDeadline)
   closeMic(c)
   if(c.socket&&c.socket.readyState<2)c.socket.close()
   if(c.remoteAudio)c.remoteAudio.srcObject=null
   c.audio?.close().catch(()=>{})
-  c.sent.clear();c.text=""
-  show("transcript","—");show("meter","—");show("score","—")
-  show("asr",message+" · wynik nieznany. Aby wznowić mowę, rozpocznij nową sesję.")
+  c.sent.clear();c.text=saved.priorTranscript
+  if(saved.priorTranscript){
+    show("transcript",saved.priorTranscript)
+    el("transcript")?.setAttribute?.("data-gap","1")
+  }else{
+    show("transcript","—")
+    el("transcript")?.setAttribute?.("data-gap","1")
+  }
+  show("meter","—");show("score","—")
+  show("asr",message+" · możliwa utrata fragmentu mowy — użyj Wznów sesję")
   setState("Kamera pozostaje aktywna · mikrofon wyłączony")
 }
 async function audioIn(c,track){
@@ -350,17 +396,42 @@ async function refreshDevices(){
   fillSelect(el("cameraDevice"),list.filter(d=>d.kind==="videoinput"),"Kamera","Automatyczna")
   fillSelect(el("micDevice"),list.filter(d=>d.kind==="audioinput"),"Mikrofon","Automatyczny")
 }
-async function start(demo){
+function suspendSession(reason,{markGap=true,offline=false}={}){
+  if(!active)return
+  const saved=captureResume(active,{markGap:Boolean(markGap&&active.mic)})
+  stop(reason,{keepResume:true,preservedTranscript:saved.priorTranscript,hasGap:saved.hasGap})
+  if(saved.hasGap){
+    el("transcript")?.setAttribute?.("data-gap","1")
+    show("asr","Przerwa — możliwa utrata fragmentu mowy. Użyj Wznów sesję.")
+  }
+  if(offline&&el("resume"))el("resume").disabled=true
+}
+function resumeSession(){
+  if(!resumeConfig)return
+  const cfg={...resumeConfig}
+  if(active)stop("Wznawianie sesji…",{keepResume:true,preservedTranscript:cfg.priorTranscript,hasGap:cfg.hasGap})
+  for(const k of ["camera","mic","ocr","hog"]){const node=el(k);if(node)node.checked=Boolean(cfg[k==="camera"?"video":k])}
+  for(const k of ["facing","cameraDevice","micDevice"]){const node=el(k);if(node)node.value=cfg[k]||""}
+  const btn=el("resume");if(btn){btn.hidden=true;btn.disabled=false}
+  return start(cfg.demo,{priorTranscript:cfg.priorTranscript,hasGap:cfg.hasGap})
+}
+async function start(demo,opts={}){
   if(active)return
   const video=demo||el("camera").checked,audio=demo||el("mic").checked
   if(!video&&!audio){setState("Wybierz kamerę lub mikrofon.");return}
+  const priorTranscript=opts.priorTranscript||""
   const c=active={id:++generation,abort:new AbortController(),demo,video,ocr:demo||el("ocr").checked,hog:demo||el("hog").checked,
     mic:audio,pcmAt:performance.now(),frame:0,good:0,stale:false,
-    sttSeries:[],ocrSeries:[],sent:new Map(),peers:[],text:"",seq:0,ack:0,view:0,nextOCR:0,lastFrame:performance.now(),ocrAt:0,hogAt:0}
+    sttSeries:[],ocrSeries:[],sent:new Map(),peers:[],text:priorTranscript,seq:0,ack:0,view:0,nextOCR:0,lastFrame:performance.now(),ocrAt:0,hogAt:0}
   el("real").disabled=el("lab").disabled=true;el("stop").disabled=false
+  const btn=el("resume");if(btn){btn.hidden=true;btn.disabled=false}
+  if(priorTranscript){
+    show("transcript",priorTranscript)
+    el("transcript")?.setAttribute?.("data-gap",opts.hasGap?"1":"0")
+  }
   for(const k of ["camera","mic","ocr","hog","facing","cameraDevice","micDevice"]){const node=el(k);if(node)node.disabled=true}
   el("screen").hidden=!video;el("pause").hidden=!demo
-  c.limit=setTimeout(()=>{if(here(c))stop("Minęło pięć minut")},300000)
+  c.limit=setTimeout(()=>{if(here(c))suspendSession("Osiągnięto limit czasu sesji — kliknij Wznów sesję, aby kontynuować.",{markGap:c.mic})},300000)
   setState(demo?"Ładowanie próbki…":"Oczekiwanie na zgodę urządzenia…")
   try{
     if(audio){c.audio=new AudioContext();await c.audio.resume()}
@@ -431,13 +502,25 @@ el("pause").onclick=()=>{
 }
 el("finish").onclick=finish
 el("stop").onclick=()=>stop()
+if(el("resume"))el("resume").onclick=()=>resumeSession()
 function clear(){
   stop();docToken++;docAbort?.abort()
+  resumeConfig=null
+  const btn=el("resume");if(btn){btn.hidden=true;btn.disabled=false}
   el("health").setAttribute?.("data-warning","0")
+  el("transcript")?.setAttribute?.("data-gap","0")
   for(const k of ["document","fields","readout","transcript","vision","regions","stable","score","meter","timing","health","focus"])show(k,"—")
   el("file").value="";show("docstate","Wyczyszczono")
 }
 el("clear").onclick=clear
-window.addEventListener("pagehide",clear)
+if(typeof window!=="undefined"){
+  window.addEventListener?.("pagehide",clear)
+  window.addEventListener?.("freeze",()=>{if(active)suspendSession("Karta uśpiona — zwolniono kamerę i mikrofon. Po powrocie kliknij Wznów sesję.",{markGap:active.mic})})
+  window.addEventListener?.("offline",()=>{if(active)suspendSession("Utracono sieć — sesja wstrzymana. Po powrocie sieci kliknij Wznów sesję.",{markGap:active.mic,offline:true})})
+  window.addEventListener?.("online",()=>{if(resumeConfig&&!active){const btn=el("resume");if(btn){btn.hidden=false;btn.disabled=false}setState("Sieć wróciła — kliknij Wznów sesję, aby kontynuować")}})
+}
+if(typeof document!=="undefined"){
+  document.addEventListener?.("visibilitychange",()=>{if(document.hidden&&active)suspendSession("Karta uśpiona — zwolniono kamerę i mikrofon. Po powrocie kliknij Wznów sesję.",{markGap:active.mic})})
+}
 refreshDevices().catch(()=>{})
 if(typeof navigator!=="undefined")navigator.mediaDevices?.addEventListener?.("devicechange",()=>refreshDevices().catch(()=>{}))
