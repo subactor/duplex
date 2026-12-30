@@ -1,0 +1,142 @@
+name: e2e-compose011
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      studio_port:
+        description: "Loopback host port for Studio during verification"
+        required: false
+        default: "18045"
+        type: string
+      vnc_port:
+        description: "Loopback host port for noVNC during verification"
+        required: false
+        default: "16080"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-compose011-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  compose011:
+    runs-on: ${{ vars.DUPLEX_E2E_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Run full compose011 browser E2E suite
+        env:
+          STUDIO_PORT: ${{ inputs.studio_port || '18045' }}
+          VNC_PORT: ${{ inputs.vnc_port || '16080' }}
+        run: |
+          set -euo pipefail
+          case "$STUDIO_PORT" in ''|*[!0-9]*) echo "Invalid studio_port"; exit 2;; esac
+          case "$VNC_PORT" in ''|*[!0-9]*) echo "Invalid vnc_port"; exit 2;; esac
+          if [ "$STUDIO_PORT" -lt 1 ] || [ "$STUDIO_PORT" -gt 65535 ] || [ "$VNC_PORT" -lt 1 ] || [ "$VNC_PORT" -gt 65535 ] || [ "$STUDIO_PORT" -eq "$VNC_PORT" ]; then
+            echo "Ports must be distinct integers in 1..65535"
+            exit 2
+          fi
+          mkdir -p artifacts
+          python3 -m tools.compose011 \
+            --report artifacts/compose011-report.json \
+            --studio-port "$STUDIO_PORT" \
+            --vnc-port "$VNC_PORT"
+
+      - name: Publish compose011 summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          report_path = Path("artifacts/compose011-report.json")
+          if not report_path.is_file():
+              summary_path.write_text("### compose011 report missing\n", encoding="utf-8")
+              raise SystemExit(0)
+          data = json.loads(report_path.read_text(encoding="utf-8"))
+          lines = [
+              "### compose011 browser E2E report",
+              "",
+              f"- Result: `{data.get('result', 'UNKNOWN')}`",
+              f"- Offline tests: `{data.get('offline_tests', 'UNKNOWN')}`",
+              f"- Build: `{data.get('build', 'UNKNOWN')}`",
+              f"- noVNC / WebRTC: `{data.get('noVNC_WebRTC', 'UNKNOWN')}`",
+              f"- Volume readback: `{data.get('volume_readback', 'UNKNOWN')}`",
+              f"- Physical devices: `{data.get('physical_devices', 'NOT_RUN')}`",
+          ]
+          with summary_path.open("a", encoding="utf-8") as out:
+              out.write("\n".join(lines) + "\n")
+          PY
+
+      - name: Upload compose011 JSON report
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.0
+        with:
+          name: compose011-report-${{ github.run_id }}
+          path: artifacts/compose011-report.json
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Notify on compose011 failure
+        if: failure()
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require("node:fs");
+            const title = "[e2e-alert] compose011 browser verification failed";
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let excerpt = "_No JSON report file was written._";
+            if (fs.existsSync("artifacts/compose011-report.json")) {
+              const raw = fs.readFileSync("artifacts/compose011-report.json", "utf8").slice(0, 2000);
+              excerpt = "```json\n" + raw + "\n```";
+            }
+            const body = [
+              "Scheduled/on-demand `compose011` browser E2E verification failed.",
+              "",
+              `- Run: ${runUrl}`,
+              `- Event: \`${context.eventName}\``,
+              `- Ref: \`${context.ref}\``,
+              `- Commit: \`${context.sha}\``,
+              "",
+              excerpt,
+            ].join("\n");
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const issue = existing.data.find((item) => !item.pull_request && item.title === title);
+            if (issue) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }
