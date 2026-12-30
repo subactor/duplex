@@ -1,13 +1,11 @@
 """Synthetic only. No listener, broker, microphone, model or external endpoint."""
 import asyncio
 import contextlib
-import json
-from pathlib import Path
 
 import httpx
 import pytest
 
-from duplex.contract import Fault, digest, encode, parse
+from duplex.contract import Fault, digest, encode
 from duplex.core import Hub
 from studio.archive import Archive
 from studio.registry import Registry

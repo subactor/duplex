@@ -1,6 +1,7 @@
 """One local UI/API with an in-process read-only graph compiler. No external connectors."""
 
 import os
+import re
 from importlib.resources import files
 
 from fastapi import Request
@@ -24,16 +25,23 @@ def app_for(reg, archive, hub):
         resp = await call_next(request)
         if request.url.path == "/" or request.url.path.startswith("/studio/"):
             resp.headers["Permissions-Policy"] = "camera=(), microphone=(), display-capture=(), geolocation=()"
+            resp.headers["Referrer-Policy"] = "no-referrer"
             if media and request.url.path == "/studio/media":
                 resp.headers["Permissions-Policy"] = "camera=(self), microphone=(self), display-capture=(), geolocation=()"
-                resp.headers["Referrer-Policy"] = "no-referrer"
             resp.headers["Cache-Control"] = "no-store"
             resp.headers["X-Content-Type-Options"] = "nosniff"
             resp.headers["Content-Security-Policy"] = (
                 "default-src 'self'; connect-src 'self'; form-action 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'"
             )
             if media and request.url.path=="/studio/media":
-                resp.headers["Content-Security-Policy"] = resp.headers["Content-Security-Policy"].replace("connect-src 'self'", "connect-src 'self' ws://127.0.0.1:8045 ws://localhost:8045") + "; media-src 'self' blob:; worker-src 'self'"
+                host = request.headers.get("host", "")
+                match = re.fullmatch(r"(?:127\.0\.0\.1|localhost)(?::([1-9][0-9]{0,4}))?", host)
+                port = match.group(1) if match and match.group(1) and int(match.group(1)) <= 65535 else "8045"
+                ws_origins = f"ws://127.0.0.1:{port} ws://localhost:{port}"
+                resp.headers["Content-Security-Policy"] = (
+                    resp.headers["Content-Security-Policy"].replace("connect-src 'self'", f"connect-src 'self' {ws_origins}")
+                    + "; media-src 'self' blob:; worker-src 'self'"
+                )
         return resp
 
     def static(name, mime):

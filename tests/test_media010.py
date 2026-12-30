@@ -129,7 +129,13 @@ async def test_media_http(monkeypatch):
             assert body["code"]=="CLIENT_DISCONNECTED" and body["verified"] is False and body["execution_authority"] is False
             monkeypatch.setattr(media_mod,"upload",orig_upload)
             assert (await c.post(url,headers=h,content=b"bad")).status_code==422
+            assert (await c.get("/")).headers["referrer-policy"]=="no-referrer"
+            assert (await c.get("/studio/live")).headers["referrer-policy"]=="no-referrer"
             assert hub.depth==0 and arc.recent(reg)==[]
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url="http://127.0.0.1:18945") as c_alt:
+            csp=(await c_alt.get("/studio/media")).headers["content-security-policy"]
+            assert "connect-src 'self' ws://127.0.0.1:18945 ws://localhost:18945" in csp
+            assert "8045" not in csp
 
 
 def test_speech_ws(monkeypatch):
